@@ -5,13 +5,13 @@ services:
 
     build:
       context: .
-      dockerfile: docker/dev.Dockerfile
+      dockerfile: dev.Dockerfile
 
     ports:
       - "8080:8080"
 
     volumes:
-      - ./server_src:/app/server_src
+      - ../server_src:/app/server_src
 
     environment:
       - BUILD-TYPE=Debug

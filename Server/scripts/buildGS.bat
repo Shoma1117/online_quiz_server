@@ -1,5 +1,5 @@
 @echo off
-cd ..
+cd ../docker
 
 echo Building in Docker...
 docker-compose exec game-server bash /app/server_src/buildGs.sh
