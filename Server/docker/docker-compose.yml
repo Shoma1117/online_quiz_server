@@ -11,7 +11,8 @@ services:
       - "8080:8080"
 
     volumes:
-      - ../server_src:/app/server_src
+      - ../src:/app/src
+      - ../build:/app/build
 
     environment:
       - BUILD-TYPE=Debug

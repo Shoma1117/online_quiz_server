@@ -7,7 +7,11 @@ endif()
 
 project ("QuizGs")
 
-add_executable (QuizGs "main.cpp")
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
+
+file(GLOB SOURCES "/app/src/*.cpp")
+
+add_executable(QuizGs ${SOURCES})
 
 if (CMAKE_VERSION VERSION_GREATER 3.12)
   set_property(TARGET QuizGs PROPERTY CXX_STANDARD 23)
