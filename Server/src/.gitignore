@@ -1,2 +1,6 @@
-out/
+x64/
 .vs/
+*.sln
+*.vcxproj
+*.vcxproj.*
+*.user
