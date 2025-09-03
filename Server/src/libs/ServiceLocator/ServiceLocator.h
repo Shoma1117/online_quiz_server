@@ -1,0 +1,94 @@
+#pragma once
+#include <functional>
+#include <memory>
+#include <typeindex>
+#include <unordered_map>
+#include <DxLib.h>
+
+/// <summary>
+/// サービスロケータの基底クラス
+/// </summary>
+class ServiceLocator
+{
+public:
+    ServiceLocator() = default;
+    virtual ~ServiceLocator() = default;
+
+    /// <summary>
+    /// クラスの登録
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    template<typename T>
+    void Bind()
+    {
+        auto creator = []() -> std::shared_ptr<void>
+        {
+            return std::make_shared<T>();
+        };
+
+        creatorContext[typeid(T)] = creator;
+    }
+
+    /// <summary>
+    /// インターフェイスありver
+    /// </summary>
+    /// <typeparam name="DerivativeClass">派生クラス</typeparam>
+    /// <typeparam name="Interface">インターフェイス</typeparam>
+    template<typename Interface, typename DerivativeClass>
+    void Bind()
+    {
+        auto creator = []() -> std::shared_ptr<void>
+        {
+            return std::make_shared<DerivativeClass>();
+        };
+
+        creatorContext[typeid(Interface)] = creator;
+    }
+
+    /// <summary>
+    /// クラスの取得
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <returns></returns>
+    template<typename T>
+    std::shared_ptr<T> GetClass()
+    {
+        //すでにキャッシュされているなら同じものを返す
+        auto cacheIt = cacheContext.find(typeid(T));
+        if (cacheIt != cacheContext.end())
+        {
+            return std::static_pointer_cast<T>(cacheIt->second);
+        }
+
+        //まだ生成されていなければ新しく生成してキャッシュする
+        auto creatorIt = creatorContext.find(typeid(T));
+        if (creatorIt != creatorContext.end())
+        {
+            cacheContext[typeid(T)] = creatorIt->second();
+            return std::static_pointer_cast<T>(cacheContext[typeid(T)]);
+        }
+        else
+        {
+            throw "error : Not Bind\n";
+        }
+    }
+
+    /// <summary>
+    /// Bindされているものをすべて消す
+    /// </summary>
+    void Disable()
+    {
+        creatorContext.clear();
+    }
+
+protected:
+    /// <summary>
+    /// キャッシュしておくコンテナ
+    /// </summary>
+    std::unordered_map<std::type_index, std::shared_ptr<void>> cacheContext;
+
+    /// <summary>
+    /// 新しく作成するコンテナ
+    /// </summary>
+    std::unordered_map<std::type_index, std::function<std::shared_ptr<void>()>> creatorContext;
+};
