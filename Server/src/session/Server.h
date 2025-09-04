@@ -11,7 +11,7 @@
 /// <summary>
 /// 通信の受付とイベントループの処理をするクラス
 /// </summary>
-class Server {
+class Server : public std::enable_shared_from_this<Server> {
 public:
 	/// <summary>
 	/// コンストラクタ
@@ -32,6 +32,11 @@ public:
 	/// イベントを実行する
 	/// </summary>
 	void Run();
+
+	/// <summary>
+	/// クライアント切断処理
+	/// </summary>
+	void RemoveClient(const std::string& uuid);
 
 private:
 	boost::asio::io_context m_ioc;

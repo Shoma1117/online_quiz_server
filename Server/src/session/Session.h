@@ -4,12 +4,15 @@
 #include <boost/beast.hpp>
 #include <queue>
 
+//前方宣言
+class Server;
+
 class Session : public std::enable_shared_from_this<Session> {
 public:
 	/// <summary>
 	/// コンストラクタ
 	/// </summary>
-	Session(boost::asio::ip::tcp::socket, std::string uuid);
+	Session(boost::asio::ip::tcp::socket, std::string uuid, std::weak_ptr<Server> server);
 
 	/// <summary>
 	/// デストラクタ
@@ -36,4 +39,5 @@ private:
 	const std::string m_uuid;
 	std::queue<std::string> m_sendQueue;
 	boost::beast::flat_buffer m_buffer;
+	std::weak_ptr<Server> m_server;
 };

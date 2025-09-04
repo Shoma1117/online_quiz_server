@@ -1,9 +1,11 @@
 #include "Session.h"
+#include "Server.h"
 #include <iostream>
 
-Session::Session(boost::asio::ip::tcp::socket socket, std::string uuid)
+Session::Session(boost::asio::ip::tcp::socket socket, std::string uuid, std::weak_ptr<Server> server)
 	: m_ws(std::move(socket))
-	, m_uuid(std::move(uuid)){
+	, m_uuid(std::move(uuid))
+	, m_server(server){
 }
 
 void Session::Handshake() {
@@ -34,7 +36,10 @@ void Session::Read() {
 		}
 		//エラー処理
 		else {
-
+			//サーバーに切断を通知する
+			if (auto server = self->m_server.lock()) {
+				server->RemoveClient(self->m_uuid);
+			}
 		}
 	});
 }

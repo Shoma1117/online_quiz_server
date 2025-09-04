@@ -21,7 +21,7 @@ void Server::AcceptLoop() {
                     uuid = m_generator();
                 }
 
-                auto session = std::make_shared<Session>(std::move(socket), boost::uuids::to_string(uuid));
+                auto session = std::make_shared<Session>(std::move(socket), boost::uuids::to_string(uuid), shared_from_this());
 
                 {
                     std::lock_guard<std::mutex> lock(m_clientsMutex);
@@ -44,4 +44,9 @@ void Server::AcceptLoop() {
 void Server::Run() {
     AcceptLoop();
     m_ioc.run();
+}
+
+void Server::RemoveClient(const std::string& uuid) {
+    m_cliants.erase(uuid);
+    std::cout << "Ø’fI" << std:: endl;
 }
