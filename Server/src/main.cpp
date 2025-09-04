@@ -1,8 +1,15 @@
-#include <iostream>
-#include <boost/version.hpp>
+#include "libs/ServiceLocator/ProjectInstaller.h"
+#include "libs/ServiceLocator/ProjectContext.h"
+
+#include "session/Server.h"
 
 int32_t main() {
-	std::cout << "hello,world!" << std::endl;
-	std::cout << "boostバージョン:" << BOOST_VERSION << std::endl;
+	//サービスロケータ設定
+	ProjectInstaller projectInstaller;
+	projectInstaller.InstallBindings();
+
+	Server server(8080);
+	server.Run();
+
 	return 0;
 }
