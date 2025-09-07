@@ -1,4 +1,4 @@
-#include "libs/ServiceLocator/ProjectInstaller.h"
+#include "ProjectInstaller.h"
 #include "libs/ServiceLocator/ProjectContext.h"
 
 #include "session/Server.h"

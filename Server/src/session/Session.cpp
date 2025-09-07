@@ -1,11 +1,15 @@
 #include "Session.h"
 #include "Server.h"
+#include "../ProjectInstaller.h"
+#include "../Handlers/MessageHandler.h"
 #include <iostream>
+#include <boost/json.hpp>
 
 Session::Session(boost::asio::ip::tcp::socket socket, std::string uuid, std::weak_ptr<Server> server)
 	: m_ws(std::move(socket))
 	, m_uuid(std::move(uuid))
-	, m_server(server){
+	, m_server(server)
+	, m_messageHandler(ProjectContext::instance().GetClass<MessageHandler>()) {
 }
 
 void Session::Handshake() {
@@ -14,8 +18,6 @@ void Session::Handshake() {
 		if (!ec) {
 			//受信開始
 			self->Read();
-			std::string welcome = "Connected! Your ID: " + self->m_uuid;
-			self->Send(welcome);
 			}
 		});
 }
@@ -27,7 +29,20 @@ void Session::Read() {
 			//メッセージを読み取る
 			std::string message = boost::beast::buffers_to_string(self->m_buffer.data());
 
-			std::cout << message << std::endl;
+			try {
+				//jsonに変換
+				boost::json::value json = boost::json::parse(message);
+				boost::json::object obj = json.as_object();
+
+				std::cout << obj << std::endl;
+
+				//メッセージハンドラへ処理を投げる
+				self->m_messageHandler->Dispatch(self, obj);
+
+			}
+			catch(const std::exception& e){
+				std::cout << "json error" << std::endl;
+			}
 
 			//バッファをクリア
 			self->m_buffer.clear();
@@ -44,10 +59,10 @@ void Session::Read() {
 	});
 }
 
-void Session::Send(const std::string& message) {
+void Session::Send(const boost::json::object& obj) {
 	auto self = shared_from_this();
 
-	auto msg = std::make_shared<std::string>(message);
+	auto msg = std::make_shared<std::string>(boost::json::serialize(obj));
 
 	m_ws.async_write(boost::asio::buffer(*msg), [self, msg](boost::beast::error_code ec, std::size_t bytes_written) {
 			if (!ec) {

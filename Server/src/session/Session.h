@@ -2,10 +2,12 @@
 #include <memory>
 #include <boost/asio.hpp>
 #include <boost/beast.hpp>
+#include <boost/json.hpp>
 #include <queue>
 
 //前方宣言
 class Server;
+class MessageHandler;
 
 class Session : public std::enable_shared_from_this<Session> {
 public:
@@ -32,12 +34,14 @@ public:
 	/// <summary>
 	/// クライアントにメッセージを送る
 	/// </summary>
-	void Send(const std::string& message);
+	void Send(const boost::json::object& obj);
 
 private:
 	boost::beast::websocket::stream<boost::asio::ip::tcp::socket> m_ws;
 	const std::string m_uuid;
+	const std::string m_username;
 	std::queue<std::string> m_sendQueue;
 	boost::beast::flat_buffer m_buffer;
 	std::weak_ptr<Server> m_server;
+	std::shared_ptr<MessageHandler> m_messageHandler;
 };
