@@ -13,6 +13,8 @@ file(GLOB_RECURSE SOURCES "/app/src/*.cpp")
 
 add_executable(QuizGs ${SOURCES})
 
+target_link_libraries(QuizGs -lboost_json -lboost_system -lboost_thread pthread)
+
 if (CMAKE_VERSION VERSION_GREATER 3.12)
   set_property(TARGET QuizGs PROPERTY CXX_STANDARD 23)
 endif()

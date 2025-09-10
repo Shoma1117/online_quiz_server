@@ -28,7 +28,7 @@ jobs:
       uses: docker/build-push-action@v4
       with: 
         context: ./Server/
-        file: ./Server/docker/dev.Dockerfile
+        file: ./Server/docker/prod.Dockerfile
         push: true
         tags: |
             ${{ secrets.DOCKER_USERNAME }}/online-quiz-server:latest
