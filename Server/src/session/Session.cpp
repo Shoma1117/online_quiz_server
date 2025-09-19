@@ -1,14 +1,14 @@
 #include "Session.h"
-#include "Server.h"
+#include "SessionManager.h"
 #include "../ProjectInstaller.h"
 #include "../Handlers/MessageHandler.h"
 #include <iostream>
 #include <boost/json.hpp>
 
-Session::Session(boost::asio::ip::tcp::socket socket, std::string uuid, std::weak_ptr<Server> server)
+Session::Session(boost::asio::ip::tcp::socket socket, std::string uuid, std::weak_ptr<SessionManager> sessionManager)
 	: m_ws(std::move(socket))
 	, m_uuid(std::move(uuid))
-	, m_server(server)
+	, m_sessionManager(sessionManager)
 	, m_messageHandler(ProjectContext::instance().GetClass<MessageHandler>()) {
 }
 
@@ -52,8 +52,8 @@ void Session::Read() {
 		//エラー処理
 		else {
 			//サーバーに切断を通知する
-			if (auto server = self->m_server.lock()) {
-				server->RemoveClient(self->m_uuid);
+			if (auto sessionManager = self->m_sessionManager.lock()) {
+				sessionManager->RemoveSession(self->m_uuid);
 			}
 		}
 	});

@@ -6,7 +6,7 @@
 #include <queue>
 
 //前方宣言
-class Server;
+class SessionManager;
 class MessageHandler;
 
 class Session : public std::enable_shared_from_this<Session> {
@@ -14,7 +14,7 @@ public:
 	/// <summary>
 	/// コンストラクタ
 	/// </summary>
-	Session(boost::asio::ip::tcp::socket, std::string uuid, std::weak_ptr<Server> server);
+	Session(boost::asio::ip::tcp::socket, std::string uuid, std::weak_ptr<SessionManager> sessionManager);
 
 	/// <summary>
 	/// デストラクタ
@@ -42,6 +42,6 @@ private:
 	const std::string m_username;
 	std::queue<std::string> m_sendQueue;
 	boost::beast::flat_buffer m_buffer;
-	std::weak_ptr<Server> m_server;
+	std::weak_ptr<SessionManager> m_sessionManager;
 	std::shared_ptr<MessageHandler> m_messageHandler;
 };
