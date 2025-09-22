@@ -1,0 +1,27 @@
+#pragma once
+#include <memory>
+#include "../MessageHandler.h"
+#include "../../Room/RoomManager.h"
+
+/// <summary>
+/// ルーム関連のイベントをハンドラーに登録するクラス
+/// </summary>
+class RoomHandlers : public std::enable_shared_from_this<RoomHandlers>{
+public:
+	RoomHandlers();
+	~RoomHandlers() = default;
+
+	/// <summary>
+	/// 部屋を作成して結果をクライアントに送信
+	/// </summary>
+	void RegisterCreateRoom();
+
+	/// <summary>
+	/// すべての部屋情報を取得して結果をクライアントに送信
+	/// </summary>
+	void GetRoomInfos();
+
+private:
+	std::shared_ptr<MessageHandler> m_messageHandler;
+	std::shared_ptr<RoomManager> m_roomManager;
+};

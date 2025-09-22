@@ -3,10 +3,16 @@
 #include <memory>
 #include <vector>
 #include <boost/json.hpp>
+#include <mutex>
 
 class Room {
 public:
-	Room();
+	/// <summary>
+	/// コンストラクタ
+	/// </summary>
+	/// <param name="m_uuid"></param>
+	/// <param name="m_roomName"></param>
+	Room(const std::string& uuid, const std::string& roomName, const std::string hostName);
 	~Room() = default;
 
 	/// <summary>
@@ -16,13 +22,45 @@ public:
 	void AddSession(std::weak_ptr<Session> session);
 
 	/// <summary>
+	/// セッションを削除する
+	/// </summary>
+	/// <param name="session"></param>
+	void RemoveSession(std::weak_ptr<Session> session);
+
+	/// <summary>
 	/// 部屋内のセッションにメッセ―ジを送信する
 	/// </summary>
 	/// <param name="message"></param>
-	void Broadcast(const boost::json::object& message);
+	void Broadcast(const boost::json::object& message) const;
+
+	/// <summary>
+	/// 入室中のメンバー数を取得するゲッター
+	/// </summary>
+	/// <returns></returns>
+	const size_t GetSessionNum() const;
+
+	/// <summary>
+	/// uuidを取得するゲッター
+	/// </summary>
+	/// <returns></returns>
+	const std::string& GetUuid() const;
+
+	/// <summary>
+	/// 部屋名を取得するゲッター
+	/// </summary>
+	/// <returns></returns>
+	const std::string& GetRoomName() const;
+
+	/// <summary>
+	/// 部屋情報をjsonに整形して取得する
+	/// </summary>
+	/// <returns></returns>
+	boost::json::object GetRoomInfo() const;
 
 private:
 	std::vector<std::weak_ptr<Session>> m_sessions;
+	mutable std::mutex m_sessionMutex;
 	const std::string m_uuid;
 	const std::string m_roomName;
+	std::string m_hostName;
 };

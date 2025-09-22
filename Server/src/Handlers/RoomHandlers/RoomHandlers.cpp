@@ -1,0 +1,33 @@
+#include "RoomHandlers.h"
+#include "../../ProjectInstaller.h"
+#include <boost/json.hpp>
+
+RoomHandlers::RoomHandlers()
+	: m_messageHandler(ProjectContext::instance().GetClass<MessageHandler>())
+	, m_roomManager(ProjectContext::instance().GetClass<RoomManager>()){
+
+}
+
+void RoomHandlers::RegisterCreateRoom() {
+	std::weak_ptr<RoomHandlers> weakSelf = shared_from_this();
+
+	m_messageHandler->RegisterHandler("CREATE_ROOM", [weakSelf](std::shared_ptr<Session> session, const boost::json::object& obj) {
+		if(auto self = weakSelf.lock())
+			//部屋を作成する
+			self->m_roomManager->CreateRoom(session, obj);
+		});
+}
+
+void RoomHandlers::GetRoomInfos() {
+	std::weak_ptr<RoomHandlers> weakSelf = shared_from_this();
+
+	m_messageHandler->RegisterHandler("GET_ROOM_LIST", [weakSelf](std::shared_ptr<Session> session, const boost::json::object& obj) {
+		if (auto self = weakSelf.lock()) {
+			//すべての部屋情報を取得する
+			boost::json::object allRoomInfo = self->m_roomManager->GetAllRoomJson();
+
+			//クライアントに通知する
+			session->Send(allRoomInfo);
+		}
+		});
+}

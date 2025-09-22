@@ -1,0 +1,20 @@
+#pragma once
+#include <memory>
+#include "RoomHandlers/RoomHandlers.h"
+
+/// <summary>
+/// 各種ハンドラークラスをここに集めて生成、イベント登録するクラス
+/// </summary>
+class HandlerInitializer {
+public:
+	HandlerInitializer();
+	~HandlerInitializer() = default;
+
+	/// <summary>
+	/// イベント登録を行う
+	/// </summary>
+	void RegisterHandlers();
+
+private:
+	std::shared_ptr<RoomHandlers> m_roomHandlers;
+};
