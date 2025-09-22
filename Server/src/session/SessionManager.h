@@ -7,13 +7,14 @@
 #include <map>
 #include <string>
 #include <mutex>
+#include "../libs/Uuid/UuidGenerator.h"
 
 class SessionManager : public std::enable_shared_from_this<SessionManager> {
 public:
 	/// <summary>
 	/// コンストラクタ
 	/// </summary>
-	SessionManager() = default;
+	SessionManager();
 
 	/// <summary>
 	/// デストラクタ
@@ -32,7 +33,6 @@ public:
 
 private:
 	std::map<std::string, std::shared_ptr<Session>> m_sessions;
-	std::mutex m_generatorMutex;
-	boost::uuids::random_generator m_generator;
+	std::shared_ptr<UuidGenerator> m_uuidGenerator;
 	std::mutex m_sessionsMutex;
 };

@@ -3,6 +3,7 @@
 #include "libs/ServiceLocator/ProjectContext.h"
 #include "Handlers/MessageHandler.h"
 #include "session/SessionManager.h"
+#include "libs/Uuid//UuidGenerator.h"
 
 class ProjectInstaller : public IInstaller
 {
@@ -11,5 +12,6 @@ public:
 	{
 		ProjectContext::instance().Bind<MessageHandler>();
 		ProjectContext::instance().Bind<SessionManager>();
+		ProjectContext::instance().Bind<UuidGenerator>();
 	}
 };
