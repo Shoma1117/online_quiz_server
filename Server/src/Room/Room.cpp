@@ -1,9 +1,10 @@
 #include "Room.h"
 
-Room::Room(const std::string& uuid, const std::string& roomName, const std::string hostName)
+Room::Room(const std::string& uuid, const std::string& roomName, const std::string hostName, const std::string& category)
 	: m_uuid(uuid)
 	, m_roomName(roomName)
-	, m_hostName(hostName){
+	, m_hostName(hostName)
+	, m_category(category){
 
 }
 
@@ -19,9 +20,9 @@ void Room::RemoveSession(std::weak_ptr<Session> session) {
 void Room::Broadcast(const boost::json::object& message) const {
 	std::lock_guard<std::mutex>lock(m_sessionMutex);
 
-	//�������S���Ƀ��b�Z�[�W�𑗐M����
+	//部屋内全員にメッセージを送信する
 	for (const auto& weakSession : m_sessions) {
-		//�ؒf����Ă��Ȃ����`�F�b�N
+		//切断されていないかチェック
 		if (auto session = weakSession.lock()) {
 			session.get()->Send(message);
 		}
@@ -44,10 +45,11 @@ const std::string& Room::GetRoomName() const {
 boost::json::object Room::GetRoomInfo() const {
 	boost::json::object roomInfoObj;
 
-	//��U�Œ���̏���Ԃ��B��Œǉ�����
+	//一旦最低限の情報を返す。後で追加する
 	roomInfoObj["roomId"] = m_uuid;
 	roomInfoObj["roomName"] = m_roomName;
-	roomInfoObj["hostNickName"] = m_hostName;
+	roomInfoObj["hostName"] = m_hostName;
+	roomInfoObj["category"] = m_category;
 	roomInfoObj["playerCount"] = GetSessionNum();
 
 	return roomInfoObj;

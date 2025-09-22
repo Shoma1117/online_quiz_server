@@ -7,13 +7,14 @@ RoomManager::RoomManager()
 }
 
 void RoomManager::CreateRoom(std::weak_ptr<Session> session, const boost::json::object& message) {
-	//•”‰®‚Ìì¬‚É•K—v‚Èî•ñ‚ğæ‚èo‚·
+	//éƒ¨å±‹ã®ä½œæˆã«å¿…è¦ãªæƒ…å ±ã‚’å–ã‚Šå‡ºã™
 	std::string uuid = m_uuidGenetator->GenerateUuid();
 	std::string roomName(message.at("roomName").as_string());
 	std::string hostName(message.at("hostName").as_string());
+	std::string category(message.at("category").as_string());
 
-	//ƒ‹[ƒ€‚ğì¬‚·‚éBˆø”‚Í\‘¢‘Ì‚É‚Ü‚Æ‚ß‚Ä‚à‚¢‚¢‚©‚àB‚»‚ñ‚È‚É‘½‚­‚È‚¢‚©‚ç‚Æ‚è‚ ‚¦‚¸•ÊX‚É“n‚·
-	std::shared_ptr<Room> room = std::make_shared<Room>(uuid, roomName, hostName);
+	//ãƒ«ãƒ¼ãƒ ã‚’ä½œæˆã™ã‚‹ã€‚å¼•æ•°ã¯æ§‹é€ ä½“ã«ã¾ã¨ã‚ã¦ã‚‚ã„ã„ã‹ã‚‚ã€‚ãã‚“ãªã«å¤šããªã„ã‹ã‚‰ã¨ã‚Šã‚ãˆãšåˆ¥ã€…ã«æ¸¡ã™
+	std::shared_ptr<Room> room = std::make_shared<Room>(uuid, roomName, hostName, category);
 
 	room->AddSession(session);
 
@@ -27,27 +28,27 @@ size_t RoomManager::GetRoomNum() const {
 }
 
 boost::json::object RoomManager::GetAllRoomJson() const {
-	//ƒ‹[ƒ€‚Ìˆê——B
+	//ãƒ«ãƒ¼ãƒ ã®ä¸€è¦§ã€‚
 	//{
 	//  "type": "ROOM_LIST",
 	//	"rooms" : [
 	//  {
 	//	"roomId": "uuid-1111-2222",
 	//		"roomName" : "hogehoge",
-	//		"hostNickName" : "hugahuga",
+	//		"hostName" : "hugahuga",
 	//		"playerCount" : 2
 	//  },
 	//  .
 	//  .
 	//  .
-	//	•”‰®‚Ì”‚¾‚¯ŒJ‚è•Ô‚·
+	//	éƒ¨å±‹ã®æ•°ã ã‘ç¹°ã‚Šè¿”ã™
 	// 
-	//‚±‚ñ‚ÈŒ`®‚Ìjson‚ğ•Ô‚·
+	//ã“ã‚“ãªå½¢å¼ã®jsonã‚’è¿”ã™
 
-	//jsonƒIƒuƒWƒFƒNƒg‘S‘Ì
+	//jsonã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆå…¨ä½“
 	boost::json::object response;
 
-	//rooms‚Ì•”•ª
+	//roomsã®éƒ¨åˆ†
 	boost::json::array roomObjArray;
 
 	response["type"] = "ROOM_LIST";
@@ -55,7 +56,7 @@ boost::json::object RoomManager::GetAllRoomJson() const {
 		roomObjArray.push_back(itr->GetRoomInfo());
 	}
 
-	//Œ‹‡‚·‚é
+	//çµåˆã™ã‚‹
 	response["rooms"] = roomObjArray;
 
 	return response;

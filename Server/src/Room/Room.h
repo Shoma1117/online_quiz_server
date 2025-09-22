@@ -12,7 +12,7 @@ public:
 	/// </summary>
 	/// <param name="m_uuid"></param>
 	/// <param name="m_roomName"></param>
-	Room(const std::string& uuid, const std::string& roomName, const std::string hostName);
+	Room(const std::string& uuid, const std::string& roomName, const std::string hostName, const std::string& category);
 	~Room() = default;
 
 	/// <summary>
@@ -62,5 +62,6 @@ private:
 	mutable std::mutex m_sessionMutex;
 	const std::string m_uuid;
 	const std::string m_roomName;
+	const std::string m_category;
 	std::string m_hostName;
 };
