@@ -57,6 +57,12 @@ public:
 	/// <returns></returns>
 	boost::json::object GetRoomInfo() const;
 
+	/// <summary>
+	/// 部屋に参加している人のニックネームをjson配列形式で取得する
+	/// </summary>
+	/// <returns></returns>
+	const boost::json::array GetAllSessionName() const;
+
 private:
 	std::vector<std::weak_ptr<Session>> m_sessions;
 	mutable std::mutex m_sessionMutex;

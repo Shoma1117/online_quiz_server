@@ -17,9 +17,14 @@ public:
 	void RegisterCreateRoom();
 
 	/// <summary>
+	/// 部屋に参加して結果をクライアントに送信
+	/// </summary>
+	void RegisterJoinRoom();
+
+	/// <summary>
 	/// すべての部屋情報を取得して結果をクライアントに送信
 	/// </summary>
-	void GetRoomInfos();
+	void RegisterGetRoomInfos();
 
 private:
 	std::shared_ptr<MessageHandler> m_messageHandler;

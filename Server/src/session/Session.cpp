@@ -74,3 +74,20 @@ void Session::Send(const boost::json::object& obj) {
 		}
 	);
 }
+
+const boost::json::object Session::SetName(const boost::json::object& obj) {
+	std::string userName(obj.at("nickName").as_string());
+
+	m_username = userName;
+
+	//ƒŒƒXƒ|ƒ“ƒXì¬
+	boost::json::object response;
+	response["type"] = "NAME_SET";
+	response["nickName"] = m_username;
+
+	return response;
+}
+
+const std::string& Session::GetNickName() const {
+	return m_username;
+}

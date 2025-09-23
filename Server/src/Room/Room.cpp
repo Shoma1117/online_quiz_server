@@ -54,3 +54,13 @@ boost::json::object Room::GetRoomInfo() const {
 
 	return roomInfoObj;
 }
+
+const boost::json::array Room::GetAllSessionName() const {
+	boost::json::array nickNames;
+
+	for (auto session : m_sessions) {
+		nickNames.emplace_back(session.lock()->GetNickName());
+	}
+
+	return nickNames;
+}

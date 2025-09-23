@@ -1,11 +1,16 @@
 #include "HandlerInitializer.h"
 
 HandlerInitializer::HandlerInitializer()
-	: m_roomHandlers(std::make_shared<RoomHandlers>()) {
+	: m_roomHandlers(std::make_shared<RoomHandlers>())
+	, m_utilHandlers(std::make_shared<UtilHandlers>()){
 	RegisterHandlers();
 }
 
 void HandlerInitializer::RegisterHandlers() {
+
+	m_utilHandlers->RegisterSetSessiontName();
+
 	m_roomHandlers->RegisterCreateRoom();
-	m_roomHandlers->GetRoomInfos();
+	m_roomHandlers->RegisterGetRoomInfos();
+	m_roomHandlers->RegisterJoinRoom();
 }

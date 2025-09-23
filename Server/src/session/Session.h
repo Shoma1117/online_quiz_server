@@ -36,10 +36,23 @@ public:
 	/// </summary>
 	void Send(const boost::json::object& obj);
 
+	/// <summary>
+	/// 名前を設定する
+	/// </summary>
+	/// <param name="obj"></param>
+	/// <returns></returns>
+	const boost::json::object SetName(const boost::json::object& obj);
+
+	/// <summary>
+	/// 名前を取得するゲッター
+	/// </summary>
+	/// <returns></returns>
+	const std::string& GetNickName() const;
+
 private:
 	boost::beast::websocket::stream<boost::asio::ip::tcp::socket> m_ws;
 	const std::string m_uuid;
-	const std::string m_username;
+	std::string m_username;
 	std::queue<std::string> m_sendQueue;
 	boost::beast::flat_buffer m_buffer;
 	std::weak_ptr<SessionManager> m_sessionManager;

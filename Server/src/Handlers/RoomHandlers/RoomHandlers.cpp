@@ -12,13 +12,31 @@ void RoomHandlers::RegisterCreateRoom() {
 	std::weak_ptr<RoomHandlers> weakSelf = shared_from_this();
 
 	m_messageHandler->RegisterHandler("CREATE_ROOM", [weakSelf](std::shared_ptr<Session> session, const boost::json::object& obj) {
-		if(auto self = weakSelf.lock())
+		if (auto self = weakSelf.lock()) {
 			//部屋を作成する
-			self->m_roomManager->CreateRoom(session, obj);
+			boost::json::object response = self->m_roomManager->CreateRoom(session, obj);
+
+			//クライアントに成否通知を送る
+			session->Send(response);
+		}
 		});
 }
 
-void RoomHandlers::GetRoomInfos() {
+void RoomHandlers::RegisterJoinRoom() {
+	std::weak_ptr<RoomHandlers> weakSelf = shared_from_this();
+
+	m_messageHandler->RegisterHandler("JOIN_ROOM", [weakSelf](std::shared_ptr<Session> session, const boost::json::object& obj) {
+		if (auto self = weakSelf.lock()) {
+			//部屋に参加する
+			boost::json::object response = self->m_roomManager->JoinRoom(session, obj);
+
+			//クライアントに成否通知を送る
+			session->Send(response);
+		}
+		});
+}
+
+void RoomHandlers::RegisterGetRoomInfos() {
 	std::weak_ptr<RoomHandlers> weakSelf = shared_from_this();
 
 	m_messageHandler->RegisterHandler("GET_ROOM_LIST", [weakSelf](std::shared_ptr<Session> session, const boost::json::object& obj) {
