@@ -33,7 +33,7 @@ public:
 	void Read();
 
 	/// <summary>
-	/// クライアントにメッセージを送る
+	/// クライアントに送るメッセージをキューに追加する
 	/// </summary>
 	void Send(const boost::json::object& obj);
 
@@ -75,10 +75,24 @@ public:
 	const boost::json::object LeaveCurrentRoom();
 
 private:
+	/// <summary>
+	/// キューに溜まっているメッセージを送信する
+	/// </summary>
+	void DoWrite();
+
+	/// <summary>
+	/// DoWriteの後処理を行う。まだメッセージが残ってるなら再帰的にDoWriteを呼び出す
+	/// </summary>
+	/// <param name="ec"></param>
+	void OnWriteComplete(boost::beast::error_code ec);
+
+private:
 	boost::beast::websocket::stream<boost::asio::ip::tcp::socket> m_ws;
 	const std::string m_uuid;
 	std::string m_username;
 	std::queue<std::string> m_sendQueue;
+	std::mutex m_queueMutex;
+	bool m_isWriting = false;
 	boost::beast::flat_buffer m_buffer;
 	std::weak_ptr<SessionManager> m_sessionManager;
 	std::shared_ptr<MessageHandler> m_messageHandler;

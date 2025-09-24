@@ -60,19 +60,46 @@ void Session::Read() {
 }
 
 void Session::Send(const boost::json::object& obj) {
+	std::string message = boost::json::serialize(obj);
+
+	{
+		std::lock_guard<std::mutex> lock(m_queueMutex);
+		//キューに追加するだけ
+		m_sendQueue.push(message);
+	}
+
+	DoWrite();
+}
+
+void Session::DoWrite() {
+	std::lock_guard<std::mutex> lock(m_queueMutex);
+
+	//送信するメッセージが無ければスキップ
+	if (m_isWriting || m_sendQueue.empty()) return;
+
+	m_isWriting = true;
+	std::string message = m_sendQueue.front();
+
+	//クライアントに送信する
 	auto self = shared_from_this();
+	m_ws.async_write(boost::asio::buffer(message),
+		[self](boost::beast::error_code ec, std::size_t) {
+			self->OnWriteComplete(ec);
+		});
+}
 
-	auto msg = std::make_shared<std::string>(boost::json::serialize(obj));
+void Session::OnWriteComplete(boost::beast::error_code ec) {
+	{
+		std::lock_guard<std::mutex> lock(m_queueMutex);
+		//送信完了したら取り出す
+		m_sendQueue.pop();
+		m_isWriting = false;
+	}
 
-	m_ws.async_write(boost::asio::buffer(*msg), [self, msg](boost::beast::error_code ec, std::size_t bytes_written) {
-			if (!ec) {
-				
-			}
-			else {
-				
-			}
-		}
-	);
+	//空じゃなければ再起的に呼び出す
+	if (!ec && !m_sendQueue.empty()) {
+		DoWrite();
+	}
 }
 
 const boost::json::object Session::SetName(const boost::json::object& obj) {
