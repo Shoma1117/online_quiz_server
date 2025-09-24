@@ -12,7 +12,7 @@ public:
 	/// </summary>
 	/// <param name="m_uuid"></param>
 	/// <param name="m_roomName"></param>
-	Room(const std::string& uuid, const std::string& roomName, const std::string hostName, const std::string& category);
+	Room(const std::string& uuid, const std::string& roomName, const std::string hostName, const std::string hostUuid, const std::string& category);
 	~Room() = default;
 
 	/// <summary>
@@ -24,8 +24,8 @@ public:
 	/// <summary>
 	/// セッションを削除する
 	/// </summary>
-	/// <param name="session"></param>
-	void RemoveSession(std::weak_ptr<Session> session);
+	/// <param name="session">削除するセッション</param>
+	const boost::json::object RemoveSession(std::weak_ptr<Session> targetSession);
 
 	/// <summary>
 	/// 部屋内のセッションにメッセ―ジを送信する
@@ -40,7 +40,7 @@ public:
 	const size_t GetSessionNum() const;
 
 	/// <summary>
-	/// uuidを取得するゲッター
+	/// 部屋のuuidを取得するゲッター
 	/// </summary>
 	/// <returns></returns>
 	const std::string& GetUuid() const;
@@ -63,6 +63,12 @@ public:
 	/// <returns></returns>
 	const boost::json::array GetAllSessionName() const;
 
+	/// <summary>
+	/// ホストのUuidを取得する
+	/// </summary>
+	/// <returns></returns>
+	const std::string GetHostUuid() const;
+
 private:
 	std::vector<std::weak_ptr<Session>> m_sessions;
 	mutable std::mutex m_sessionMutex;
@@ -70,4 +76,5 @@ private:
 	const std::string m_roomName;
 	const std::string m_category;
 	std::string m_hostName;
+	std::string m_hostUuid;
 };

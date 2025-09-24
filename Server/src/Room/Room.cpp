@@ -1,9 +1,10 @@
 #include "Room.h"
 
-Room::Room(const std::string& uuid, const std::string& roomName, const std::string hostName, const std::string& category)
+Room::Room(const std::string& uuid, const std::string& roomName, const std::string hostName, const std::string hostUuid, const std::string& category)
 	: m_uuid(uuid)
 	, m_roomName(roomName)
 	, m_hostName(hostName)
+	, m_hostUuid(hostUuid)
 	, m_category(category){
 
 }
@@ -13,8 +14,27 @@ void Room::AddSession(std::weak_ptr<Session> session) {
 	m_sessions.push_back(session);
 }
 
-void Room::RemoveSession(std::weak_ptr<Session> session) {
-	
+const boost::json::object Room::RemoveSession(std::weak_ptr<Session> targetSession) {
+	std::lock_guard<std::mutex> lock(m_sessionMutex);
+
+	//削除するセッションを検索する
+	std::shared_ptr<Session> tsp = targetSession.lock();
+	auto itr = std::find_if(m_sessions.begin(), m_sessions.end(), [&tsp](std::weak_ptr<Session> session) { 
+		std::shared_ptr<Session> sp = session.lock();
+		return sp == tsp;
+		});
+
+	//見つからなかったらとりあえず例外投げとく
+	if (itr == m_sessions.end()) throw;
+
+	m_sessions.erase(itr);
+
+	//レスポンス作成。部屋に残っている人に送信する。退出した人には送信しない
+	boost::json::object response;
+	response["type"] = "PLAYER_LEFT";
+	response["playerName"] = tsp->GetNickName();
+
+	return response;
 }
 
 void Room::Broadcast(const boost::json::object& message) const {
@@ -63,4 +83,8 @@ const boost::json::array Room::GetAllSessionName() const {
 	}
 
 	return nickNames;
+}
+
+const std::string Room::GetHostUuid() const {
+	return m_hostUuid;
 }

@@ -91,3 +91,26 @@ const boost::json::object Session::SetName(const boost::json::object& obj) {
 const std::string& Session::GetNickName() const {
 	return m_username;
 }
+
+const std::string& Session::GetUuid() const {
+	return m_uuid;
+}
+
+void Session::SetCurrentRoom(std::weak_ptr<Room> targetRoom) {
+	m_currentJoinRoom = targetRoom;
+}
+
+const std::weak_ptr<Room> Session::GetCurrentRoom() const {
+	return m_currentJoinRoom;
+}
+
+const boost::json::object Session::LeaveCurrentRoom() {
+	//m_currentRoomの参照を消すのみでRoomからSessionの参照を消すわけではないので注意
+	m_currentJoinRoom.reset();
+
+	//レスポンス作成
+	boost::json::object response;
+	response["type"] = "LEFT_ROOM";
+
+	return response;
+}

@@ -31,9 +31,12 @@ public:
 	boost::json::object JoinRoom(std::weak_ptr<Session> session, const boost::json::object& message);
 
 	/// <summary>
-	/// 部屋を削除する
+	/// クライアントが参加している部屋を特定し、削除する
 	/// </summary>
-	void RemoveRoom();
+	/// <param name="session">退出するクライアント</param>
+	/// <param name="message"></param>
+	/// <returns>成否判定</returns>
+	const boost::json::object DeleteRoom(std::weak_ptr<Session> session);
 
 	/// <summary>
 	/// 部屋の数を取得する

@@ -26,6 +26,16 @@ public:
 	/// </summary>
 	void RegisterGetRoomInfos();
 
+	/// <summary>
+	/// 部屋から退出して結果をクライアントに送信
+	/// </summary>
+	void RegisterLeaveRoom();
+
+	/// <summary>
+	/// 部屋を削除する
+	/// </summary>
+	void RegisterDeleteRoom();
+
 private:
 	std::shared_ptr<MessageHandler> m_messageHandler;
 	std::shared_ptr<RoomManager> m_roomManager;

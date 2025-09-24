@@ -13,4 +13,6 @@ void HandlerInitializer::RegisterHandlers() {
 	m_roomHandlers->RegisterCreateRoom();
 	m_roomHandlers->RegisterGetRoomInfos();
 	m_roomHandlers->RegisterJoinRoom();
+	m_roomHandlers->RegisterLeaveRoom();
+	m_roomHandlers->RegisterDeleteRoom();
 }

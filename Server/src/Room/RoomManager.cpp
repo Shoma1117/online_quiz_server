@@ -12,10 +12,14 @@ boost::json::object RoomManager::CreateRoom(std::weak_ptr<Session> session, cons
 	std::string roomName(message.at("roomName").as_string());
 	std::string category(message.at("category").as_string());
 
-	//ルームを作成する。引数は構造体にまとめてもいいかも。そんなに多くないからとりあえず別々に渡す
-	std::shared_ptr<Room> room = std::make_shared<Room>(uuid, roomName, session.lock()->GetNickName(), category);
+	std::shared_ptr<Session> sp = session.lock();
 
+	//ルームを作成する。引数は構造体にまとめてもいいかも。そんなに多くないからとりあえず別々に渡す
+	std::shared_ptr<Room> room = std::make_shared<Room>(uuid, roomName, sp->GetNickName(), sp->GetUuid(), category);
+
+	//roomとsessionにそれぞれの参照を渡す。weak_ptrだからメモリリークはしないはず
 	room->AddSession(session);
+	sp->SetCurrentRoom(room);
 
 	std::lock_guard<std::mutex>lock(m_roomsMutex);
 	m_rooms.push_back(room);
@@ -38,6 +42,7 @@ boost::json::object RoomManager::JoinRoom(std::weak_ptr<Session> session, const 
 	for (auto room : m_rooms) {
 		if (room->GetUuid() == targetRoomUuid) {
 			room->AddSession(session);
+			session.lock()->SetCurrentRoom(room);
 
 			//クライアントへ送信するレスポンス作成
 			response["type"] = "PLAYER_JOINED";
@@ -47,6 +52,36 @@ boost::json::object RoomManager::JoinRoom(std::weak_ptr<Session> session, const 
 			break;
 		}
 	}
+
+	return response;
+}
+
+const boost::json::object RoomManager::DeleteRoom(std::weak_ptr<Session> session) {
+	std::shared_ptr<Room> targetRoom = session.lock()->GetCurrentRoom().lock();
+
+	std::lock_guard<std::mutex> lock(m_roomsMutex);
+	
+	//削除する部屋を検索する
+	auto itr = std::find_if(m_rooms.begin(), m_rooms.end(), [&targetRoom](std::shared_ptr<Room> room) {
+		return targetRoom == room;
+		});
+
+	//とりあえず例外投げとく
+	if (itr == m_rooms.end()) throw;
+
+	//ホスト以外は消せないので例外
+	if (session.lock()->GetUuid() != targetRoom->GetHostUuid()) throw;
+
+	//削除する前に全員に通知する
+	boost::json::object response;
+	response["type"] = "ROOM_WILL_DELETE";
+	targetRoom->Broadcast(response);
+
+	//削除する
+	m_rooms.erase(itr);
+
+	//レスポンス作成
+	response["type"] = "ROOM_DELETED";
 
 	return response;
 }

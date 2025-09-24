@@ -42,10 +42,42 @@ void RoomHandlers::RegisterGetRoomInfos() {
 	m_messageHandler->RegisterHandler("GET_ROOM_LIST", [weakSelf](std::shared_ptr<Session> session, const boost::json::object& obj) {
 		if (auto self = weakSelf.lock()) {
 			//すべての部屋情報を取得する
-			boost::json::object allRoomInfo = self->m_roomManager->GetAllRoomJson();
+			boost::json::object response = self->m_roomManager->GetAllRoomJson();
 
 			//クライアントに通知する
-			session->Send(allRoomInfo);
+			session->Send(response);
+		}
+		});
+}
+
+void RoomHandlers::RegisterLeaveRoom() {
+	m_messageHandler->RegisterHandler("LEAVE_ROOM", [](std::shared_ptr<Session> session, const boost::json::object& obj) {
+		if (std::shared_ptr<Room> currentRoom = session->GetCurrentRoom().lock()) {
+		//SessionからRoomへの参照を消す
+		boost::json::object response = session->LeaveCurrentRoom();
+
+		//退出したクライアントに通知する
+		session->Send(response);
+
+		//RoomからSessionへの参照を消す	
+		response = currentRoom->RemoveSession(session);
+
+		//部屋に残っている人へ退出したことを知らせる
+		currentRoom->Broadcast(response);
+		}
+		});
+}
+
+void RoomHandlers::RegisterDeleteRoom() {
+	std::weak_ptr<RoomHandlers> weakSelf = shared_from_this();
+
+	m_messageHandler->RegisterHandler("DELETE_ROOM", [weakSelf](std::shared_ptr<Session> session, const boost::json::object& obj) {
+		if (auto self = weakSelf.lock()) {
+			//部屋を削除する
+			boost::json::object response = self->m_roomManager->DeleteRoom(session);
+
+			//クライアントに通知する
+			session->Send(response);
 		}
 		});
 }
