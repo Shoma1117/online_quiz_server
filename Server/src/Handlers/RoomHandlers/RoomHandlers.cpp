@@ -30,8 +30,9 @@ void RoomHandlers::RegisterJoinRoom() {
 			//部屋に参加する
 			boost::json::object response = self->m_roomManager->JoinRoom(session, obj);
 
-			//クライアントに成否通知を送る
-			session->Send(response);
+			//部屋内全員に成否通知を送る
+			std::shared_ptr<Room> room = session->GetCurrentRoom().lock();
+			room->Broadcast(response);
 		}
 		});
 }
