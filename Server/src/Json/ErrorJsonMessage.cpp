@@ -3,7 +3,7 @@
 #include <fstream>
 
 ErrorJsonMessage::ErrorJsonMessage()
-	:m_errorJsonPath("./Json/ErrorMessage.json") { //UTF-8Ç∂Ç·Ç»Ç¢Ç∆äJÇØÇ»Ç¢Ç¡Ç€Ç¢ÇÃÇ≈íçà”
+	:m_errorJsonPath("../../src/Json/ErrorMessage.json") { //UTF-8Ç∂Ç·Ç»Ç¢Ç∆äJÇØÇ»Ç¢Ç¡Ç€Ç¢ÇÃÇ≈íçà”
     ReadErrorJson();
 }
 

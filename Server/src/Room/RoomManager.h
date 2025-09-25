@@ -8,6 +8,7 @@
 #include <boost/uuid/uuid.hpp>
 #include <boost/uuid/uuid_generators.hpp>
 #include <mutex>
+#include <expected>
 
 class RoomManager {
 public:
@@ -28,7 +29,7 @@ public:
 	/// <param name="session">追加するクライアント</param>
 	/// <param name="message"></param>
 	/// <returns>成否判定</returns>
-	boost::json::object JoinRoom(std::weak_ptr<Session> session, const boost::json::object& message);
+	std::expected<boost::json::object, boost::json::object> JoinRoom(std::weak_ptr<Session> session, const boost::json::object& message);
 
 	/// <summary>
 	/// クライアントが参加している部屋を特定し、削除する

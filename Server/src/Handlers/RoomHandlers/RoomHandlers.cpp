@@ -31,11 +31,17 @@ void RoomHandlers::RegisterJoinRoom() {
 	m_messageHandler->RegisterHandler(ClientMessage::JOIN_ROOM, [weakSelf](std::shared_ptr<Session> session, const boost::json::object& obj) {
 		if (auto self = weakSelf.lock()) {
 			//部屋に参加する
-			boost::json::object response = self->m_roomManager->JoinRoom(session, obj);
-
-			//部屋内全員に成否通知を送る
-			std::shared_ptr<Room> room = session->GetCurrentRoom().lock();
-			room->Broadcast(response);
+			auto result = self->m_roomManager->JoinRoom(session, obj);
+			
+			//参加に成功した場合、部屋内全員に知らせる
+			if (result.has_value()) {
+				std::shared_ptr<Room> room = session->GetCurrentRoom().lock();
+				room->Broadcast(result.value());
+			}
+			//失敗したら参加しようとした人にのみエラー文を送る
+			else {
+				session->Send(result.error());
+			}
 		}
 		});
 }

@@ -2,6 +2,10 @@
 #include "../ProjectInstaller.h"
 #include "../Json/JsonProtocol.h"
 
+namespace F = JsonProtocol::Field;
+namespace SM = JsonProtocol::ServerMessage;
+namespace SEMT = JsonProtocol::ServerErrorMessageType;
+
 RoomManager::RoomManager()
 	: m_uuidGenetator(ProjectContext::instance().GetClass<UuidGenerator>())
 	, m_errorJsonMessage(ProjectContext::instance().GetClass<ErrorJsonMessage>() ){
@@ -9,10 +13,6 @@ RoomManager::RoomManager()
 }
 
 boost::json::object RoomManager::CreateRoom(std::weak_ptr<Session> session, const boost::json::object& message) {
-	namespace F = JsonProtocol::Field;
-	namespace SM = JsonProtocol::ServerMessage;
-	namespace SEMT = JsonProtocol::ServerErrorMessageType;
-
 	std::shared_ptr<Session> sp = session.lock();
 
 	//nullチェック
@@ -41,10 +41,7 @@ boost::json::object RoomManager::CreateRoom(std::weak_ptr<Session> session, cons
 	return response;
 }
 
-boost::json::object RoomManager::JoinRoom(std::weak_ptr<Session> session, const boost::json::object& message) {
-	namespace F = JsonProtocol::Field;
-	namespace SM = JsonProtocol::ServerMessage;
-
+std::expected<boost::json::object, boost::json::object> RoomManager::JoinRoom(std::weak_ptr<Session> session, const boost::json::object& message) {
 	//uuidを取り出し、部屋の一覧から一致する部屋を探す
 	std::string targetRoomUuid(message.at(F::ROOM_ID).as_string());
 
@@ -67,51 +64,43 @@ boost::json::object RoomManager::JoinRoom(std::weak_ptr<Session> session, const 
 	}
 
 	//部屋が見つからない場合
-
+	return std::unexpected(m_errorJsonMessage->CreateErrorMessage(SEMT::ROOM_NOT_FOUND));
 }
 
 const boost::json::object RoomManager::DeleteRoom(std::weak_ptr<Session> session) {
-	if (std::shared_ptr<Session> sp = session.lock()) {
-		if (std::shared_ptr<Room> targetRoom = sp->GetCurrentRoom().lock()) {
-			std::lock_guard<std::mutex> lock(m_roomsMutex);
-	
-			//削除する部屋を検索する
-			auto itr = std::find_if(m_rooms.begin(), m_rooms.end(), [&targetRoom](std::shared_ptr<Room> room) {
-				return targetRoom == room;
-				});
+	std::shared_ptr<Session> sp = session.lock();
 
-			//とりあえず例外投げとく
-			if (itr == m_rooms.end()) throw;
+	std::shared_ptr<Room> targetRoom = sp->GetCurrentRoom().lock();
+	//部屋に参加していない場合
+	if (!targetRoom)	return m_errorJsonMessage->CreateErrorMessage(SEMT::NOT_IN_ROOM);
 
-			//ホスト以外は消せないので例外
-			if (session.lock()->GetUuid() != targetRoom->GetHostUuid()) throw;
+	std::lock_guard<std::mutex> lock(m_roomsMutex);
 
-			{
-				namespace F = JsonProtocol::Field;
-				namespace SM = JsonProtocol::ServerMessage;
+	//削除する部屋を検索する
+	auto itr = std::find_if(m_rooms.begin(), m_rooms.end(), [&targetRoom](std::shared_ptr<Room> room) {
+		return targetRoom == room;
+		});
 
-				//レスポンス作成
-				boost::json::object response;
+	//部屋が見つからない場合
+	if (itr == m_rooms.end()) return m_errorJsonMessage->CreateErrorMessage(SEMT::ROOM_NOT_FOUND);
 
-				//削除する前に全員に通知する
-				response[F::TYPE] = SM::ROOM_WILL_DELETE;
-				targetRoom->Broadcast(response);
+	//ホスト以外は消せないのでエラー
+	if (session.lock()->GetUuid() != targetRoom->GetHostUuid()) return m_errorJsonMessage->CreateErrorMessage(SEMT::NOT_HOST);
 
-				//削除する
-				m_rooms.erase(itr);
+	//レスポンス作成
+	boost::json::object response;
 
-				//削除したことを通知する
-				response[F::TYPE] = SM::ROOM_DELETED;
+	//削除する前に全員に通知する
+	response[F::TYPE] = SM::ROOM_WILL_DELETE;
+	targetRoom->Broadcast(response);
 
-				return response;
-			}
-		}
+	//削除する
+	m_rooms.erase(itr);
 
-		//部屋に参加していない場合
+	//削除したことを通知する
+	response[F::TYPE] = SM::ROOM_DELETED;
 
-	}
-
-	//セッション切れの場合
+	return response;
 }
 
 size_t RoomManager::GetRoomNum() const {
@@ -143,20 +132,15 @@ boost::json::object RoomManager::GetAllRoomJson() const {
 	//roomsの部分
 	boost::json::array roomObjArray;
 
-	{
-		namespace F = JsonProtocol::Field;
-		namespace SM = JsonProtocol::ServerMessage;
+	response[F::TYPE] = SM::ROOM_LIST;
 
-		response[F::TYPE] = SM::ROOM_LIST;
-
-		//Room情報を取り出してjson配列へ格納
-		for (auto itr : m_rooms) {
-			roomObjArray.push_back(itr->GetRoomInfo());
-		}
-
-		//結合する
-		response[F::ROOMS] = roomObjArray;
-
-		return response;
+	//Room情報を取り出してjson配列へ格納
+	for (auto itr : m_rooms) {
+		roomObjArray.push_back(itr->GetRoomInfo());
 	}
+
+	//結合する
+	response[F::ROOMS] = roomObjArray;
+
+	return response;
 }
