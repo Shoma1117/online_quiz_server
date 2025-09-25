@@ -2,6 +2,7 @@
 #include "SessionManager.h"
 #include "../ProjectInstaller.h"
 #include "../Handlers/MessageHandler.h"
+#include "../Json/JsonProtocol.h"
 #include <iostream>
 #include <boost/json.hpp>
 
@@ -103,15 +104,17 @@ void Session::OnWriteComplete(boost::beast::error_code ec) {
 }
 
 const boost::json::object Session::SetName(const boost::json::object& obj) {
-	std::string userName(obj.at("nickName").as_string());
+	namespace F = JsonProtocol::Field;
+	namespace SM = JsonProtocol::ServerMessage;
 
+	//jsonから名前を取り出しセットする
+	std::string userName(obj.at(F::NICK_NAME).as_string());
 	m_username = userName;
 
 	//レスポンス作成
 	boost::json::object response;
-	response["type"] = "NAME_SET";
-	response["nickName"] = m_username;
-
+	response[F::TYPE] = SM::NAME_SET;
+	response[F::NICK_NAME] = m_username;
 	return response;
 }
 
@@ -136,8 +139,13 @@ const boost::json::object Session::LeaveCurrentRoom() {
 	m_currentJoinRoom.reset();
 
 	//レスポンス作成
-	boost::json::object response;
-	response["type"] = "LEFT_ROOM";
+	{
+		namespace F = JsonProtocol::Field;
+		namespace SM = JsonProtocol::ServerMessage;
 
-	return response;
+		boost::json::object response;
+		response[F::TYPE] = SM::LEFT_ROOM;
+
+		return response;
+	}
 }

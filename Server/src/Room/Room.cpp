@@ -1,4 +1,5 @@
 #include "Room.h"
+#include "../Json/JsonProtocol.h"
 
 Room::Room(const std::string& uuid, const std::string& roomName, const std::string hostName, const std::string hostUuid, const std::string& category)
 	: m_uuid(uuid)
@@ -31,8 +32,13 @@ const boost::json::object Room::RemoveSession(std::weak_ptr<Session> targetSessi
 
 	//レスポンス作成。部屋に残っている人に送信する。退出した人には送信しない
 	boost::json::object response;
-	response["type"] = "PLAYER_LEFT";
-	response["playerName"] = tsp->GetNickName();
+	{
+		namespace F = JsonProtocol::Field;
+		namespace SM = JsonProtocol::ServerMessage;
+
+		response[F::TYPE] = SM::PLAYER_LEFT;
+		response[F::PLAYER_NAME] = tsp->GetNickName();
+	}
 
 	return response;
 }
@@ -65,12 +71,16 @@ const std::string& Room::GetRoomName() const {
 boost::json::object Room::GetRoomInfo() const {
 	boost::json::object roomInfoObj;
 
-	//一旦最低限の情報を返す。後で追加する
-	roomInfoObj["roomId"] = m_uuid;
-	roomInfoObj["roomName"] = m_roomName;
-	roomInfoObj["hostName"] = m_hostName;
-	roomInfoObj["category"] = m_category;
-	roomInfoObj["playerCount"] = GetSessionNum();
+	//部屋情報をjsonにして返す
+	{
+		namespace F = JsonProtocol::Field;
+
+		roomInfoObj[F::ROOM_ID] = m_uuid;
+		roomInfoObj[F::ROOM_NAME] = m_roomName;
+		roomInfoObj[F::HOST_NAME] = m_hostName;
+		roomInfoObj[F::CATEGORY] = m_category;
+		roomInfoObj[F::PLAYER_COUNT] = GetSessionNum();
+	}
 
 	return roomInfoObj;
 }

@@ -1,5 +1,6 @@
 #include "RoomManager.h"
 #include "../ProjectInstaller.h"
+#include "../Json/JsonProtocol.h"
 
 RoomManager::RoomManager()
 	: m_uuidGenetator(ProjectContext::instance().GetClass<UuidGenerator>()) {
@@ -7,10 +8,13 @@ RoomManager::RoomManager()
 }
 
 boost::json::object RoomManager::CreateRoom(std::weak_ptr<Session> session, const boost::json::object& message) {
+	namespace F = JsonProtocol::Field;
+	namespace SM = JsonProtocol::ServerMessage;
+
 	//部屋の作成に必要な情報を取り出す
 	std::string uuid = m_uuidGenetator->GenerateUuid();
-	std::string roomName(message.at("roomName").as_string());
-	std::string category(message.at("category").as_string());
+	std::string roomName(message.at(F::ROOM_NAME).as_string());
+	std::string category(message.at(F::CATEGORY).as_string());
 
 	std::shared_ptr<Session> sp = session.lock();
 
@@ -26,29 +30,33 @@ boost::json::object RoomManager::CreateRoom(std::weak_ptr<Session> session, cons
 
 	//成否通知を作成する
 	boost::json::object response;
-	response["type"] = "ROOM_CREATED";
-	response["roomId"] = uuid;
+	response[F::TYPE] = SM::ROOM_CREATED;
+	response[F::ROOM_ID] = uuid;
 
 	return response;
 }
 
 boost::json::object RoomManager::JoinRoom(std::weak_ptr<Session> session, const boost::json::object& message) {
+	namespace F = JsonProtocol::Field;
+	namespace SM = JsonProtocol::ServerMessage;
+
 	//uuidを取り出し、部屋の一覧から一致する部屋を探す
-	std::string targetRoomUuid(message.at("roomId").as_string());
+	std::string targetRoomUuid(message.at(F::ROOM_ID).as_string());
 
 	std::lock_guard<std::mutex> lock(m_roomsMutex);
 	boost::json::object response;
 
+	//部屋を検索
 	for (auto room : m_rooms) {
 		if (room->GetUuid() == targetRoomUuid) {
 			room->AddSession(session);
 			session.lock()->SetCurrentRoom(room);
 
 			//クライアントへ送信するレスポンス作成
-			response["type"] = "PLAYER_JOINED";
-			response["nickName"] = session.lock()->GetNickName();
-			response["playerList"] = room->GetAllSessionName();
-			response["currentCount"] = room->GetSessionNum();
+			response[F::TYPE] = SM::PLAYER_JOINED;
+			response[F::NICK_NAME] = session.lock()->GetNickName();
+			response[F::PLAYER_LIST] = room->GetAllSessionName();
+			response[F::CURRENT_COUNT] = room->GetSessionNum();
 			break;
 		}
 	}
@@ -72,18 +80,25 @@ const boost::json::object RoomManager::DeleteRoom(std::weak_ptr<Session> session
 	//ホスト以外は消せないので例外
 	if (session.lock()->GetUuid() != targetRoom->GetHostUuid()) throw;
 
-	//削除する前に全員に通知する
-	boost::json::object response;
-	response["type"] = "ROOM_WILL_DELETE";
-	targetRoom->Broadcast(response);
+	{
+		namespace F = JsonProtocol::Field;
+		namespace SM = JsonProtocol::ServerMessage;
 
-	//削除する
-	m_rooms.erase(itr);
+		//レスポンス作成
+		boost::json::object response;
 
-	//レスポンス作成
-	response["type"] = "ROOM_DELETED";
+		//削除する前に全員に通知する
+		response[F::TYPE] = SM::ROOM_WILL_DELETE;
+		targetRoom->Broadcast(response);
 
-	return response;
+		//削除する
+		m_rooms.erase(itr);
+
+		//削除したことを通知する
+		response[F::TYPE] = SM::ROOM_DELETED;
+
+		return response;
+	}
 }
 
 size_t RoomManager::GetRoomNum() const {
@@ -115,13 +130,20 @@ boost::json::object RoomManager::GetAllRoomJson() const {
 	//roomsの部分
 	boost::json::array roomObjArray;
 
-	response["type"] = "ROOM_LIST";
-	for (auto itr : m_rooms) {
-		roomObjArray.push_back(itr->GetRoomInfo());
+	{
+		namespace F = JsonProtocol::Field;
+		namespace SM = JsonProtocol::ServerMessage;
+
+		response[F::TYPE] = SM::ROOM_LIST;
+
+		//Room情報を取り出してjson配列へ格納
+		for (auto itr : m_rooms) {
+			roomObjArray.push_back(itr->GetRoomInfo());
+		}
+
+		//結合する
+		response[F::ROOMS] = roomObjArray;
+
+		return response;
 	}
-
-	//結合する
-	response["rooms"] = roomObjArray;
-
-	return response;
 }

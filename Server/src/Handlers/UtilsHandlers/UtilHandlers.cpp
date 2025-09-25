@@ -1,5 +1,6 @@
 #include "utilHandlers.h"
 #include "../../ProjectInstaller.h"
+#include "../../Json/JsonProtocol.h"
 #include <boost/json.hpp>
 
 UtilHandlers::UtilHandlers()
@@ -10,7 +11,7 @@ UtilHandlers::UtilHandlers()
 void UtilHandlers::RegisterSetSessiontName() {
 	std::weak_ptr<UtilHandlers> weakSelf = shared_from_this();
 
-	m_messageHandler->RegisterHandler("SET_NAME", [weakSelf](std::shared_ptr<Session> session, const boost::json::object& obj) {
+	m_messageHandler->RegisterHandler(JsonProtocol::ClientMessage::SET_NAME, [weakSelf](std::shared_ptr<Session> session, const boost::json::object& obj) {
 		if (auto self = weakSelf.lock()) {
 			//–¼‘O‚ðÝ’è‚·‚é
 			boost::json::object response = session->SetName(obj);

@@ -1,0 +1,48 @@
+#pragma once
+#include <string_view>
+
+namespace JsonProtocol {
+	/// <summary>
+	/// クライアント←→サーバーで共通で使用するjsonのkey
+	/// </summary>
+	namespace Field {
+		constexpr std::string_view TYPE = "type";
+		constexpr std::string_view ROOM_ID = "roomId";
+		constexpr std::string_view ROOM_NAME = "roomName";
+		constexpr std::string_view NICK_NAME = "nickName";
+		constexpr std::string_view PLAYER_NAME = "playerName";
+		constexpr std::string_view PLAYER_LIST = "playerList";
+		constexpr std::string_view CATEGORY = "category";
+		constexpr std::string_view HOST_NAME = "hostName";
+		constexpr std::string_view PLAYER_COUNT = "playerCount";
+		constexpr std::string_view CURRENT_COUNT = "currentCount";
+		constexpr std::string_view ROOMS = "rooms";
+		constexpr std::string_view MESSAGE = "message";
+	}
+
+	/// <summary>
+	/// クライアント→サーバーで使用するjsonのkey
+	/// </summary>
+	namespace ClientMessage {
+		constexpr std::string_view SET_NAME = "SET_NAME";
+		constexpr std::string_view CREATE_ROOM = "CREATE_ROOM";
+		constexpr std::string_view JOIN_ROOM = "JOIN_ROOM";
+		constexpr std::string_view GET_ROOM_LIST = "GET_ROOM_LIST";
+		constexpr std::string_view LEAVE_ROOM = "LEAVE_ROOM";
+		constexpr std::string_view DELETE_ROOM = "DELETE_ROOM";
+	}
+
+	/// <summary>
+	/// サーバー→クライアントで使用するjsonのkey
+	/// </summary>
+	namespace ServerMessage {
+		constexpr std::string_view ROOM_CREATED = "ROOM_CREATED";
+		constexpr std::string_view PLAYER_JOINED = "PLAYER_JOINED";
+		constexpr std::string_view ROOM_WILL_DELETE = "ROOM_WILL_DELETE";
+		constexpr std::string_view ROOM_DELETED = "ROOM_DELETED";
+		constexpr std::string_view ROOM_LIST = "ROOM_LIST";
+		constexpr std::string_view PLAYER_LEFT = "PLAYER_LEFT";
+		constexpr std::string_view NAME_SET = "NAME_SET";
+		constexpr std::string_view LEFT_ROOM = "LEFT_ROOM";
+	}
+}

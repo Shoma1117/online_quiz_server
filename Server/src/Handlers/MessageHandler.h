@@ -24,7 +24,7 @@ public:
 	/// </summary>
 	/// <param name="type">ˆ—‚ÌƒL[</param>
 	/// <param name="handler">s‚¤ˆ—</param>
-	void RegisterHandler(std::string type, std::function<void(std::shared_ptr<Session>, const boost::json::object&)> handler);
+	void RegisterHandler(const std::string_view type, std::function<void(std::shared_ptr<Session>, const boost::json::object&)> handler);
 
 	/// <summary>
 	/// ˆ—‚ğU‚è•ª‚¯‚é
@@ -34,5 +34,5 @@ public:
 	void Dispatch(std::shared_ptr<Session> session, const boost::json::object& message);
 
 private:
-	std::unordered_map<std::string, std::function<void(std::shared_ptr<Session>, const boost::json::object&)>> m_handlers;
+	std::unordered_map<std::string_view, std::function<void(std::shared_ptr<Session>, const boost::json::object&)>> m_handlers;
 };

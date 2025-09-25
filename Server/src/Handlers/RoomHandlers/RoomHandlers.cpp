@@ -1,6 +1,9 @@
 #include "RoomHandlers.h"
 #include "../../ProjectInstaller.h"
+#include "../../Json/JsonProtocol.h"
 #include <boost/json.hpp>
+
+using namespace JsonProtocol;
 
 RoomHandlers::RoomHandlers()
 	: m_messageHandler(ProjectContext::instance().GetClass<MessageHandler>())
@@ -11,7 +14,7 @@ RoomHandlers::RoomHandlers()
 void RoomHandlers::RegisterCreateRoom() {
 	std::weak_ptr<RoomHandlers> weakSelf = shared_from_this();
 
-	m_messageHandler->RegisterHandler("CREATE_ROOM", [weakSelf](std::shared_ptr<Session> session, const boost::json::object& obj) {
+	m_messageHandler->RegisterHandler(ClientMessage::CREATE_ROOM, [weakSelf](std::shared_ptr<Session> session, const boost::json::object& obj) {
 		if (auto self = weakSelf.lock()) {
 			//•”‰®‚ðì¬‚·‚é
 			boost::json::object response = self->m_roomManager->CreateRoom(session, obj);
@@ -25,7 +28,7 @@ void RoomHandlers::RegisterCreateRoom() {
 void RoomHandlers::RegisterJoinRoom() {
 	std::weak_ptr<RoomHandlers> weakSelf = shared_from_this();
 
-	m_messageHandler->RegisterHandler("JOIN_ROOM", [weakSelf](std::shared_ptr<Session> session, const boost::json::object& obj) {
+	m_messageHandler->RegisterHandler(ClientMessage::JOIN_ROOM, [weakSelf](std::shared_ptr<Session> session, const boost::json::object& obj) {
 		if (auto self = weakSelf.lock()) {
 			//•”‰®‚ÉŽQ‰Á‚·‚é
 			boost::json::object response = self->m_roomManager->JoinRoom(session, obj);
@@ -40,7 +43,7 @@ void RoomHandlers::RegisterJoinRoom() {
 void RoomHandlers::RegisterGetRoomInfos() {
 	std::weak_ptr<RoomHandlers> weakSelf = shared_from_this();
 
-	m_messageHandler->RegisterHandler("GET_ROOM_LIST", [weakSelf](std::shared_ptr<Session> session, const boost::json::object& obj) {
+	m_messageHandler->RegisterHandler(ClientMessage::GET_ROOM_LIST, [weakSelf](std::shared_ptr<Session> session, const boost::json::object& obj) {
 		if (auto self = weakSelf.lock()) {
 			//‚·‚×‚Ä‚Ì•”‰®î•ñ‚ðŽæ“¾‚·‚é
 			boost::json::object response = self->m_roomManager->GetAllRoomJson();
@@ -52,7 +55,7 @@ void RoomHandlers::RegisterGetRoomInfos() {
 }
 
 void RoomHandlers::RegisterLeaveRoom() {
-	m_messageHandler->RegisterHandler("LEAVE_ROOM", [](std::shared_ptr<Session> session, const boost::json::object& obj) {
+	m_messageHandler->RegisterHandler(ClientMessage::LEAVE_ROOM, [](std::shared_ptr<Session> session, const boost::json::object& obj) {
 		if (std::shared_ptr<Room> currentRoom = session->GetCurrentRoom().lock()) {
 		//Session‚©‚çRoom‚Ö‚ÌŽQÆ‚ðÁ‚·
 		boost::json::object response = session->LeaveCurrentRoom();
@@ -72,7 +75,7 @@ void RoomHandlers::RegisterLeaveRoom() {
 void RoomHandlers::RegisterDeleteRoom() {
 	std::weak_ptr<RoomHandlers> weakSelf = shared_from_this();
 
-	m_messageHandler->RegisterHandler("DELETE_ROOM", [weakSelf](std::shared_ptr<Session> session, const boost::json::object& obj) {
+	m_messageHandler->RegisterHandler(ClientMessage::DELETE_ROOM, [weakSelf](std::shared_ptr<Session> session, const boost::json::object& obj) {
 		if (auto self = weakSelf.lock()) {
 			//•”‰®‚ðíœ‚·‚é
 			boost::json::object response = self->m_roomManager->DeleteRoom(session);
