@@ -13,7 +13,7 @@ public:
 	/// <summary>
 	/// セッションにクライアント名をセットする
 	/// </summary>
-	void RegisterSetSessiontName();
+	void RegisterSetSessionName();
 
 private:
 	std::shared_ptr<MessageHandler> m_messageHandler;

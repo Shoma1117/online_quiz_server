@@ -8,7 +8,7 @@ UtilHandlers::UtilHandlers()
 
 }
 
-void UtilHandlers::RegisterSetSessiontName() {
+void UtilHandlers::RegisterSetSessionName() {
 	std::weak_ptr<UtilHandlers> weakSelf = shared_from_this();
 
 	m_messageHandler->RegisterHandler(JsonProtocol::ClientMessage::SET_NAME, [weakSelf](std::shared_ptr<Session> session, const boost::json::object& obj) {

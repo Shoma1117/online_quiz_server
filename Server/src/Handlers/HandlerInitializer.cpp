@@ -8,7 +8,7 @@ HandlerInitializer::HandlerInitializer()
 
 void HandlerInitializer::RegisterHandlers() {
 
-	m_utilHandlers->RegisterSetSessiontName();
+	m_utilHandlers->RegisterSetSessionName();
 
 	m_roomHandlers->RegisterCreateRoom();
 	m_roomHandlers->RegisterGetRoomInfos();
