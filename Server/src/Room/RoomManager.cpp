@@ -3,20 +3,25 @@
 #include "../Json/JsonProtocol.h"
 
 RoomManager::RoomManager()
-	: m_uuidGenetator(ProjectContext::instance().GetClass<UuidGenerator>()) {
+	: m_uuidGenetator(ProjectContext::instance().GetClass<UuidGenerator>())
+	, m_errorJsonMessage(ProjectContext::instance().GetClass<ErrorJsonMessage>() ){
 
 }
 
 boost::json::object RoomManager::CreateRoom(std::weak_ptr<Session> session, const boost::json::object& message) {
 	namespace F = JsonProtocol::Field;
 	namespace SM = JsonProtocol::ServerMessage;
+	namespace SEMT = JsonProtocol::ServerErrorMessageType;
+
+	std::shared_ptr<Session> sp = session.lock();
+
+	//nullチェック
+	if (sp->GetNickName().empty()) return m_errorJsonMessage->CreateErrorMessage(SEMT::NOT_SET_NAME);
 
 	//部屋の作成に必要な情報を取り出す
 	std::string uuid = m_uuidGenetator->GenerateUuid();
 	std::string roomName(message.at(F::ROOM_NAME).as_string());
 	std::string category(message.at(F::CATEGORY).as_string());
-
-	std::shared_ptr<Session> sp = session.lock();
 
 	//ルームを作成する。引数は構造体にまとめてもいいかも。そんなに多くないからとりあえず別々に渡す
 	std::shared_ptr<Room> room = std::make_shared<Room>(uuid, roomName, sp->GetNickName(), sp->GetUuid(), category);
@@ -57,48 +62,56 @@ boost::json::object RoomManager::JoinRoom(std::weak_ptr<Session> session, const 
 			response[F::NICK_NAME] = session.lock()->GetNickName();
 			response[F::PLAYER_LIST] = room->GetAllSessionName();
 			response[F::CURRENT_COUNT] = room->GetSessionNum();
-			break;
+			return response;
 		}
 	}
 
-	return response;
+	//部屋が見つからない場合
+
 }
 
 const boost::json::object RoomManager::DeleteRoom(std::weak_ptr<Session> session) {
-	std::shared_ptr<Room> targetRoom = session.lock()->GetCurrentRoom().lock();
-
-	std::lock_guard<std::mutex> lock(m_roomsMutex);
+	if (std::shared_ptr<Session> sp = session.lock()) {
+		if (std::shared_ptr<Room> targetRoom = sp->GetCurrentRoom().lock()) {
+			std::lock_guard<std::mutex> lock(m_roomsMutex);
 	
-	//削除する部屋を検索する
-	auto itr = std::find_if(m_rooms.begin(), m_rooms.end(), [&targetRoom](std::shared_ptr<Room> room) {
-		return targetRoom == room;
-		});
+			//削除する部屋を検索する
+			auto itr = std::find_if(m_rooms.begin(), m_rooms.end(), [&targetRoom](std::shared_ptr<Room> room) {
+				return targetRoom == room;
+				});
 
-	//とりあえず例外投げとく
-	if (itr == m_rooms.end()) throw;
+			//とりあえず例外投げとく
+			if (itr == m_rooms.end()) throw;
 
-	//ホスト以外は消せないので例外
-	if (session.lock()->GetUuid() != targetRoom->GetHostUuid()) throw;
+			//ホスト以外は消せないので例外
+			if (session.lock()->GetUuid() != targetRoom->GetHostUuid()) throw;
 
-	{
-		namespace F = JsonProtocol::Field;
-		namespace SM = JsonProtocol::ServerMessage;
+			{
+				namespace F = JsonProtocol::Field;
+				namespace SM = JsonProtocol::ServerMessage;
 
-		//レスポンス作成
-		boost::json::object response;
+				//レスポンス作成
+				boost::json::object response;
 
-		//削除する前に全員に通知する
-		response[F::TYPE] = SM::ROOM_WILL_DELETE;
-		targetRoom->Broadcast(response);
+				//削除する前に全員に通知する
+				response[F::TYPE] = SM::ROOM_WILL_DELETE;
+				targetRoom->Broadcast(response);
 
-		//削除する
-		m_rooms.erase(itr);
+				//削除する
+				m_rooms.erase(itr);
 
-		//削除したことを通知する
-		response[F::TYPE] = SM::ROOM_DELETED;
+				//削除したことを通知する
+				response[F::TYPE] = SM::ROOM_DELETED;
 
-		return response;
+				return response;
+			}
+		}
+
+		//部屋に参加していない場合
+
 	}
+
+	//セッション切れの場合
 }
 
 size_t RoomManager::GetRoomNum() const {

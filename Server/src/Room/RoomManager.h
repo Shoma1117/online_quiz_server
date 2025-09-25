@@ -1,13 +1,13 @@
 #pragma once
 #include "Room.h"
 #include "../libs/Uuid/UuidGenerator.h"
+#include "../Json/ErrorJsonMessage.h"
 #include <boost/json.hpp>
 #include <vector>
 #include <memory>
 #include <boost/uuid/uuid.hpp>
 #include <boost/uuid/uuid_generators.hpp>
 #include <mutex>
-#include <boost/json.hpp>
 
 class RoomManager {
 public:
@@ -54,4 +54,5 @@ private:
 	std::vector<std::shared_ptr<Room>> m_rooms;
 	mutable std::mutex m_roomsMutex;
 	std::shared_ptr<UuidGenerator> m_uuidGenetator;
+	std::shared_ptr<ErrorJsonMessage> m_errorJsonMessage;
 };

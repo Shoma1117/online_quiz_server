@@ -5,12 +5,14 @@
 #include "session/SessionManager.h"
 #include "libs/Uuid//UuidGenerator.h"
 #include "Room/RoomManager.h"
+#include "Json/ErrorJsonMessage.h"
 
 class ProjectInstaller : public IInstaller
 {
 public:
 	void InstallBindings() override
 	{
+		ProjectContext::instance().Bind<ErrorJsonMessage>();
 		ProjectContext::instance().Bind<MessageHandler>();
 		ProjectContext::instance().Bind<SessionManager>();
 		ProjectContext::instance().Bind<UuidGenerator>();
