@@ -52,7 +52,10 @@ void Session::Read() {
 		}
 		//エラー処理
 		else {
-			//サーバーに切断を通知する
+			//切断されたセッションの情報を削除する
+			if (auto room = self->GetCurrentRoom().lock()) {
+				room->RemoveSession(self);
+			}
 			if (auto sessionManager = self->m_sessionManager.lock()) {
 				sessionManager->RemoveSession(self->m_uuid);
 			}

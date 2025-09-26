@@ -25,9 +25,6 @@ const boost::json::object Room::RemoveSession(std::weak_ptr<Session> targetSessi
 		return sp == tsp;
 		});
 
-	//見つからなかったらとりあえず例外投げとく
-	if (itr == m_sessions.end()) throw;
-
 	m_sessions.erase(itr);
 
 	//レスポンス作成。部屋に残っている人に送信する。退出した人には送信しない
