@@ -50,9 +50,11 @@ namespace JsonProtocol {
 	/// サーバー→クライアントに送るエラーメッセージjsonのkey。valueはErrorMessage.jsonに定義しているため、keyを合わせる必要あり。要改善かも
 	/// </summary>
 	namespace ServerErrorMessageType {
-		constexpr std::string_view ROOM_NOT_FOUND = "ROOM_NOT_FOUND";	//部屋が見つからないとき
-		constexpr std::string_view NOT_HOST = "NOT_HOST";				//ホストしかできない操作をホスト以外が行おうとしたとき
-		constexpr std::string_view NOT_IN_ROOM = "NOT_IN_ROOM";			//部屋に参加していないにも関わらず部屋に入っていないとできない操作をしたとき
-		constexpr std::string_view NOT_SET_NAME = "NOT_SET_NAME";		//名前が設定されていないとき
+		constexpr std::string_view ROOM_NOT_FOUND = "ROOM_NOT_FOUND";		//部屋が見つからないとき
+		constexpr std::string_view ROOM_MAX_PLAYERS = "ROOM_MAX_PLAYERS";	//部屋が満員だった時
+		constexpr std::string_view NOT_HOST = "NOT_HOST";					//ホストしかできない操作をホスト以外が行おうとしたとき
+		constexpr std::string_view NOT_IN_ROOM = "NOT_IN_ROOM";				//部屋に参加していないにも関わらず部屋に入っていないとできない操作をしたとき
+		constexpr std::string_view YOU_IN_ROOM = "YOU_IN_ROOM";				//すでに部屋に参加しているとき
+		constexpr std::string_view NOT_SET_NAME = "NOT_SET_NAME";			//名前が設定されていないとき
 	}
 }

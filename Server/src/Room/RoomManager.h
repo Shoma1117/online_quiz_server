@@ -2,6 +2,7 @@
 #include "Room.h"
 #include "../libs/Uuid/UuidGenerator.h"
 #include "../Json/ErrorJsonMessage.h"
+#include "RoomSettings.h"
 #include <boost/json.hpp>
 #include <vector>
 #include <memory>
@@ -28,7 +29,7 @@ public:
 	/// </summary>
 	/// <param name="session">追加するクライアント</param>
 	/// <param name="message"></param>
-	/// <returns>成否判定</returns>
+	/// <returns>成否判定。参加したら全員に通知、失敗したら参加を試みた人にのみ送信したいのでexpectedで分岐できるように</returns>
 	std::expected<boost::json::object, boost::json::object> JoinRoom(std::weak_ptr<Session> session, const boost::json::object& message);
 
 	/// <summary>
@@ -56,4 +57,5 @@ private:
 	mutable std::mutex m_roomsMutex;
 	std::shared_ptr<UuidGenerator> m_uuidGenetator;
 	std::shared_ptr<ErrorJsonMessage> m_errorJsonMessage;
+	std::shared_ptr<RoomSettings> m_roomSettings;
 };

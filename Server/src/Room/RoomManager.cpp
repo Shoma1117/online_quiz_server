@@ -1,21 +1,25 @@
 #include "RoomManager.h"
 #include "../ProjectInstaller.h"
 #include "../Json/JsonProtocol.h"
-
+#include <iostream>
 namespace F = JsonProtocol::Field;
 namespace SM = JsonProtocol::ServerMessage;
 namespace SEMT = JsonProtocol::ServerErrorMessageType;
 
 RoomManager::RoomManager()
 	: m_uuidGenetator(ProjectContext::instance().GetClass<UuidGenerator>())
-	, m_errorJsonMessage(ProjectContext::instance().GetClass<ErrorJsonMessage>() ){
+	, m_errorJsonMessage(ProjectContext::instance().GetClass<ErrorJsonMessage>())
+	, m_roomSettings(std::make_shared<RoomSettings>()){
 
 }
 
 boost::json::object RoomManager::CreateRoom(std::weak_ptr<Session> session, const boost::json::object& message) {
 	std::shared_ptr<Session> sp = session.lock();
 
-	//nullチェック
+	//すでに部屋に参加しているならエラー
+	if (!sp->GetCurrentRoom().expired()) return m_errorJsonMessage->CreateErrorMessage(SEMT::YOU_IN_ROOM);
+
+	//名前が設定されていなければエラー
 	if (sp->GetNickName().empty()) return m_errorJsonMessage->CreateErrorMessage(SEMT::NOT_SET_NAME);
 
 	//部屋の作成に必要な情報を取り出す
@@ -42,6 +46,14 @@ boost::json::object RoomManager::CreateRoom(std::weak_ptr<Session> session, cons
 }
 
 std::expected<boost::json::object, boost::json::object> RoomManager::JoinRoom(std::weak_ptr<Session> session, const boost::json::object& message) {
+	std::shared_ptr<Session> sp = session.lock();
+
+	//すでに部屋に参加しているならエラー
+	if(!sp->GetCurrentRoom().expired()) return std::unexpected(m_errorJsonMessage->CreateErrorMessage(SEMT::YOU_IN_ROOM));
+	
+	//名前が設定されていなければエラー
+	if (sp->GetNickName().empty()) return m_errorJsonMessage->CreateErrorMessage(SEMT::NOT_SET_NAME);
+
 	//uuidを取り出し、部屋の一覧から一致する部屋を探す
 	std::string targetRoomUuid(message.at(F::ROOM_ID).as_string());
 
@@ -51,12 +63,16 @@ std::expected<boost::json::object, boost::json::object> RoomManager::JoinRoom(st
 	//部屋を検索
 	for (auto room : m_rooms) {
 		if (room->GetUuid() == targetRoomUuid) {
-			room->AddSession(session);
-			session.lock()->SetCurrentRoom(room);
+
+			//人数がいっぱいならエラー
+			if (room->GetSessionNum() >= m_roomSettings->GetMaxRoomPlayerNum())	return std::unexpected(m_errorJsonMessage->CreateErrorMessage(SEMT::ROOM_MAX_PLAYERS));
+
+			room->AddSession(sp);
+			sp->SetCurrentRoom(room);
 
 			//クライアントへ送信するレスポンス作成
 			response[F::TYPE] = SM::PLAYER_JOINED;
-			response[F::NICK_NAME] = session.lock()->GetNickName();
+			response[F::NICK_NAME] = sp->GetNickName();
 			response[F::PLAYER_LIST] = room->GetAllSessionName();
 			response[F::CURRENT_COUNT] = room->GetSessionNum();
 			return response;

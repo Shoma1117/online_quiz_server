@@ -1,6 +1,8 @@
 {
     "ROOM_NOT_FOUND": "部屋が見つかりません",
+    "ROOM_MAX_PLAYERS": "部屋が満員です",
     "NOT_HOST": "あなたはホストではありません",
     "NOT_IN_ROOM": "まだ部屋に参加していません",
+    "YOU_IN_ROOM" :  "すでに部屋に参加しています",
     "NOT_SET_NAME": "名前が設定されていません"
 }  
