@@ -1,14 +1,15 @@
 #pragma once
 #include "../session/Session.h"
+#include "../libs/Ovserver/ReactiveProperty.h"
 #include <memory>
 #include <vector>
 #include <boost/json.hpp>
 #include <mutex>
 
-class Room {
+class Room : public std::enable_shared_from_this<Room> {
 public:
 	/// <summary>
-	/// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	/// </summary>
 	/// <param name="m_uuid"></param>
 	/// <param name="m_roomName"></param>
@@ -16,58 +17,63 @@ public:
 	~Room() = default;
 
 	/// <summary>
-	/// ƒ‹[ƒ€‚ÉƒZƒbƒVƒ‡ƒ“‚ğ’Ç‰Á‚·‚é
+	/// ãƒ«ãƒ¼ãƒ ã«ã‚»ãƒƒã‚·ãƒ§ãƒ³ã‚’è¿½åŠ ã™ã‚‹
 	/// </summary>
 	/// <param name="session"></param>
 	void AddSession(std::weak_ptr<Session> session);
 
 	/// <summary>
-	/// ƒZƒbƒVƒ‡ƒ“‚ğíœ‚·‚é
+	/// ã‚»ãƒƒã‚·ãƒ§ãƒ³ã‚’å‰Šé™¤ã™ã‚‹
 	/// </summary>
-	/// <param name="session">íœ‚·‚éƒZƒbƒVƒ‡ƒ“</param>
+	/// <param name="session">å‰Šé™¤ã™ã‚‹ã‚»ãƒƒã‚·ãƒ§ãƒ³</param>
 	const boost::json::object RemoveSession(std::weak_ptr<Session> targetSession);
 
 	/// <summary>
-	/// •”‰®“à‚ÌƒZƒbƒVƒ‡ƒ“‚ÉƒƒbƒZ\ƒW‚ğ‘—M‚·‚é
+	/// éƒ¨å±‹å†…ã®ã‚»ãƒƒã‚·ãƒ§ãƒ³ã«ãƒ¡ãƒƒã‚»â€•ã‚¸ã‚’é€ä¿¡ã™ã‚‹
 	/// </summary>
 	/// <param name="message"></param>
 	void Broadcast(const boost::json::object& message) const;
 
 	/// <summary>
-	/// “üº’†‚Ìƒƒ“ƒo[”‚ğæ“¾‚·‚éƒQƒbƒ^[
+	/// å…¥å®¤ä¸­ã®ãƒ¡ãƒ³ãƒãƒ¼æ•°ã‚’å–å¾—ã™ã‚‹ã‚²ãƒƒã‚¿ãƒ¼
 	/// </summary>
 	/// <returns></returns>
 	const size_t GetSessionNum() const;
 
 	/// <summary>
-	/// •”‰®‚Ìuuid‚ğæ“¾‚·‚éƒQƒbƒ^[
+	/// éƒ¨å±‹ã®uuidã‚’å–å¾—ã™ã‚‹ã‚²ãƒƒã‚¿ãƒ¼
 	/// </summary>
 	/// <returns></returns>
 	const std::string& GetUuid() const;
 
 	/// <summary>
-	/// •”‰®–¼‚ğæ“¾‚·‚éƒQƒbƒ^[
+	/// éƒ¨å±‹åã‚’å–å¾—ã™ã‚‹ã‚²ãƒƒã‚¿ãƒ¼
 	/// </summary>
 	/// <returns></returns>
 	const std::string& GetRoomName() const;
 
 	/// <summary>
-	/// •”‰®î•ñ‚ğjson‚É®Œ`‚µ‚Äæ“¾‚·‚é
+	/// éƒ¨å±‹æƒ…å ±ã‚’jsonã«æ•´å½¢ã—ã¦å–å¾—ã™ã‚‹
 	/// </summary>
 	/// <returns></returns>
 	boost::json::object GetRoomInfo() const;
 
 	/// <summary>
-	/// •”‰®‚ÉQ‰Á‚µ‚Ä‚¢‚él‚ÌƒjƒbƒNƒl[ƒ€‚ğjson”z—ñŒ`®‚Åæ“¾‚·‚é
+	/// éƒ¨å±‹ã«å‚åŠ ã—ã¦ã„ã‚‹äººã®ãƒ‹ãƒƒã‚¯ãƒãƒ¼ãƒ ã‚’jsoné…åˆ—å½¢å¼ã§å–å¾—ã™ã‚‹
 	/// </summary>
 	/// <returns></returns>
 	const boost::json::array GetAllSessionName() const;
 
 	/// <summary>
-	/// ƒzƒXƒg‚ÌUuid‚ğæ“¾‚·‚é
+	/// ãƒ›ã‚¹ãƒˆã®Uuidã‚’å–å¾—ã™ã‚‹
 	/// </summary>
 	/// <returns></returns>
 	const std::string GetHostUuid() const;
+
+	/// <summary>
+	/// m_sessionNumãŒ0äººã«ãªã£ãŸæ™‚ã®å‡¦ç†ã‚’è³¼èª­ã™ã‚‹
+	/// </summary>
+	void SetCallbackOnEmptyMember(std::function<void(const std::shared_ptr<Room>)> callback);
 
 private:
 	std::vector<std::weak_ptr<Session>> m_sessions;
@@ -77,4 +83,5 @@ private:
 	const std::string m_category;
 	std::string m_hostName;
 	std::string m_hostUuid;
+	ReactiveProperty<uint8_t> m_sessionNum;	//ãã‚“ãªã«äººæ•°ã„ã‚‰ãªã„ã¯ãšãªã®ã§uint_8
 };

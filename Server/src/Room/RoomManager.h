@@ -51,6 +51,12 @@ public:
 	/// </summary>
 	/// <returns></returns>
 	boost::json::object GetAllRoomJson() const;
+	
+private:
+	/// <summary>
+	/// •”‰®“à‚Ìl”‚ğŠÄ‹‚µA0l‚É‚È‚ê‚Îíœ‚·‚é
+	/// </summary>
+	void MonitorRoomDeleter(std::shared_ptr<Room> targetRoom);
 
 private:
 	std::vector<std::shared_ptr<Room>> m_rooms;

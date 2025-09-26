@@ -27,7 +27,7 @@ public:
 	/// ƒQƒbƒ^[
 	/// </summary>
 	/// <returns></returns>
-	T GetValue()
+	T GetValue() const
 	{
 		return value;
 	}

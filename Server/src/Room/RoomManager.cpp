@@ -30,6 +30,11 @@ boost::json::object RoomManager::CreateRoom(std::weak_ptr<Session> session, cons
 	//ルームを作成する。引数は構造体にまとめてもいいかも。そんなに多くないからとりあえず別々に渡す
 	std::shared_ptr<Room> room = std::make_shared<Room>(uuid, roomName, sp->GetNickName(), sp->GetUuid(), category);
 
+	//コールバック関数を渡して0人になったときに自動で削除されるようにする
+	room->SetCallbackOnEmptyMember([this](std::shared_ptr<Room> room) {
+		MonitorRoomDeleter(room);
+		});
+
 	//roomとsessionにそれぞれの参照を渡す。weak_ptrだからメモリリークはしないはず
 	room->AddSession(session);
 	sp->SetCurrentRoom(room);
@@ -159,4 +164,13 @@ boost::json::object RoomManager::GetAllRoomJson() const {
 	response[F::ROOMS] = roomObjArray;
 
 	return response;
+}
+
+void RoomManager::MonitorRoomDeleter(std::shared_ptr<Room> targetRoom) {
+	std::lock_guard<std::mutex> lock(m_roomsMutex);
+
+	auto itr = std::find(m_rooms.begin(), m_rooms.end(), targetRoom);
+	if (itr != m_rooms.end()) {
+		m_rooms.erase(itr);
+	}
 }

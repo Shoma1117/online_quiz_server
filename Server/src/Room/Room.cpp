@@ -6,13 +6,15 @@ Room::Room(const std::string& uuid, const std::string& roomName, const std::stri
 	, m_roomName(roomName)
 	, m_hostName(hostName)
 	, m_hostUuid(hostUuid)
-	, m_category(category){
+	, m_category(category)
+	, m_sessionNum(0){
 
 }
 
 void Room::AddSession(std::weak_ptr<Session> session) {
 	std::lock_guard<std::mutex> lock(m_sessionMutex);
 	m_sessions.push_back(session);
+	m_sessionNum = m_sessions.size();
 }
 
 const boost::json::object Room::RemoveSession(std::weak_ptr<Session> targetSession) {
@@ -26,6 +28,7 @@ const boost::json::object Room::RemoveSession(std::weak_ptr<Session> targetSessi
 		});
 
 	m_sessions.erase(itr);
+	m_sessionNum = m_sessions.size();
 
 	//レスポンス作成。部屋に残っている人に送信する。退出した人には送信しない
 	boost::json::object response;
@@ -54,7 +57,7 @@ void Room::Broadcast(const boost::json::object& message) const {
 
 const size_t Room::GetSessionNum() const {
 	std::lock_guard<std::mutex>lock(m_sessionMutex);
-	return m_sessions.size();
+	return m_sessionNum.GetValue();
 }
 
 const std::string& Room::GetUuid() const {
@@ -94,4 +97,14 @@ const boost::json::array Room::GetAllSessionName() const {
 
 const std::string Room::GetHostUuid() const {
 	return m_hostUuid;
+}
+
+void Room::SetCallbackOnEmptyMember(std::function<void(const std::shared_ptr<Room>)> callback) {
+	m_sessionNum
+		.Where([this]() {
+			return m_sessionNum.GetValue() == 0;
+		})
+		.Subscribe([this, callback](uint8_t count) {
+			callback(shared_from_this());
+		});
 }
