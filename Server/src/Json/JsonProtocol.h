@@ -18,6 +18,7 @@ namespace JsonProtocol {
 		constexpr std::string_view CURRENT_COUNT = "currentCount";
 		constexpr std::string_view ROOMS = "rooms";
 		constexpr std::string_view MESSAGE = "message";
+		constexpr std::string_view CHAT = "chat";
 	}
 
 	/// <summary>

@@ -36,6 +36,11 @@ public:
 	/// </summary>
 	void RegisterDeleteRoom();
 
+	/// <summary>
+	/// 部屋内全員にチャットを送信する
+	/// </summary>
+	void RegisterChatBroadcast();
+
 private:
 	std::shared_ptr<MessageHandler> m_messageHandler;
 	std::shared_ptr<RoomManager> m_roomManager;

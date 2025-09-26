@@ -91,3 +91,20 @@ void RoomHandlers::RegisterDeleteRoom() {
 		}
 		});
 }
+
+void RoomHandlers::RegisterChatBroadcast() {
+	std::weak_ptr<RoomHandlers> weakSelf = shared_from_this();
+
+	m_messageHandler->RegisterHandler(Field::CHAT, [weakSelf](std::shared_ptr<Session> session, const boost::json::object& obj) {
+		if (std::shared_ptr<Room> currentRoom = session->GetCurrentRoom().lock()) {
+			//送信した人の名前をつける
+			boost::json::object response; 
+			response[Field::TYPE] = obj.at(Field::TYPE);
+			response[Field::NICK_NAME] = session->GetNickName();
+			response[Field::MESSAGE] = obj.at(Field::MESSAGE);
+
+			//部屋内全員に送信する
+			currentRoom->Broadcast(response);
+		}
+		});
+}

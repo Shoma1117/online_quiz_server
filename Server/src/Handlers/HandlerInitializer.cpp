@@ -15,4 +15,5 @@ void HandlerInitializer::RegisterHandlers() {
 	m_roomHandlers->RegisterJoinRoom();
 	m_roomHandlers->RegisterLeaveRoom();
 	m_roomHandlers->RegisterDeleteRoom();
+	m_roomHandlers->RegisterChatBroadcast();
 }
