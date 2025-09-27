@@ -27,5 +27,5 @@ private:
 private:
 	int32_t m_minRoomPlayerNum;
 	int32_t m_maxRoomPlayerNum;
-	const std::string m_roomSettingJsonPath;
+	std::string m_roomSettingJsonPath;
 };

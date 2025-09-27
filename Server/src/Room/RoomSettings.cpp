@@ -1,12 +1,13 @@
 #include "RoomSettings.h"
 #include <fstream>
 #include <boost/json.hpp>
+#include <cstdlib>
 
 RoomSettings::RoomSettings() 
 	: m_minRoomPlayerNum(3)
-	, m_maxRoomPlayerNum(4)
-	, m_roomSettingJsonPath("../../game_settings/RoomSetting.json") {
-
+	, m_maxRoomPlayerNum(4){
+	const char* envPath = std::getenv("ROOM_SETTING_PATH");
+	m_roomSettingJsonPath = envPath ? envPath : "../../game_settings/RoomSetting.json";
 }
 
 void RoomSettings::ReadRoomSettingJson() {

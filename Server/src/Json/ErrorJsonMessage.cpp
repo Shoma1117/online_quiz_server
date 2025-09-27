@@ -1,9 +1,11 @@
 #include "ErrorJsonMessage.h"
 #include "JsonProtocol.h"
 #include <fstream>
+#include <cstdlib>
 
-ErrorJsonMessage::ErrorJsonMessage()
-	:m_errorJsonPath("../../src/Json/ErrorMessage.json") { //UTF-8Ç∂Ç·Ç»Ç¢Ç∆äJÇØÇ»Ç¢Ç¡Ç€Ç¢ÇÃÇ≈íçà”
+ErrorJsonMessage::ErrorJsonMessage(){
+    const char* envPath = std::getenv("ERROR_MESSAGE_PATH"); //UTF-8Ç∂Ç·Ç»Ç¢Ç∆äJÇØÇ»Ç¢Ç¡Ç€Ç¢ÇÃÇ≈íçà”
+    m_errorJsonPath = envPath ? envPath : "../../src/Json/ErrorMessage.json";
     ReadErrorJson();
 }
 

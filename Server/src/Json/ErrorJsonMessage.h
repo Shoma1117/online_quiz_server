@@ -24,6 +24,6 @@ private:
 	void ReadErrorJson();
 
 private:
-	const std::string m_errorJsonPath;
+	std::string m_errorJsonPath;
 	boost::json::object m_errorMessages;
 };
