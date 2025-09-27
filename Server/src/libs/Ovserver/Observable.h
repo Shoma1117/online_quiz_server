@@ -51,12 +51,13 @@ public:
 
 		if (!isDuplication)
 		{
-			observers.push_back(std::make_pair(&filter, observer));
+			observers.push_back(std::make_pair(filter, observer));
 		}
 
 		filter = defaultFilter;
 
-		return std::make_shared<Disposable<T>>(&observers, &std::make_pair(&filter, observer));
+		auto& lastPair = observers.back();
+		return std::make_shared<Disposable<T>>(&observers, &lastPair);
 	}
 
 	/// <summary>
@@ -66,7 +67,7 @@ public:
 	{
 		for (const auto& itr : observers)
 		{
-			if (itr.first)
+			if (itr.first())
 			{
 				itr.second->OnNext(value);
 			}
@@ -81,6 +82,6 @@ protected:
 	std::function<bool()> filter;
 
 	//フィルタリング関数とObserverのペア
-	std::list<std::pair<std::function<bool()>*, std::shared_ptr<Observer<T>>>> observers;
+	std::list<std::pair<std::function<bool()>, std::shared_ptr<Observer<T>>>> observers;
 };
 

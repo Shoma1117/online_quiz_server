@@ -17,9 +17,9 @@ public:
 	/// </summary>
 	/// <param name="observers"></param>
 	/// <param name="observer"></param>
-	Disposable(std::list<std::pair<std::function<bool()>*, std::shared_ptr<Observer<T>>>>* observers
-		, std::pair<std::function<bool()>*, std::shared_ptr<Observer<T>>>* observer)
-		:observers(observers)
+	Disposable(std::list<std::pair<std::function<bool()>, std::shared_ptr<Observer<T>>>>* observers
+		, std::pair<std::function<bool()>, std::shared_ptr<Observer<T>>>* observer)
+		: observers(observers)
 		, observer(observer)
 	{
 
@@ -33,15 +33,16 @@ public:
 	/// <summary>
 	/// オブザーバー内の要素を削除する
 	/// </summary>
-	void Dispose()
-	{
-		observers->remove(*observer);
+	void Dispose() {
+		observers->remove_if([this](const auto& pair) {
+			return pair.second == observer->second;
+			});
 	}
 
 private:
 	//全てのオブザーバー
-	std::list<std::pair<std::function<bool()>*, std::shared_ptr<Observer<T>>>>* observers;
+	std::list<std::pair<std::function<bool()>, std::shared_ptr<Observer<T>>>>* observers;
 
 	//購読解除したいオブザーバー
-	std::pair<std::function<bool()>*, std::shared_ptr<Observer<T>>>* observer;
+	std::pair<std::function<bool()>, std::shared_ptr<Observer<T>>>* observer;
 };

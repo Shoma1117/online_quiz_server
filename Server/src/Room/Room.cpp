@@ -11,6 +11,12 @@ Room::Room(const std::string& uuid, const std::string& roomName, const std::stri
 
 }
 
+Room::~Room() {
+	if (m_disposable) {
+		m_disposable->Dispose();
+	}
+}
+
 void Room::AddSession(std::weak_ptr<Session> session) {
 	std::lock_guard<std::mutex> lock(m_sessionMutex);
 	m_sessions.push_back(session);
@@ -100,11 +106,11 @@ const std::string Room::GetHostUuid() const {
 }
 
 void Room::SetCallbackOnEmptyMember(std::function<void(const std::shared_ptr<Room>)> callback) {
-	m_sessionNum
-		.Where([this]() {
-			return m_sessionNum.GetValue() == 0;
-		})
-		.Subscribe([this, callback](uint8_t count) {
-			callback(shared_from_this());
-		});
+	m_disposable = m_sessionNum
+					.Where([this]() {
+						return m_sessionNum.GetValue() == 0;
+					})
+					.Subscribe([this, callback](uint8_t count) {
+						callback(shared_from_this());
+					});
 }

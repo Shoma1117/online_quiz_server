@@ -14,7 +14,12 @@ public:
 	/// <param name="m_uuid"></param>
 	/// <param name="m_roomName"></param>
 	Room(const std::string& uuid, const std::string& roomName, const std::string hostName, const std::string hostUuid, const std::string& category);
-	~Room() = default;
+
+	/// <summary>
+	/// デストラクタ
+	/// 購読解除を行う
+	/// </summary>
+	~Room();
 
 	/// <summary>
 	/// ルームにセッションを追加する
@@ -84,4 +89,5 @@ private:
 	std::string m_hostName;
 	std::string m_hostUuid;
 	ReactiveProperty<uint8_t> m_sessionNum;	//そんなに人数いらないはずなのでuint_8
+	std::shared_ptr<Disposable<uint8_t>> m_disposable;
 };
