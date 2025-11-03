@@ -18,6 +18,12 @@ public:
 	/// <returns></returns>
 	const int32_t GetMaxRoomPlayerNum() const;
 
+	/// <summary>
+	/// ŠÔ§ŒÀ‚ğæ“¾
+	/// </summary>
+	/// <returns></returns>
+	const int32_t GetTimeLimit() const;
+
 private:
 	/// <summary>
 	/// •”‰®İ’è‚Ìjsonƒtƒ@ƒCƒ‹‚ğ“Ç‚İ‚Ş
@@ -27,5 +33,6 @@ private:
 private:
 	int32_t m_minRoomPlayerNum;
 	int32_t m_maxRoomPlayerNum;
+	int32_t m_timeLimit;
 	std::string m_roomSettingJsonPath;
 };

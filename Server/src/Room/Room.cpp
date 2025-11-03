@@ -7,7 +7,8 @@ Room::Room(const std::string& uuid, const std::string& roomName, const std::stri
 	, m_hostName(hostName)
 	, m_hostUuid(hostUuid)
 	, m_category(category)
-	, m_sessionNum(0){
+	, m_sessionNum(0)
+	, m_gameManager(std::make_shared<GameManager>()){
 
 }
 
@@ -113,4 +114,17 @@ void Room::SetCallbackOnEmptyMember(std::function<void(const std::shared_ptr<Roo
 					.Subscribe([this, callback](uint8_t count) {
 						callback(shared_from_this());
 					});
+}
+
+const std::weak_ptr<GameManager> Room::GetGameManager() const{
+	return m_gameManager;
+}
+
+const std::vector<std::weak_ptr<Session>> Room::GetSessions() const {
+	std::lock_guard<std::mutex>lock(m_sessionMutex);
+	return m_sessions;
+}
+
+const std::string& Room::GetCategory() const {
+	return m_category;
 }

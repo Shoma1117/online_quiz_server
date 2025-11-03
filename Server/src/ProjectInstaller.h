@@ -5,7 +5,9 @@
 #include "session/SessionManager.h"
 #include "libs/Uuid//UuidGenerator.h"
 #include "Room/RoomManager.h"
+#include "Room/RoomSettings.h"
 #include "Json/ErrorJsonMessage.h"
+#include "GameLogic/RoleManager.h"
 
 class ProjectInstaller : public IInstaller
 {
@@ -17,5 +19,7 @@ public:
 		ProjectContext::instance().Bind<SessionManager>();
 		ProjectContext::instance().Bind<UuidGenerator>();
 		ProjectContext::instance().Bind<RoomManager>();
+		ProjectContext::instance().Bind<RoomSettings>();
+		ProjectContext::instance().Bind<RoleManager>();
 	}
 };

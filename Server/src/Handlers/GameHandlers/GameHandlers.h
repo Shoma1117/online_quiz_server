@@ -1,0 +1,22 @@
+#pragma once
+#include <memory>
+#include "../MessageHandler.h"
+#include "../../Room/RoomManager.h"
+
+/// <summary>
+/// ルーム関連のイベントをハンドラーに登録するクラス
+/// </summary>
+class GameHandlers : public std::enable_shared_from_this<GameHandlers> {
+public:
+	GameHandlers();
+	~GameHandlers() = default;
+
+	/// <summary>
+	/// ゲームを開始する
+	/// </summary>
+	void RegisterStartGame();
+
+private:
+	std::shared_ptr<MessageHandler> m_messageHandler;
+	std::shared_ptr<RoomManager> m_roomManager;
+};

@@ -23,6 +23,7 @@ void RoomSettings::ReadRoomSettingJson() {
 
 	m_minRoomPlayerNum = obj["MIN_PLAYER_NUM"].as_int64();
 	m_maxRoomPlayerNum = obj["MAX_PLAYER_NUM"].as_int64();
+	m_timeLimit = obj["TIME_LIMIT"].as_int64();
 }
 
 const int32_t RoomSettings::GetMinRoomPlayerNum() const {
@@ -31,4 +32,8 @@ const int32_t RoomSettings::GetMinRoomPlayerNum() const {
 
 const int32_t RoomSettings::GetMaxRoomPlayerNum() const {
 	return m_maxRoomPlayerNum;
+}
+
+const int32_t RoomSettings::GetTimeLimit() const {
+	return m_timeLimit;
 }

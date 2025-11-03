@@ -38,26 +38,11 @@ public:
 	{
 		std::shared_ptr<Observer<T>> observer = std::make_shared<Observer<T>>(function);
 
-		//重複チェック
-		bool isDuplication = false;
-		for (const auto& itr : observers)
-		{
-			if (observer == itr.second)
-			{
-				isDuplication = true;
-				break;
-			}
-		}
-
-		if (!isDuplication)
-		{
-			observers.push_back(std::make_pair(filter, observer));
-		}
+		observers.push_back(std::make_pair(filter, observer));
 
 		filter = defaultFilter;
 
-		auto& lastPair = observers.back();
-		return std::make_shared<Disposable<T>>(&observers, &lastPair);
+		return std::make_shared<Disposable<T>>(&observers, &observers.back());
 	}
 
 	/// <summary>

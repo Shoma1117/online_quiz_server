@@ -19,6 +19,8 @@ namespace JsonProtocol {
 		constexpr std::string_view ROOMS = "rooms";
 		constexpr std::string_view MESSAGE = "message";
 		constexpr std::string_view CHAT = "chat";
+		constexpr std::string_view ROLE = "role";
+		constexpr std::string_view TOPIC = "topic";
 	}
 
 	/// <summary>
@@ -31,6 +33,7 @@ namespace JsonProtocol {
 		constexpr std::string_view GET_ROOM_LIST = "GET_ROOM_LIST";
 		constexpr std::string_view LEAVE_ROOM = "LEAVE_ROOM";
 		constexpr std::string_view DELETE_ROOM = "DELETE_ROOM";
+		constexpr std::string_view START_GAME = "START_GAME";
 	}
 
 	/// <summary>
@@ -45,6 +48,8 @@ namespace JsonProtocol {
 		constexpr std::string_view PLAYER_LEFT = "PLAYER_LEFT";
 		constexpr std::string_view NAME_SET = "NAME_SET";
 		constexpr std::string_view LEFT_ROOM = "LEFT_ROOM";
+		constexpr std::string_view GAME_START = "GAME_STARTED";
+		constexpr std::string_view ROLE_ASSIGNED = "ROLE_ASSIGNED";
 	}
 
 	/// <summary>

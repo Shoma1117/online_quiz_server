@@ -1,6 +1,7 @@
 #pragma once
 #include "../session/Session.h"
 #include "../libs/Ovserver/ReactiveProperty.h"
+#include "../GameLogic/GameManager.h"
 #include <memory>
 #include <vector>
 #include <boost/json.hpp>
@@ -80,6 +81,12 @@ public:
 	/// </summary>
 	void SetCallbackOnEmptyMember(std::function<void(const std::shared_ptr<Room>)> callback);
 
+	const std::weak_ptr<GameManager> GetGameManager() const;
+
+	const std::vector<std::weak_ptr<Session>> GetSessions() const;
+
+	const std::string& GetCategory() const;
+
 private:
 	std::vector<std::weak_ptr<Session>> m_sessions;
 	mutable std::mutex m_sessionMutex;
@@ -90,4 +97,5 @@ private:
 	std::string m_hostUuid;
 	ReactiveProperty<uint8_t> m_sessionNum;	//そんなに人数いらないはずなのでuint_8
 	std::shared_ptr<Disposable<uint8_t>> m_disposable;
+	std::shared_ptr<GameManager> m_gameManager;
 };

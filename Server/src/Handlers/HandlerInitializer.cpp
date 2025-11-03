@@ -2,7 +2,8 @@
 
 HandlerInitializer::HandlerInitializer()
 	: m_roomHandlers(std::make_shared<RoomHandlers>())
-	, m_utilHandlers(std::make_shared<UtilHandlers>()){
+	, m_utilHandlers(std::make_shared<UtilHandlers>())
+	, m_gameHandlers(std::make_shared<GameHandlers>()) {
 	RegisterHandlers();
 }
 
@@ -16,4 +17,6 @@ void HandlerInitializer::RegisterHandlers() {
 	m_roomHandlers->RegisterLeaveRoom();
 	m_roomHandlers->RegisterDeleteRoom();
 	m_roomHandlers->RegisterChatBroadcast();
+
+	m_gameHandlers->RegisterStartGame();
 }
