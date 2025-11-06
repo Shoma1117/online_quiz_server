@@ -19,4 +19,5 @@ void HandlerInitializer::RegisterHandlers() {
 	m_roomHandlers->RegisterChatBroadcast();
 
 	m_gameHandlers->RegisterStartGame();
+	m_gameHandlers->RegisterAskQuestion();
 }

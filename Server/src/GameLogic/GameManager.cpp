@@ -1,13 +1,16 @@
 #include "./GameManager.h"
 #include "../ProjectInstaller.h"
 #include "../Json/JsonProtocol.h"
+#include <iostream>
 
 using namespace JsonProtocol;
 
-GameManager::GameManager()
+GameManager::GameManager(const std::string category)
 	: m_roleManager(ProjectContext::instance().GetClass<RoleManager>())
 	, m_phaseManager(std::make_shared<PhaseManager>())
-	, m_roomSettings(ProjectContext::instance().GetClass<RoomSettings>()){
+	, m_roomSettings(ProjectContext::instance().GetClass<RoomSettings>())
+	, m_llmGameMaster(ProjectContext::instance().GetClass<LLMGameMaster>())
+	, m_category(category){
 	RegisterPhaseEvent();
 }
 
@@ -28,13 +31,23 @@ void GameManager::CreatePlayers(std::vector<std::weak_ptr<Session>> sessions) {
 	}
 }
 
+std::string GameManager::AskQuestion(const std::string& question) {
+	return m_llmGameMaster->AskQuestion(m_currentTopic, question);
+}
+
 void GameManager::RegisterPhaseEvent() {
 	m_phaseManager->SetCallbackChangePhase([this]() {
 		//役職を配布し、クライアントに役割を通知する
 		m_roleManager->DistributeRole(m_players);
 
-		//とりあえず仮のお題
-		std::string topic = "cat";
+		//LLMにカテゴリの中からお題を決めてもらう
+		LLMGameMaster::GameInitResult result = m_llmGameMaster->InitializeGame("動物");
+		if (!result.success) {
+			//エラーログ
+			std::cout << "Failed to initialize game" << std::endl;
+			return;
+		}
+		m_currentTopic = result.topic;
 
 		//レスポンス作成
 		for (auto& player : m_players) {
@@ -45,7 +58,7 @@ void GameManager::RegisterPhaseEvent() {
 
 				//インサイダーの場合のみお題を知らせる
 				if (player->GetRole() == Role::INSIDER) {
-					message[Field::TOPIC] = topic;
+					message[Field::TOPIC] = m_currentTopic;
 				}
 
 				session->Send(message);

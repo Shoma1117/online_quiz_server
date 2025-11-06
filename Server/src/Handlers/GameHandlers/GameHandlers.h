@@ -16,6 +16,11 @@ public:
 	/// </summary>
 	void RegisterStartGame();
 
+	/// <summary>
+	/// LLM‚ÉŽ¿–â‚·‚é
+	/// </summary>
+	void RegisterAskQuestion();
+
 private:
 	std::shared_ptr<MessageHandler> m_messageHandler;
 	std::shared_ptr<RoomManager> m_roomManager;

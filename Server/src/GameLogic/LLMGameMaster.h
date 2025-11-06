@@ -1,0 +1,48 @@
+#pragma once
+#include <memory>
+#include <string>
+#include <map>
+#include <boost/json.hpp>
+#include "../LLM/ILLMClient.h"
+
+class LLMGameMaster {
+public:
+    LLMGameMaster(std::shared_ptr<ILLMClient> llmClient);
+
+    struct GameInitResult {
+        std::string topic;
+        bool success;
+    };
+
+    /// <summary>
+    /// お題を決定する
+    /// </summary>
+    /// <param name="category"></param>
+    /// <returns></returns>
+    GameInitResult InitializeGame(const std::string& category);
+
+    /// <summary>
+    /// LLMに質問する
+    /// </summary>
+    /// <param name="question"></param>
+    /// <returns></returns>
+    std::string AskQuestion(const std::string& topic, const std::string& question);
+
+private:
+    /// <summary>
+    /// プロンプトを読み込む
+    /// </summary>
+    void LoadPrompts();
+
+    /// <summary>
+    /// 読み込んだプロンプトの文字列を置換する。{{category}}を実際のカテゴリに置き換えたりとか。
+    /// </summary>
+    /// <param name="prompt"></param>
+    /// <param name="vars"></param>
+    /// <returns></returns>
+    std::string ReplaceVariables(const std::string& prompt, const std::map<std::string, std::string>& vars);
+
+private:
+    std::shared_ptr<ILLMClient> m_llmClient;
+    boost::json::object m_prompts;
+};

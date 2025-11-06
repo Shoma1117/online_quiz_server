@@ -13,6 +13,7 @@ services:
     volumes:
       - ../src:/app/src
       - ../build:/app/build
+      - ../game_settings:/app/game_settings
 
     environment:
       - BUILD-TYPE=Debug

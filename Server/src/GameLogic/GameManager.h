@@ -3,13 +3,14 @@
 #include "./RoleManager.h"
 #include "./Player.h"
 #include "../Room/RoomSettings.h"
+#include "LLMGameMaster.h"
 #include <memory>
 #include <vector>
 #include <boost/json.hpp>
 
 class GameManager {
 public:
-	GameManager();
+	GameManager(const std::string category);
 	~GameManager() = default;
 
 	/// <summary>
@@ -24,6 +25,13 @@ public:
 	/// <param name="sessions"></param>
 	void CreatePlayers(std::vector<std::weak_ptr<Session>> sessions);
 
+	/// <summary>
+	/// LLM ‚ÉŽ¿–â‚·‚é
+	/// </summary>
+	/// <param name="question">Ž¿–â“à—e</param>
+	/// <returns>LLM‚Ì‰ñ“š</returns>
+	std::string AskQuestion(const std::string& question);
+
 private:
 	void RegisterPhaseEvent();
 
@@ -32,4 +40,7 @@ private:
 	std::vector<std::shared_ptr<Player>> m_players;
 	std::shared_ptr<RoleManager> m_roleManager;
 	std::shared_ptr<RoomSettings> m_roomSettings;
+	const std::string m_category;
+	std::string m_currentTopic;
+	std::shared_ptr<LLMGameMaster> m_llmGameMaster;
 };

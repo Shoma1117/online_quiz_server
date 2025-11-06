@@ -8,6 +8,8 @@
 #include "Room/RoomSettings.h"
 #include "Json/ErrorJsonMessage.h"
 #include "GameLogic/RoleManager.h"
+#include "LLM/MockLLMClient.h"
+#include "GameLogic/LLMGameMaster.h"
 
 class ProjectInstaller : public IInstaller
 {
@@ -21,5 +23,7 @@ public:
 		ProjectContext::instance().Bind<RoomManager>();
 		ProjectContext::instance().Bind<RoomSettings>();
 		ProjectContext::instance().Bind<RoleManager>();
+		ProjectContext::instance().Bind<MockLLMClient>();
+		ProjectContext::instance().Bind<LLMGameMaster>(ProjectContext::instance().GetClass<MockLLMClient>());
 	}
 };

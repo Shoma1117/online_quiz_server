@@ -45,6 +45,23 @@ public:
     }
 
     /// <summary>
+    /// 引数を渡してバインド（コンストラクタ引数を直接指定）
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <typeparam name="Args">コンストラクタ引数の型</typeparam>
+    /// <param name="args">コンストラクタに渡す引数</param>
+    template<typename T, typename... Args>
+    void Bind(Args... args)
+    {
+        auto creator = [args...]() -> std::shared_ptr<void>
+            {
+                return std::make_shared<T>(args...);
+            };
+
+        creatorContext[typeid(T)] = creator;
+    }
+
+    /// <summary>
     /// クラスの取得
     /// </summary>
     /// <typeparam name="T"></typeparam>

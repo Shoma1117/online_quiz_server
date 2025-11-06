@@ -1,0 +1,66 @@
+#include "LLMGameMaster.h"
+#include <fstream>
+#include <iostream>
+
+LLMGameMaster::LLMGameMaster(std::shared_ptr<ILLMClient> llmClient)
+    : m_llmClient(llmClient) {
+    LoadPrompts();
+}
+
+void LLMGameMaster::LoadPrompts() {
+    //プロンプトを読み込んでm_promptsに保存しておく
+    std::ifstream file("../../game_settings/LLMPrompts.json");
+    if (!file.is_open()) {
+        std::cout << "file not found";
+    }
+    std::string content((std::istreambuf_iterator<char>(file)),
+        std::istreambuf_iterator<char>());
+    m_prompts = boost::json::parse(content).as_object();
+}
+
+std::string LLMGameMaster::ReplaceVariables(const std::string& prompt, const std::map<std::string, std::string>& vars) {
+    std::string result = prompt;
+
+    //プロンプト内のkeyの文字列をvalueに置き換える
+    for (const auto& [key, value] : vars) {
+        std::string placeholder = "{{" + key + "}}";
+        size_t pos = result.find(placeholder);
+        if (pos != std::string::npos) {
+            result.replace(pos, placeholder.length(), value);
+        }
+    }
+    return result;
+}
+
+LLMGameMaster::GameInitResult LLMGameMaster::InitializeGame(const std::string& category) {
+    GameInitResult result;
+
+    //プロンプトを構築する
+    std::string promptTemplate = m_prompts["theme_prompt"].as_string().c_str();
+    std::string prompt = ReplaceVariables(promptTemplate, { {"category", category} });
+
+    //LLMを呼び出してお題を決めてもらう
+    ILLMClient::CompletionRequest req;
+    req.messages.push_back({ "system", prompt });
+    ILLMClient::CompletionResponse response = m_llmClient->ChatCompletion(req);
+
+    result.topic = response.content;
+    result.success = response.success;
+
+    return result;
+}
+
+std::string LLMGameMaster::AskQuestion(const std::string& topic, const std::string& question) {
+    //プロンプトを構築する
+    std::string promptTemplate = m_prompts["answer_prompt"].as_string().c_str();
+    std::string prompt = ReplaceVariables(promptTemplate, { {"topic", topic} });
+
+    //LLMを呼び出して当てはまるか回答をもらう
+    ILLMClient::CompletionRequest req;
+    req.messages.push_back({ "system", prompt });
+    req.messages.push_back({ "user", question });
+    ILLMClient::CompletionResponse response = m_llmClient->ChatCompletion(req);
+
+    //失敗してたらとりあえずわからないにしておく
+    return response.success ? response.content : "わからない";
+}

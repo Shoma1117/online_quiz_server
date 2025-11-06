@@ -8,7 +8,7 @@ Room::Room(const std::string& uuid, const std::string& roomName, const std::stri
 	, m_hostUuid(hostUuid)
 	, m_category(category)
 	, m_sessionNum(0)
-	, m_gameManager(std::make_shared<GameManager>()){
+	, m_gameManager(std::make_shared<GameManager>(m_category)){
 
 }
 
