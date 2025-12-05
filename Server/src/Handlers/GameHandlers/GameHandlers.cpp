@@ -18,7 +18,7 @@ void GameHandlers::RegisterStartGame() {
 		if (std::shared_ptr<Room> currentRoom = session->GetCurrentRoom().lock()) {
 			if (std::shared_ptr<GameManager> currentGame = currentRoom->GetGameManager().lock()) {
 
-				//ƒvƒŒƒCƒ„[ƒNƒ‰ƒX‚ğì¬‚µAƒtƒF[ƒY‚ğ–ğEŒˆ‚ßƒtƒF[ƒY‚Ö‘JˆÚ‚³‚¹‚é
+				//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚¯ãƒ©ã‚¹ã‚’ä½œæˆã—ã€ãƒ•ã‚§ãƒ¼ã‚ºã‚’å½¹è·æ±ºã‚ãƒ•ã‚§ãƒ¼ã‚ºã¸é·ç§»ã•ã›ã‚‹
 				currentGame->CreatePlayers(currentRoom->GetSessions());
 				boost::json::object response = currentGame->StartGame();
 
@@ -35,14 +35,14 @@ void GameHandlers::RegisterAskQuestion() {
         if (std::shared_ptr<Room> currentRoom = session->GetCurrentRoom().lock()) {
             if (std::shared_ptr<GameManager> currentGame = currentRoom->GetGameManager().lock()) {
 
-                //¿–â‚ğæ“¾
+                //è³ªå•ã‚’å–å¾—
                 std::string question = obj.at(Field::QUESTION).as_string().c_str();
                 std::string playerName = session->GetNickName();
 
-                //LLM‚É¿–â‚µ‚Ä‰ñ“š‚ğæ“¾
+                //LLMã«è³ªå•ã—ã¦å›ç­”ã‚’å–å¾—
                 std::string answer = currentGame->AskQuestion(question);
 
-                //‘Sˆõ‚É¿–â‚Æ‰ñ“š‚ğƒuƒ[ƒhƒLƒƒƒXƒg
+                //å…¨å“¡ã«è³ªå•ã¨å›ç­”ã‚’ãƒ–ãƒ­ãƒ¼ãƒ‰ã‚­ãƒ£ã‚¹ãƒˆ
                 boost::json::object broadcast;
                 broadcast[Field::TYPE] = ServerMessage::LLM_ANSWER;
                 broadcast[Field::QUESTION] = question;

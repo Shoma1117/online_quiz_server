@@ -12,22 +12,22 @@
 class SessionManager : public std::enable_shared_from_this<SessionManager> {
 public:
 	/// <summary>
-	/// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	/// </summary>
 	SessionManager();
 
 	/// <summary>
-	/// ƒfƒXƒgƒ‰ƒNƒ^
+	/// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	/// </summary>
 	~SessionManager() = default;
 
 	/// <summary>
-	/// uuid‚ğì¬‚µAƒnƒ“ƒhƒVƒFƒCƒN‚ğŠJn‚·‚é
+	/// uuidã‚’ä½œæˆã—ã€ãƒãƒ³ãƒ‰ã‚·ã‚§ã‚¤ã‚¯ã‚’é–‹å§‹ã™ã‚‹
 	/// </summary>
 	void CreateSession(boost::asio::ip::tcp::socket socket);
 
 	/// <summary>
-	/// Ø’f‚Ìˆ—BƒZƒbƒVƒ‡ƒ“‚ğíœ‚·‚é
+	/// åˆ‡æ–­æ™‚ã®å‡¦ç†ã€‚ã‚»ãƒƒã‚·ãƒ§ãƒ³ã‚’å‰Šé™¤ã™ã‚‹
 	/// </summary>
 	void RemoveSession(const std::string& uuid);
 

@@ -1,23 +1,23 @@
 #pragma once
 
 /// <summary>
-/// サービスロケータにクラスを登録するクラスの基底クラス
+/// 繧ｵ繝ｼ繝薙せ繝ｭ繧ｱ繝ｼ繧ｿ縺ｫ繧ｯ繝ｩ繧ｹ繧堤匳骭ｲ縺吶ｋ繧ｯ繝ｩ繧ｹ縺ｮ蝓ｺ蠎輔け繝ｩ繧ｹ
 /// </summary>
 class IInstaller
 {
 public:
 	/// <summary>
-	/// コンストラクタ
+	/// 繧ｳ繝ｳ繧ｹ繝医Λ繧ｯ繧ｿ
 	/// </summary>
 	IInstaller() = default;
 
 	/// <summary>
-	/// デストラクタ
+	/// 繝�繧ｹ繝医Λ繧ｯ繧ｿ
 	/// </summary>
 	virtual ~IInstaller() = default;
 
 	/// <summary>
-	/// クラスを登録する
+	/// 繧ｯ繝ｩ繧ｹ繧堤匳骭ｲ縺吶ｋ
 	/// </summary>
 	virtual void InstallBindings() = 0;
 };

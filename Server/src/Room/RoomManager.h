@@ -17,44 +17,44 @@ public:
 	~RoomManager() = default;
 
 	/// <summary>
-	/// •”‰®‚ðì¬‚·‚é
+	/// éƒ¨å±‹ã‚’ä½œæˆã™ã‚‹
 	/// </summary>
-	/// <param name="session">•”‰®‚ð§ì‚·‚éƒNƒ‰ƒCƒAƒ“ƒg</param>
+	/// <param name="session">éƒ¨å±‹ã‚’åˆ¶ä½œã™ã‚‹ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆ</param>
 	/// <param name="message"></param>
-	/// <returns>¬”Û”»’è</returns>
+	/// <returns>æˆå¦åˆ¤å®š</returns>
 	boost::json::object CreateRoom(std::weak_ptr<Session> session, const boost::json::object& message);
 
 	/// <summary>
-	/// ƒNƒ‰ƒCƒAƒ“ƒg‚ð•”‰®‚É’Ç‰Á‚·‚é
+	/// ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆã‚’éƒ¨å±‹ã«è¿½åŠ ã™ã‚‹
 	/// </summary>
-	/// <param name="session">’Ç‰Á‚·‚éƒNƒ‰ƒCƒAƒ“ƒg</param>
+	/// <param name="session">è¿½åŠ ã™ã‚‹ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆ</param>
 	/// <param name="message"></param>
-	/// <returns>¬”Û”»’èBŽQ‰Á‚µ‚½‚ç‘Sˆõ‚É’Ê’mAŽ¸”s‚µ‚½‚çŽQ‰Á‚ðŽŽ‚Ý‚½l‚É‚Ì‚Ý‘—M‚µ‚½‚¢‚Ì‚Åexpected‚Å•ªŠò‚Å‚«‚é‚æ‚¤‚É</returns>
+	/// <returns>æˆå¦åˆ¤å®šã€‚å‚åŠ ã—ãŸã‚‰å…¨å“¡ã«é€šçŸ¥ã€å¤±æ•—ã—ãŸã‚‰å‚åŠ ã‚’è©¦ã¿ãŸäººã«ã®ã¿é€ä¿¡ã—ãŸã„ã®ã§expectedã§åˆ†å²ã§ãã‚‹ã‚ˆã†ã«</returns>
 	std::expected<boost::json::object, boost::json::object> JoinRoom(std::weak_ptr<Session> session, const boost::json::object& message);
 
 	/// <summary>
-	/// ƒNƒ‰ƒCƒAƒ“ƒg‚ªŽQ‰Á‚µ‚Ä‚¢‚é•”‰®‚ð“Á’è‚µAíœ‚·‚é
+	/// ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆãŒå‚åŠ ã—ã¦ã„ã‚‹éƒ¨å±‹ã‚’ç‰¹å®šã—ã€å‰Šé™¤ã™ã‚‹
 	/// </summary>
-	/// <param name="session">‘Þo‚·‚éƒNƒ‰ƒCƒAƒ“ƒg</param>
+	/// <param name="session">é€€å‡ºã™ã‚‹ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆ</param>
 	/// <param name="message"></param>
-	/// <returns>¬”Û”»’è</returns>
+	/// <returns>æˆå¦åˆ¤å®š</returns>
 	const boost::json::object DeleteRoom(std::weak_ptr<Session> session);
 
 	/// <summary>
-	/// •”‰®‚Ì”‚ðŽæ“¾‚·‚é
+	/// éƒ¨å±‹ã®æ•°ã‚’å–å¾—ã™ã‚‹
 	/// </summary>
 	/// <returns></returns>
 	size_t GetRoomNum() const;
 
 	/// <summary>
-	/// ‚·‚×‚Ä‚Ì•”‰®‚Ìî•ñ‚ðjsonŒ`Ž®‚ÅŽæ“¾‚·‚é
+	/// ã™ã¹ã¦ã®éƒ¨å±‹ã®æƒ…å ±ã‚’jsonå½¢å¼ã§å–å¾—ã™ã‚‹
 	/// </summary>
 	/// <returns></returns>
 	boost::json::object GetAllRoomJson() const;
 	
 private:
 	/// <summary>
-	/// •”‰®“à‚Ìl”‚ðŠÄŽ‹‚µA0l‚É‚È‚ê‚Îíœ‚·‚é
+	/// éƒ¨å±‹å†…ã®äººæ•°ã‚’ç›£è¦–ã—ã€0äººã«ãªã‚Œã°å‰Šé™¤ã™ã‚‹
 	/// </summary>
 	void MonitorRoomDeleter(std::shared_ptr<Room> targetRoom);
 

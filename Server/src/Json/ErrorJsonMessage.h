@@ -3,7 +3,7 @@
 #include <string>
 
 /// <summary>
-/// ˆ—‚É¸”s‚µ‚½ÛAJson‚ÌƒGƒ‰[ƒƒbƒZ[ƒW‚ğì¬‚·‚éƒNƒ‰ƒX
+/// å‡¦ç†ã«å¤±æ•—ã—ãŸéš›ã€Jsonã®ã‚¨ãƒ©ãƒ¼ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚’ä½œæˆã™ã‚‹ã‚¯ãƒ©ã‚¹
 /// </summary>
 class ErrorJsonMessage {
 public:
@@ -11,15 +11,15 @@ public:
 	~ErrorJsonMessage() = default;
 
 	/// <summary>
-	/// ƒGƒ‰[ƒŒƒXƒ|ƒ“ƒX‚ğì¬‚·‚é
+	/// ã‚¨ãƒ©ãƒ¼ãƒ¬ã‚¹ãƒãƒ³ã‚¹ã‚’ä½œæˆã™ã‚‹
 	/// </summary>
-	/// <param name="">ƒGƒ‰[‚Ìí—Ş</param>
-	/// <returns>ƒGƒ‰[‚Ìƒ^ƒCƒv‚ÆƒƒbƒZ[ƒW‚Ìjson</returns>
+	/// <param name="">ã‚¨ãƒ©ãƒ¼ã®ç¨®é¡</param>
+	/// <returns>ã‚¨ãƒ©ãƒ¼ã®ã‚¿ã‚¤ãƒ—ã¨ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã®json</returns>
 	boost::json::object CreateErrorMessage(const std::string_view errorType);
 
 private:
 	/// <summary>
-	/// jsonƒtƒ@ƒCƒ‹‚©‚çƒGƒ‰[ƒƒbƒZ[ƒW‚ğ“Ç‚İ‚Ş
+	/// jsonãƒ•ã‚¡ã‚¤ãƒ«ã‹ã‚‰ã‚¨ãƒ©ãƒ¼ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚’èª­ã¿è¾¼ã‚€
 	/// </summary>
 	void ReadErrorJson();
 

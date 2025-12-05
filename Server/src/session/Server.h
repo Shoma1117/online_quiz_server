@@ -2,31 +2,31 @@
 #include <memory>
 #include <boost/asio.hpp>
 
-//‘O•ûéŒ¾
+//å‰æ–¹å®£è¨€
 class SessionManager;
 
 /// <summary>
-/// ’ÊM‚Ìó•t‚ÆƒCƒxƒ“ƒgƒ‹[ƒv‚Ìˆ—‚ğ‚·‚éƒNƒ‰ƒX
+/// é€šä¿¡ã®å—ä»˜ã¨ã‚¤ãƒ™ãƒ³ãƒˆãƒ«ãƒ¼ãƒ—ã®å‡¦ç†ã‚’ã™ã‚‹ã‚¯ãƒ©ã‚¹
 /// </summary>
 class Server {
 public:
 	/// <summary>
-	/// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	/// </summary>
 	Server(int32_t port);
 
 	/// <summary>
-	/// Ú‘±ó•t‚Ìƒ‹[ƒv
+	/// æ¥ç¶šå—ä»˜ã®ãƒ«ãƒ¼ãƒ—
 	/// </summary>
 	void AcceptLoop();
 
 	/// <summary>
-	/// ƒfƒXƒgƒ‰ƒNƒ^
+	/// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	/// </summary>
 	~Server() = default;
 
 	/// <summary>
-	/// ƒCƒxƒ“ƒg‚ğÀs‚·‚é
+	/// ã‚¤ãƒ™ãƒ³ãƒˆã‚’å®Ÿè¡Œã™ã‚‹
 	/// </summary>
 	void Run();
 

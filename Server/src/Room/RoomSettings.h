@@ -7,26 +7,26 @@ public:
 	~RoomSettings() = default;
 
 	/// <summary>
-	/// ƒQ[ƒ€‚ğŠJn‚·‚é‚½‚ß‚ÌÅ¬ƒvƒŒƒCƒ„[”‚ğ•Ô‚·
+	/// ã‚²ãƒ¼ãƒ ã‚’é–‹å§‹ã™ã‚‹ãŸã‚ã®æœ€å°ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼æ•°ã‚’è¿”ã™
 	/// </summary>
 	/// <returns></returns>
 	const int32_t GetMinRoomPlayerNum() const;
 
 	/// <summary>
-	/// •”‰®‚É“ü‚ê‚él”‚ÌÅ‘å
+	/// éƒ¨å±‹ã«å…¥ã‚Œã‚‹äººæ•°ã®æœ€å¤§
 	/// </summary>
 	/// <returns></returns>
 	const int32_t GetMaxRoomPlayerNum() const;
 
 	/// <summary>
-	/// ŠÔ§ŒÀ‚ğæ“¾
+	/// æ™‚é–“åˆ¶é™ã‚’å–å¾—
 	/// </summary>
 	/// <returns></returns>
 	const int32_t GetTimeLimit() const;
 
 private:
 	/// <summary>
-	/// •”‰®İ’è‚Ìjsonƒtƒ@ƒCƒ‹‚ğ“Ç‚İ‚Ş
+	/// éƒ¨å±‹è¨­å®šã®jsonãƒ•ã‚¡ã‚¤ãƒ«ã‚’èª­ã¿è¾¼ã‚€
 	/// </summary>
 	void ReadRoomSettingJson();
 

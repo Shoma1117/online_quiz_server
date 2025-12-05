@@ -8,7 +8,7 @@ SessionManager::SessionManager()
 }
 
 void SessionManager::CreateSession(boost::asio::ip::tcp::socket socket) {
-    //uuidを作成し、セッションと紐づける
+    //uuid繧剃ｽ懈�舌＠縲√そ繝�繧ｷ繝ｧ繝ｳ縺ｨ邏舌▼縺代ｋ
     std::string uuid = m_uuidGenerator->GenerateUuid();
 
     auto session = std::make_shared<Session>(std::move(socket), uuid, shared_from_this());

@@ -24,7 +24,7 @@ const boost::json::object GameManager::StartGame() {
 }
 
 void GameManager::CreatePlayers(std::vector<std::weak_ptr<Session>> sessions) {
-	//‘O‰ñ‚ÌƒQ[ƒ€‚Ìƒf[ƒ^‚ªc‚Á‚Ä‚¢‚é‚©‚à‚µ‚ê‚È‚¢‚Ì‚ÅƒNƒŠƒA‚µ‚Ä‚¨‚­
+	//å‰å›ã®ã‚²ãƒ¼ãƒ ã®ãƒ‡ãƒ¼ã‚¿ãŒæ®‹ã£ã¦ã„ã‚‹ã‹ã‚‚ã—ã‚Œãªã„ã®ã§ã‚¯ãƒªã‚¢ã—ã¦ãŠã
 	m_players.clear();
 	for (const auto& session : sessions) {
 		m_players.push_back(std::make_shared<Player>(session));
@@ -37,26 +37,26 @@ std::string GameManager::AskQuestion(const std::string& question) {
 
 void GameManager::RegisterPhaseEvent() {
 	m_phaseManager->SetCallbackChangePhase([this]() {
-		//–ğE‚ğ”z•z‚µAƒNƒ‰ƒCƒAƒ“ƒg‚É–ğŠ„‚ğ’Ê’m‚·‚é
+		//å½¹è·ã‚’é…å¸ƒã—ã€ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆã«å½¹å‰²ã‚’é€šçŸ¥ã™ã‚‹
 		m_roleManager->DistributeRole(m_players);
 
-		//LLM‚ÉƒJƒeƒSƒŠ‚Ì’†‚©‚ç‚¨‘è‚ğŒˆ‚ß‚Ä‚à‚ç‚¤
-		LLMGameMaster::GameInitResult result = m_llmGameMaster->InitializeGame("“®•¨");
+		//LLMã«ã‚«ãƒ†ã‚´ãƒªã®ä¸­ã‹ã‚‰ãŠé¡Œã‚’æ±ºã‚ã¦ã‚‚ã‚‰ã†
+		LLMGameMaster::GameInitResult result = m_llmGameMaster->InitializeGame("å‹•ç‰©");
 		if (!result.success) {
-			//ƒGƒ‰[ƒƒO
+			//ã‚¨ãƒ©ãƒ¼ãƒ­ã‚°
 			std::cout << "Failed to initialize game" << std::endl;
 			return;
 		}
 		m_currentTopic = result.topic;
 
-		//ƒŒƒXƒ|ƒ“ƒXì¬
+		//ãƒ¬ã‚¹ãƒãƒ³ã‚¹ä½œæˆ
 		for (auto& player : m_players) {
 			if (auto session = player->GetSession().lock()) {
 				boost::json::object message;
 				message[Field::TYPE] = ServerMessage::ROLE_ASSIGNED;
 				message[Field::ROLE] = (player->GetRole() == Role::INSIDER) ? "INSIDER" : "CITIZEN";
 
-				//ƒCƒ“ƒTƒCƒ_[‚Ìê‡‚Ì‚İ‚¨‘è‚ğ’m‚ç‚¹‚é
+				//ã‚¤ãƒ³ã‚µã‚¤ãƒ€ãƒ¼ã®å ´åˆã®ã¿ãŠé¡Œã‚’çŸ¥ã‚‰ã›ã‚‹
 				if (player->GetRole() == Role::INSIDER) {
 					message[Field::TOPIC] = m_currentTopic;
 				}

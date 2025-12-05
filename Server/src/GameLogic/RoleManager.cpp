@@ -2,16 +2,16 @@
 #include "Player.h"
 
 RoleManager::RoleManager():
-	m_rng(std::random_device{}()) {	//—”‚ğ‰Šú‰»‚µ‚Ä‚¨‚­
+	m_rng(std::random_device{}()) {	//ä¹±æ•°ã‚’åˆæœŸåŒ–ã—ã¦ãŠã
 
 }
 
 void RoleManager::DistributeRole(std::vector<std::shared_ptr<Player>> players) {
-	//ƒCƒ“ƒTƒCƒ_[‚Æ‚È‚él‚ğƒ‰ƒ“ƒ_ƒ€‚É‘I‘ğ‚·‚é
+	//ã‚¤ãƒ³ã‚µã‚¤ãƒ€ãƒ¼ã¨ãªã‚‹äººã‚’ãƒ©ãƒ³ãƒ€ãƒ ã«é¸æŠã™ã‚‹
 	std::uniform_int_distribution<> dis(0, players.size() - 1);
 	int insiderIndex = dis(m_rng);
 
-	//‚Æ‚è‚ ‚¦‚¸‘Sˆõs–¯‚É‚µ‚Ä‚¨‚¢‚ÄAÅŒã‚ÉƒCƒ“ƒTƒCƒ_[‚ğİ’è‚·‚éB
+	//ã¨ã‚Šã‚ãˆãšå…¨å“¡å¸‚æ°‘ã«ã—ã¦ãŠã„ã¦ã€æœ€å¾Œã«ã‚¤ãƒ³ã‚µã‚¤ãƒ€ãƒ¼ã‚’è¨­å®šã™ã‚‹ã€‚
 	for (auto& player : players) {
 		player->SetRole(Role::CITIZEN);
 	}

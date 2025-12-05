@@ -7,41 +7,41 @@ public:
 	virtual ~ILLMClient() = default;
 
     /// <summary>
-    /// LLM‚É‘—M‚·‚éƒƒbƒZ\ƒW
+    /// LLMã«é€ä¿¡ã™ã‚‹ãƒ¡ãƒƒã‚»â€•ã‚¸
     /// </summary>
     struct CompletionRequest {
         /// <summary>
-        /// ƒ[ƒ‹‚ÆƒƒbƒZ[ƒW‚ÌƒyƒA
+        /// ãƒ­ãƒ¼ãƒ«ã¨ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã®ãƒšã‚¢
         /// </summary>
         std::vector<std::pair<std::string, std::string>> messages;
 
         /// <summary>
-        /// ƒ‰ƒ“ƒ_ƒ€«
+        /// ãƒ©ãƒ³ãƒ€ãƒ æ€§
         /// </summary>
         float temperature = 0.7f;
 
         /// <summary>
-        /// Å‘åƒg[ƒNƒ“”
+        /// æœ€å¤§ãƒˆãƒ¼ã‚¯ãƒ³æ•°
         /// </summary>
         int max_tokens = 100;
     };
 
     /// <summary>
-    /// LLM‚©‚çŽó‚¯Žæ‚Á‚½ƒŒƒXƒ|ƒ“ƒX
+    /// LLMã‹ã‚‰å—ã‘å–ã£ãŸãƒ¬ã‚¹ãƒãƒ³ã‚¹
     /// </summary>
     struct CompletionResponse {
         /// <summary>
-        /// LLM‚Ì•ÔM
+        /// LLMã®è¿”ä¿¡
         /// </summary>
         std::string content;
 
         /// <summary>
-        /// ¬”Û
+        /// æˆå¦
         /// </summary>
         bool success;
 
         /// <summary>
-        /// ƒGƒ‰[ƒƒbƒZ[ƒW
+        /// ã‚¨ãƒ©ãƒ¼ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸
         /// </summary>
         std::string error;
     };

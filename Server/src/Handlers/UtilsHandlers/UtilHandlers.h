@@ -3,7 +3,7 @@
 #include "../MessageHandler.h"
 
 /// <summary>
-/// ƒ‹[ƒ€ŠÖ˜A‚ÌƒCƒxƒ“ƒg‚ðƒnƒ“ƒhƒ‰[‚É“o˜^‚·‚éƒNƒ‰ƒX
+/// ãƒ«ãƒ¼ãƒ é–¢é€£ã®ã‚¤ãƒ™ãƒ³ãƒˆã‚’ãƒãƒ³ãƒ‰ãƒ©ãƒ¼ã«ç™»éŒ²ã™ã‚‹ã‚¯ãƒ©ã‚¹
 /// </summary>
 class UtilHandlers : public std::enable_shared_from_this<UtilHandlers> {
 public:
@@ -11,7 +11,7 @@ public:
 	~UtilHandlers() = default;
 
 	/// <summary>
-	/// ƒZƒbƒVƒ‡ƒ“‚ÉƒNƒ‰ƒCƒAƒ“ƒg–¼‚ðƒZƒbƒg‚·‚é
+	/// ã‚»ãƒƒã‚·ãƒ§ãƒ³ã«ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆåã‚’ã‚»ãƒƒãƒˆã™ã‚‹
 	/// </summary>
 	void RegisterSetSessionName();
 

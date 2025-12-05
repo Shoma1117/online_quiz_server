@@ -5,7 +5,7 @@
 #include <unordered_map>
 
 /// <summary>
-/// ƒT[ƒrƒXƒƒP[ƒ^‚ÌŠî’êƒNƒ‰ƒX
+/// ã‚µãƒ¼ãƒ“ã‚¹ãƒ­ã‚±ãƒ¼ã‚¿ã®åŸºåº•ã‚¯ãƒ©ã‚¹
 /// </summary>
 class ServiceLocator
 {
@@ -14,7 +14,7 @@ public:
     virtual ~ServiceLocator() = default;
 
     /// <summary>
-    /// ƒNƒ‰ƒX‚Ì“o˜^
+    /// ã‚¯ãƒ©ã‚¹ã®ç™»éŒ²
     /// </summary>
     /// <typeparam name="T"></typeparam>
     template<typename T>
@@ -29,10 +29,10 @@ public:
     }
 
     /// <summary>
-    /// ƒCƒ“ƒ^[ƒtƒFƒCƒX‚ ‚èver
+    /// ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ã‚¤ã‚¹ã‚ã‚Šver
     /// </summary>
-    /// <typeparam name="DerivativeClass">”h¶ƒNƒ‰ƒX</typeparam>
-    /// <typeparam name="Interface">ƒCƒ“ƒ^[ƒtƒFƒCƒX</typeparam>
+    /// <typeparam name="DerivativeClass">æ´¾ç”Ÿã‚¯ãƒ©ã‚¹</typeparam>
+    /// <typeparam name="Interface">ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ã‚¤ã‚¹</typeparam>
     template<typename Interface, typename DerivativeClass>
     void Bind()
     {
@@ -45,11 +45,11 @@ public:
     }
 
     /// <summary>
-    /// ˆø”‚ğ“n‚µ‚ÄƒoƒCƒ“ƒhiƒRƒ“ƒXƒgƒ‰ƒNƒ^ˆø”‚ğ’¼Úw’èj
+    /// å¼•æ•°ã‚’æ¸¡ã—ã¦ãƒã‚¤ãƒ³ãƒ‰ï¼ˆã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿å¼•æ•°ã‚’ç›´æ¥æŒ‡å®šï¼‰
     /// </summary>
     /// <typeparam name="T"></typeparam>
-    /// <typeparam name="Args">ƒRƒ“ƒXƒgƒ‰ƒNƒ^ˆø”‚ÌŒ^</typeparam>
-    /// <param name="args">ƒRƒ“ƒXƒgƒ‰ƒNƒ^‚É“n‚·ˆø”</param>
+    /// <typeparam name="Args">ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿å¼•æ•°ã®å‹</typeparam>
+    /// <param name="args">ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã«æ¸¡ã™å¼•æ•°</param>
     template<typename T, typename... Args>
     void Bind(Args... args)
     {
@@ -62,21 +62,21 @@ public:
     }
 
     /// <summary>
-    /// ƒNƒ‰ƒX‚Ìæ“¾
+    /// ã‚¯ãƒ©ã‚¹ã®å–å¾—
     /// </summary>
     /// <typeparam name="T"></typeparam>
     /// <returns></returns>
     template<typename T>
     std::shared_ptr<T> GetClass()
     {
-        //‚·‚Å‚ÉƒLƒƒƒbƒVƒ…‚³‚ê‚Ä‚¢‚é‚È‚ç“¯‚¶‚à‚Ì‚ğ•Ô‚·
+        //ã™ã§ã«ã‚­ãƒ£ãƒƒã‚·ãƒ¥ã•ã‚Œã¦ã„ã‚‹ãªã‚‰åŒã˜ã‚‚ã®ã‚’è¿”ã™
         auto cacheIt = cacheContext.find(typeid(T));
         if (cacheIt != cacheContext.end())
         {
             return std::static_pointer_cast<T>(cacheIt->second);
         }
 
-        //‚Ü‚¾¶¬‚³‚ê‚Ä‚¢‚È‚¯‚ê‚ÎV‚µ‚­¶¬‚µ‚ÄƒLƒƒƒbƒVƒ…‚·‚é
+        //ã¾ã ç”Ÿæˆã•ã‚Œã¦ã„ãªã‘ã‚Œã°æ–°ã—ãç”Ÿæˆã—ã¦ã‚­ãƒ£ãƒƒã‚·ãƒ¥ã™ã‚‹
         auto creatorIt = creatorContext.find(typeid(T));
         if (creatorIt != creatorContext.end())
         {
@@ -85,12 +85,12 @@ public:
         }
         else
         {
-            throw "error : Not Bind\n";
+            throw "error : Not BindÂ¥n";
         }
     }
 
     /// <summary>
-    /// Bind‚³‚ê‚Ä‚¢‚é‚à‚Ì‚ğ‚·‚×‚ÄÁ‚·
+    /// Bindã•ã‚Œã¦ã„ã‚‹ã‚‚ã®ã‚’ã™ã¹ã¦æ¶ˆã™
     /// </summary>
     void Disable()
     {
@@ -99,12 +99,12 @@ public:
 
 protected:
     /// <summary>
-    /// ƒLƒƒƒbƒVƒ…‚µ‚Ä‚¨‚­ƒRƒ“ƒeƒi
+    /// ã‚­ãƒ£ãƒƒã‚·ãƒ¥ã—ã¦ãŠãã‚³ãƒ³ãƒ†ãƒŠ
     /// </summary>
     std::unordered_map<std::type_index, std::shared_ptr<void>> cacheContext;
 
     /// <summary>
-    /// V‚µ‚­ì¬‚·‚éƒRƒ“ƒeƒi
+    /// æ–°ã—ãä½œæˆã™ã‚‹ã‚³ãƒ³ãƒ†ãƒŠ
     /// </summary>
     std::unordered_map<std::type_index, std::function<std::shared_ptr<void>()>> creatorContext;
 };

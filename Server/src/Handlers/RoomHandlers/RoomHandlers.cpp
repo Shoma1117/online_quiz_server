@@ -16,10 +16,10 @@ void RoomHandlers::RegisterCreateRoom() {
 
 	m_messageHandler->RegisterHandler(ClientMessage::CREATE_ROOM, [weakSelf](std::shared_ptr<Session> session, const boost::json::object& obj) {
 		if (auto self = weakSelf.lock()) {
-			//•”‰®‚ğì¬‚·‚é
+			//éƒ¨å±‹ã‚’ä½œæˆã™ã‚‹
 			boost::json::object response = self->m_roomManager->CreateRoom(session, obj);
 
-			//ƒNƒ‰ƒCƒAƒ“ƒg‚É¬”Û’Ê’m‚ğ‘—‚é
+			//ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆã«æˆå¦é€šçŸ¥ã‚’é€ã‚‹
 			session->Send(response);
 		}
 		});
@@ -30,15 +30,15 @@ void RoomHandlers::RegisterJoinRoom() {
 
 	m_messageHandler->RegisterHandler(ClientMessage::JOIN_ROOM, [weakSelf](std::shared_ptr<Session> session, const boost::json::object& obj) {
 		if (auto self = weakSelf.lock()) {
-			//•”‰®‚ÉQ‰Á‚·‚é
+			//éƒ¨å±‹ã«å‚åŠ ã™ã‚‹
 			auto result = self->m_roomManager->JoinRoom(session, obj);
 			
-			//Q‰Á‚É¬Œ÷‚µ‚½ê‡A•”‰®“à‘Sˆõ‚É’m‚ç‚¹‚é
+			//å‚åŠ ã«æˆåŠŸã—ãŸå ´åˆã€éƒ¨å±‹å†…å…¨å“¡ã«çŸ¥ã‚‰ã›ã‚‹
 			if (result.has_value()) {
 				std::shared_ptr<Room> room = session->GetCurrentRoom().lock();
 				room->Broadcast(result.value());
 			}
-			//¸”s‚µ‚½‚çQ‰Á‚µ‚æ‚¤‚Æ‚µ‚½l‚É‚Ì‚İƒGƒ‰[•¶‚ğ‘—‚é
+			//å¤±æ•—ã—ãŸã‚‰å‚åŠ ã—ã‚ˆã†ã¨ã—ãŸäººã«ã®ã¿ã‚¨ãƒ©ãƒ¼æ–‡ã‚’é€ã‚‹
 			else {
 				session->Send(result.error());
 			}
@@ -51,10 +51,10 @@ void RoomHandlers::RegisterGetRoomInfos() {
 
 	m_messageHandler->RegisterHandler(ClientMessage::GET_ROOM_LIST, [weakSelf](std::shared_ptr<Session> session, const boost::json::object& obj) {
 		if (auto self = weakSelf.lock()) {
-			//‚·‚×‚Ä‚Ì•”‰®î•ñ‚ğæ“¾‚·‚é
+			//ã™ã¹ã¦ã®éƒ¨å±‹æƒ…å ±ã‚’å–å¾—ã™ã‚‹
 			boost::json::object response = self->m_roomManager->GetAllRoomJson();
 
-			//ƒNƒ‰ƒCƒAƒ“ƒg‚É’Ê’m‚·‚é
+			//ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆã«é€šçŸ¥ã™ã‚‹
 			session->Send(response);
 		}
 		});
@@ -63,16 +63,16 @@ void RoomHandlers::RegisterGetRoomInfos() {
 void RoomHandlers::RegisterLeaveRoom() {
 	m_messageHandler->RegisterHandler(ClientMessage::LEAVE_ROOM, [](std::shared_ptr<Session> session, const boost::json::object& obj) {
 		if (std::shared_ptr<Room> currentRoom = session->GetCurrentRoom().lock()) {
-		//Session‚©‚çRoom‚Ö‚ÌQÆ‚ğÁ‚·
+		//Sessionã‹ã‚‰Roomã¸ã®å‚ç…§ã‚’æ¶ˆã™
 		boost::json::object response = session->LeaveCurrentRoom();
 
-		//‘Şo‚µ‚½ƒNƒ‰ƒCƒAƒ“ƒg‚É’Ê’m‚·‚é
+		//é€€å‡ºã—ãŸã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆã«é€šçŸ¥ã™ã‚‹
 		session->Send(response);
 
-		//Room‚©‚çSession‚Ö‚ÌQÆ‚ğÁ‚·	
+		//Roomã‹ã‚‰Sessionã¸ã®å‚ç…§ã‚’æ¶ˆã™	
 		response = currentRoom->RemoveSession(session);
 
-		//•”‰®‚Éc‚Á‚Ä‚¢‚él‚Ö‘Şo‚µ‚½‚±‚Æ‚ğ’m‚ç‚¹‚é
+		//éƒ¨å±‹ã«æ®‹ã£ã¦ã„ã‚‹äººã¸é€€å‡ºã—ãŸã“ã¨ã‚’çŸ¥ã‚‰ã›ã‚‹
 		currentRoom->Broadcast(response);
 		}
 		});
@@ -83,10 +83,10 @@ void RoomHandlers::RegisterDeleteRoom() {
 
 	m_messageHandler->RegisterHandler(ClientMessage::DELETE_ROOM, [weakSelf](std::shared_ptr<Session> session, const boost::json::object& obj) {
 		if (auto self = weakSelf.lock()) {
-			//•”‰®‚ğíœ‚·‚é
+			//éƒ¨å±‹ã‚’å‰Šé™¤ã™ã‚‹
 			boost::json::object response = self->m_roomManager->DeleteRoom(session);
 
-			//ƒNƒ‰ƒCƒAƒ“ƒg‚É’Ê’m‚·‚é
+			//ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆã«é€šçŸ¥ã™ã‚‹
 			session->Send(response);
 		}
 		});
@@ -97,13 +97,13 @@ void RoomHandlers::RegisterChatBroadcast() {
 
 	m_messageHandler->RegisterHandler(Field::CHAT, [weakSelf](std::shared_ptr<Session> session, const boost::json::object& obj) {
 		if (std::shared_ptr<Room> currentRoom = session->GetCurrentRoom().lock()) {
-			//‘—M‚µ‚½l‚Ì–¼‘O‚ğ‚Â‚¯‚é
+			//é€ä¿¡ã—ãŸäººã®åå‰ã‚’ã¤ã‘ã‚‹
 			boost::json::object response; 
 			response[Field::TYPE] = obj.at(Field::TYPE);
 			response[Field::NICK_NAME] = session->GetNickName();
 			response[Field::MESSAGE] = obj.at(Field::MESSAGE);
 
-			//•”‰®“à‘Sˆõ‚É‘—M‚·‚é
+			//éƒ¨å±‹å†…å…¨å“¡ã«é€ä¿¡ã™ã‚‹
 			currentRoom->Broadcast(response);
 		}
 		});

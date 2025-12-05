@@ -4,7 +4,7 @@
 #include "../../Room/RoomManager.h"
 
 /// <summary>
-/// ƒ‹[ƒ€ŠÖ˜A‚ÌƒCƒxƒ“ƒg‚ğƒnƒ“ƒhƒ‰[‚É“o˜^‚·‚éƒNƒ‰ƒX
+/// ãƒ«ãƒ¼ãƒ é–¢é€£ã®ã‚¤ãƒ™ãƒ³ãƒˆã‚’ãƒãƒ³ãƒ‰ãƒ©ãƒ¼ã«ç™»éŒ²ã™ã‚‹ã‚¯ãƒ©ã‚¹
 /// </summary>
 class GameHandlers : public std::enable_shared_from_this<GameHandlers> {
 public:
@@ -12,12 +12,12 @@ public:
 	~GameHandlers() = default;
 
 	/// <summary>
-	/// ƒQ[ƒ€‚ğŠJn‚·‚é
+	/// ã‚²ãƒ¼ãƒ ã‚’é–‹å§‹ã™ã‚‹
 	/// </summary>
 	void RegisterStartGame();
 
 	/// <summary>
-	/// LLM‚É¿–â‚·‚é
+	/// LLMã«è³ªå•ã™ã‚‹
 	/// </summary>
 	void RegisterAskQuestion();
 

@@ -11,16 +11,16 @@ Server::Server(int32_t port)
 }
 
 void Server::AcceptLoop() {
-    //�ڑ���񓯊��ő҂B�ڑ����ꂽ��Z�b�V�����쐬
+    //接続を非同期で待つ。接続されたらセッション作成
     m_acceptor.async_accept(
         [this](boost::system::error_code ec, boost::asio::ip::tcp::socket socket) {
             if (!ec) {
                 m_sessionManager->CreateSession(std::move(socket));
 
-                //���̏�����҂�
+                //次の処理を待つ
                 AcceptLoop();
             }
-            //�G���[����
+            //エラー処理
             else {
 
             }

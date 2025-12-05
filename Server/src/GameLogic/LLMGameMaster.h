@@ -15,14 +15,14 @@ public:
     };
 
     /// <summary>
-    /// ��������肷��
+    /// お題を決定する
     /// </summary>
     /// <param name="category"></param>
     /// <returns></returns>
     GameInitResult InitializeGame(const std::string& category);
 
     /// <summary>
-    /// LLM�Ɏ��₷��
+    /// LLMに質問する
     /// </summary>
     /// <param name="question"></param>
     /// <returns></returns>
@@ -30,12 +30,12 @@ public:
 
 private:
     /// <summary>
-    /// �v�����v�g��ǂݍ���
+    /// プロンプトを読み込む
     /// </summary>
     void LoadPrompts();
 
     /// <summary>
-    /// �ǂݍ��񂾃v�����v�g�̕������u������B{{category}}�����ۂ̃J�e�S���ɒu����������Ƃ��B
+    /// 読み込んだプロンプトの文字列を置換する。{{category}}を実際のカテゴリに置き換えたりとか。
     /// </summary>
     /// <param name="prompt"></param>
     /// <param name="vars"></param>

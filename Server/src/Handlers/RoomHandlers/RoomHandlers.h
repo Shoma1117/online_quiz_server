@@ -4,7 +4,7 @@
 #include "../../Room/RoomManager.h"
 
 /// <summary>
-/// ƒ‹[ƒ€ŠÖ˜A‚ÌƒCƒxƒ“ƒg‚ðƒnƒ“ƒhƒ‰[‚É“o˜^‚·‚éƒNƒ‰ƒX
+/// ãƒ«ãƒ¼ãƒ é–¢é€£ã®ã‚¤ãƒ™ãƒ³ãƒˆã‚’ãƒãƒ³ãƒ‰ãƒ©ãƒ¼ã«ç™»éŒ²ã™ã‚‹ã‚¯ãƒ©ã‚¹
 /// </summary>
 class RoomHandlers : public std::enable_shared_from_this<RoomHandlers>{
 public:
@@ -12,32 +12,32 @@ public:
 	~RoomHandlers() = default;
 
 	/// <summary>
-	/// •”‰®‚ðì¬‚µ‚ÄŒ‹‰Ê‚ðƒNƒ‰ƒCƒAƒ“ƒg‚É‘—M
+	/// éƒ¨å±‹ã‚’ä½œæˆã—ã¦çµæžœã‚’ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆã«é€ä¿¡
 	/// </summary>
 	void RegisterCreateRoom();
 
 	/// <summary>
-	/// •”‰®‚ÉŽQ‰Á‚µ‚ÄŒ‹‰Ê‚ðƒNƒ‰ƒCƒAƒ“ƒg‚É‘—M
+	/// éƒ¨å±‹ã«å‚åŠ ã—ã¦çµæžœã‚’ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆã«é€ä¿¡
 	/// </summary>
 	void RegisterJoinRoom();
 
 	/// <summary>
-	/// ‚·‚×‚Ä‚Ì•”‰®î•ñ‚ðŽæ“¾‚µ‚ÄŒ‹‰Ê‚ðƒNƒ‰ƒCƒAƒ“ƒg‚É‘—M
+	/// ã™ã¹ã¦ã®éƒ¨å±‹æƒ…å ±ã‚’å–å¾—ã—ã¦çµæžœã‚’ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆã«é€ä¿¡
 	/// </summary>
 	void RegisterGetRoomInfos();
 
 	/// <summary>
-	/// •”‰®‚©‚ç‘Þo‚µ‚ÄŒ‹‰Ê‚ðƒNƒ‰ƒCƒAƒ“ƒg‚É‘—M
+	/// éƒ¨å±‹ã‹ã‚‰é€€å‡ºã—ã¦çµæžœã‚’ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆã«é€ä¿¡
 	/// </summary>
 	void RegisterLeaveRoom();
 
 	/// <summary>
-	/// •”‰®‚ðíœ‚·‚é
+	/// éƒ¨å±‹ã‚’å‰Šé™¤ã™ã‚‹
 	/// </summary>
 	void RegisterDeleteRoom();
 
 	/// <summary>
-	/// •”‰®“à‘Sˆõ‚Éƒ`ƒƒƒbƒg‚ð‘—M‚·‚é
+	/// éƒ¨å±‹å†…å…¨å“¡ã«ãƒãƒ£ãƒƒãƒˆã‚’é€ä¿¡ã™ã‚‹
 	/// </summary>
 	void RegisterChatBroadcast();
 

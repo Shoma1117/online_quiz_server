@@ -3,13 +3,13 @@
 #include <memory>
 #include <random>
 
-//‘O•ûéŒ¾
+//å‰æ–¹å®£è¨€
 class Player;
 
 enum class Role {
-	NONE,		//ƒ[ƒ‹–³‚µ
-	INSIDER,	//ƒCƒ“ƒTƒCƒ_[
-	CITIZEN,	//s–¯
+	NONE,		//ãƒ­ãƒ¼ãƒ«ç„¡ã—
+	INSIDER,	//ã‚¤ãƒ³ã‚µã‚¤ãƒ€ãƒ¼
+	CITIZEN,	//å¸‚æ°‘
 };
 
 class RoleManager {
@@ -18,7 +18,7 @@ public:
 	~RoleManager() = default;
 
 	/// <summary>
-	/// ˆø”‚ÌƒvƒŒƒCƒ„[’B‚É–ğE‚ğ”z•z‚·‚éB
+	/// å¼•æ•°ã®ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼é”ã«å½¹è·ã‚’é…å¸ƒã™ã‚‹ã€‚
 	/// </summary>
 	/// <param name="plaeyrs"></param>
 	void DistributeRole(std::vector<std::shared_ptr<Player>> plaeyrs);

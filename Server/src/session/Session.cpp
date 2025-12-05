@@ -14,10 +14,10 @@ Session::Session(boost::asio::ip::tcp::socket socket, std::string uuid, std::wea
 }
 
 void Session::Handshake() {
-	//websocketƒnƒ“ƒhƒVƒFƒCƒN‚ğŠJn‚·‚é
+	//websocketãƒãƒ³ãƒ‰ã‚·ã‚§ã‚¤ã‚¯ã‚’é–‹å§‹ã™ã‚‹
 	m_ws.async_accept([self = shared_from_this()](boost::system::error_code ec){
 		if (!ec) {
-			//óMŠJn
+			//å—ä¿¡é–‹å§‹
 			self->Read();
 			}
 		});
@@ -27,17 +27,17 @@ void Session::Read() {
 	auto self = shared_from_this();
 	m_ws.async_read(m_buffer, [self](boost::beast::error_code ec, std::size_t messageByte) {
 		if (!ec) {
-			//ƒƒbƒZ[ƒW‚ğ“Ç‚İæ‚é
+			//ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚’èª­ã¿å–ã‚‹
 			std::string message = boost::beast::buffers_to_string(self->m_buffer.data());
 
 			try {
-				//json‚É•ÏŠ·
+				//jsonã«å¤‰æ›
 				boost::json::value json = boost::json::parse(message);
 				boost::json::object obj = json.as_object();
 
 				std::cout << obj << std::endl;
 
-				//ƒƒbƒZ[ƒWƒnƒ“ƒhƒ‰‚Öˆ—‚ğ“Š‚°‚é
+				//ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒãƒ³ãƒ‰ãƒ©ã¸å‡¦ç†ã‚’æŠ•ã’ã‚‹
 				self->m_messageHandler->Dispatch(self, obj);
 
 			}
@@ -45,14 +45,14 @@ void Session::Read() {
 				std::cout << "json error" << std::endl;
 			}
 
-			//ƒoƒbƒtƒ@‚ğƒNƒŠƒA
+			//ãƒãƒƒãƒ•ã‚¡ã‚’ã‚¯ãƒªã‚¢
 			self->m_buffer.clear();
 
 			self->Read();
 		}
-		//ƒGƒ‰[ˆ—
+		//ã‚¨ãƒ©ãƒ¼å‡¦ç†
 		else {
-			//Ø’f‚³‚ê‚½ƒZƒbƒVƒ‡ƒ“‚Ìî•ñ‚ğíœ‚·‚é
+			//åˆ‡æ–­ã•ã‚ŒãŸã‚»ãƒƒã‚·ãƒ§ãƒ³ã®æƒ…å ±ã‚’å‰Šé™¤ã™ã‚‹
 			if (auto room = self->GetCurrentRoom().lock()) {
 				room->RemoveSession(self);
 			}
@@ -68,7 +68,7 @@ void Session::Send(const boost::json::object& obj) {
 
 	{
 		std::lock_guard<std::mutex> lock(m_queueMutex);
-		//ƒLƒ…[‚É’Ç‰Á‚·‚é‚¾‚¯
+		//ã‚­ãƒ¥ãƒ¼ã«è¿½åŠ ã™ã‚‹ã ã‘
 		m_sendQueue.push(message);
 	}
 
@@ -78,13 +78,13 @@ void Session::Send(const boost::json::object& obj) {
 void Session::DoWrite() {
 	std::lock_guard<std::mutex> lock(m_queueMutex);
 
-	//‘—M‚·‚éƒƒbƒZ[ƒW‚ª–³‚¯‚ê‚ÎƒXƒLƒbƒv
+	//é€ä¿¡ã™ã‚‹ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãŒç„¡ã‘ã‚Œã°ã‚¹ã‚­ãƒƒãƒ—
 	if (m_isWriting || m_sendQueue.empty()) return;
 
 	m_isWriting = true;
 	std::string message = m_sendQueue.front();
 
-	//ƒNƒ‰ƒCƒAƒ“ƒg‚É‘—M‚·‚é
+	//ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆã«é€ä¿¡ã™ã‚‹
 	auto self = shared_from_this();
 	m_ws.async_write(boost::asio::buffer(message),
 		[self](boost::beast::error_code ec, std::size_t) {
@@ -95,12 +95,12 @@ void Session::DoWrite() {
 void Session::OnWriteComplete(boost::beast::error_code ec) {
 	{
 		std::lock_guard<std::mutex> lock(m_queueMutex);
-		//‘—MŠ®—¹‚µ‚½‚çæ‚èo‚·
+		//é€ä¿¡å®Œäº†ã—ãŸã‚‰å–ã‚Šå‡ºã™
 		m_sendQueue.pop();
 		m_isWriting = false;
 	}
 
-	//‹ó‚¶‚á‚È‚¯‚ê‚ÎÄ‹N“I‚ÉŒÄ‚Ño‚·
+	//ç©ºã˜ã‚ƒãªã‘ã‚Œã°å†èµ·çš„ã«å‘¼ã³å‡ºã™
 	if (!ec && !m_sendQueue.empty()) {
 		DoWrite();
 	}
@@ -110,11 +110,11 @@ const boost::json::object Session::SetName(const boost::json::object& obj) {
 	namespace F = JsonProtocol::Field;
 	namespace SM = JsonProtocol::ServerMessage;
 
-	//json‚©‚ç–¼‘O‚ğæ‚èo‚µƒZƒbƒg‚·‚é
+	//jsonã‹ã‚‰åå‰ã‚’å–ã‚Šå‡ºã—ã‚»ãƒƒãƒˆã™ã‚‹
 	std::string userName(obj.at(F::NICK_NAME).as_string());
 	m_username = userName;
 
-	//ƒŒƒXƒ|ƒ“ƒXì¬
+	//ãƒ¬ã‚¹ãƒãƒ³ã‚¹ä½œæˆ
 	boost::json::object response;
 	response[F::TYPE] = SM::NAME_SET;
 	response[F::NICK_NAME] = m_username;
@@ -138,10 +138,10 @@ const std::weak_ptr<Room> Session::GetCurrentRoom() const {
 }
 
 const boost::json::object Session::LeaveCurrentRoom() {
-	//m_currentRoom‚ÌQÆ‚ğÁ‚·‚Ì‚İ‚ÅRoom‚©‚çSession‚ÌQÆ‚ğÁ‚·‚í‚¯‚Å‚Í‚È‚¢‚Ì‚Å’ˆÓ
+	//m_currentRoomã®å‚ç…§ã‚’æ¶ˆã™ã®ã¿ã§Roomã‹ã‚‰Sessionã®å‚ç…§ã‚’æ¶ˆã™ã‚ã‘ã§ã¯ãªã„ã®ã§æ³¨æ„
 	m_currentJoinRoom.reset();
 
-	//ƒŒƒXƒ|ƒ“ƒXì¬
+	//ãƒ¬ã‚¹ãƒãƒ³ã‚¹ä½œæˆ
 	{
 		namespace F = JsonProtocol::Field;
 		namespace SM = JsonProtocol::ServerMessage;

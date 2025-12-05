@@ -8,7 +8,7 @@ ILLMClient::CompletionResponse MockLLMClient::ChatCompletion(const CompletionReq
     if (!request.messages.empty()) {
         const auto& lastMessage = request.messages.back();
 
-        //ƒJƒeƒSƒŠ‚Ìİ’è‚Æ¿–â‚Å•ªŠò‚³‚¹‚éBÀÛ‚ÉLLM‚É¿–â‚·‚é‚Æ‚«‚Íƒvƒƒ“ƒvƒg‚Å•ªŠò‚·‚é‚Ì‚Å‚¢‚ç‚È‚¢
+        //ã‚«ãƒ†ã‚´ãƒªã®è¨­å®šã¨è³ªå•ã§åˆ†å²ã•ã›ã‚‹ã€‚å®Ÿéš›ã«LLMã«è³ªå•ã™ã‚‹ã¨ãã¯ãƒ—ãƒ­ãƒ³ãƒ—ãƒˆã§åˆ†å²ã™ã‚‹ã®ã§ã„ã‚‰ãªã„
         if (lastMessage.second.find("category") != std::string::npos) {
             response.content = "cat";
         }

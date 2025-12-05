@@ -5,7 +5,7 @@
 #include "GameHandlers/GameHandlers.h"
 
 /// <summary>
-/// ŠeŽíƒnƒ“ƒhƒ‰[ƒNƒ‰ƒX‚ð‚±‚±‚ÉW‚ß‚Ä¶¬AƒCƒxƒ“ƒg“o˜^‚·‚éƒNƒ‰ƒX
+/// å„ç¨®ãƒãƒ³ãƒ‰ãƒ©ãƒ¼ã‚¯ãƒ©ã‚¹ã‚’ã“ã“ã«é›†ã‚ã¦ç”Ÿæˆã€ã‚¤ãƒ™ãƒ³ãƒˆç™»éŒ²ã™ã‚‹ã‚¯ãƒ©ã‚¹
 /// </summary>
 class HandlerInitializer {
 public:
@@ -13,7 +13,7 @@ public:
 	~HandlerInitializer() = default;
 
 	/// <summary>
-	/// ƒCƒxƒ“ƒg“o˜^‚ðs‚¤
+	/// ã‚¤ãƒ™ãƒ³ãƒˆç™»éŒ²ã‚’è¡Œã†
 	/// </summary>
 	void RegisterHandlers();
 

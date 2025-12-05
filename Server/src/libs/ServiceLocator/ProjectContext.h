@@ -2,12 +2,12 @@
 #include "ServiceLocator.h"
 
 /// <summary>
-///　プロジェクト内で常に存在するサービスロケータ
+///縲繝励Ο繧ｸ繧ｧ繧ｯ繝亥��縺ｧ蟶ｸ縺ｫ蟄伜惠縺吶ｋ繧ｵ繝ｼ繝薙せ繝ｭ繧ｱ繝ｼ繧ｿ
 /// </summary>
 class ProjectContext : public ServiceLocator
 {
 public:
-    //シングルトン
+    //繧ｷ繝ｳ繧ｰ繝ｫ繝医Φ
     static ProjectContext& instance() 
     {
         static ProjectContext instance;

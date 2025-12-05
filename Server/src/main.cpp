@@ -5,11 +5,11 @@
 #include <memory>
 
 int32_t main() {
-	//ƒT[ƒrƒXƒƒP[ƒ^İ’è
+	//ã‚µãƒ¼ãƒ“ã‚¹ãƒ­ã‚±ãƒ¼ã‚¿è¨­å®š
 	ProjectInstaller projectInstaller;
 	projectInstaller.InstallBindings();
 
-	//ƒCƒxƒ“ƒg“o˜^‚ğ‚µ‚Ä‚¨‚­
+	//ã‚¤ãƒ™ãƒ³ãƒˆç™»éŒ²ã‚’ã—ã¦ãŠã
 	std::shared_ptr<HandlerInitializer> handlerInitializer = std::make_shared<HandlerInitializer>();
 	handlerInitializer->RegisterHandlers();
 

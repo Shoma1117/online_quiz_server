@@ -5,7 +5,7 @@
 #include "Observer.h"
 
 /// <summary>
-/// w“Ç‰ðœ—pƒNƒ‰ƒX
+/// è³¼èª­è§£é™¤ç”¨ã‚¯ãƒ©ã‚¹
 /// </summary>
 /// <typeparam name="T"></typeparam>
 template <class T>
@@ -13,7 +13,7 @@ class Disposable
 {
 public:
 	/// <summary>
-	/// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	/// </summary>
 	/// <param name="observers"></param>
 	/// <param name="observer"></param>
@@ -26,12 +26,12 @@ public:
 	}
 
 	/// <summary>
-	/// ƒfƒXƒgƒ‰ƒNƒ^
+	/// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	/// </summary>
 	virtual ~Disposable() = default;
 
 	/// <summary>
-	/// ƒIƒuƒU[ƒo[“à‚Ì—v‘f‚ðíœ‚·‚é
+	/// ã‚ªãƒ–ã‚¶ãƒ¼ãƒãƒ¼å†…ã®è¦ç´ ã‚’å‰Šé™¤ã™ã‚‹
 	/// </summary>
 	void Dispose() {
 		observers->remove_if([this](const auto& pair) {
@@ -40,9 +40,9 @@ public:
 	}
 
 private:
-	//‘S‚Ä‚ÌƒIƒuƒU[ƒo[
+	//å…¨ã¦ã®ã‚ªãƒ–ã‚¶ãƒ¼ãƒãƒ¼
 	std::list<std::pair<std::function<bool()>, std::shared_ptr<Observer<T>>>>* observers;
 
-	//w“Ç‰ðœ‚µ‚½‚¢ƒIƒuƒU[ƒo[
+	//è³¼èª­è§£é™¤ã—ãŸã„ã‚ªãƒ–ã‚¶ãƒ¼ãƒãƒ¼
 	std::pair<std::function<bool()>, std::shared_ptr<Observer<T>>>* observer;
 };

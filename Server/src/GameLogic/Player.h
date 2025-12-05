@@ -9,19 +9,19 @@ public:
 	~Player() = default;
 
 	/// <summary>
-	/// ƒ[ƒ‹‚ğƒZƒbƒg‚·‚é
+	/// ãƒ­ãƒ¼ãƒ«ã‚’ã‚»ãƒƒãƒˆã™ã‚‹
 	/// </summary>
 	/// <param name="role"></param>
 	void SetRole(Role role);
 
 	/// <summary>
-	/// ƒ[ƒ‹‚ğæ“¾‚·‚é
+	/// ãƒ­ãƒ¼ãƒ«ã‚’å–å¾—ã™ã‚‹
 	/// </summary>
 	/// <returns></returns>
 	const Role GetRole() const;
 
 	/// <summary>
-	/// ƒZƒbƒVƒ‡ƒ“‚ğæ“¾‚·‚é
+	/// ã‚»ãƒƒã‚·ãƒ§ãƒ³ã‚’å–å¾—ã™ã‚‹
 	/// </summary>
 	const std::weak_ptr<Session> GetSession() const;
 

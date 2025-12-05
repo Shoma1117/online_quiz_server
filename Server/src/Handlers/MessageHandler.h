@@ -10,24 +10,24 @@ class Session;
 class MessageHandler {
 public:
 	/// <summary>
-	/// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	/// </summary>
 	MessageHandler();
 
 	/// <summary>
-	/// ƒfƒXƒgƒ‰ƒNƒ^
+	/// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	/// </summary>
 	~MessageHandler() = default;
 
 	/// <summary>
-	/// ˆ—‚ð“o˜^‚·‚é
+	/// å‡¦ç†ã‚’ç™»éŒ²ã™ã‚‹
 	/// </summary>
-	/// <param name="type">ˆ—‚ÌƒL[</param>
-	/// <param name="handler">s‚¤ˆ—</param>
+	/// <param name="type">å‡¦ç†ã®ã‚­ãƒ¼</param>
+	/// <param name="handler">è¡Œã†å‡¦ç†</param>
 	void RegisterHandler(const std::string_view type, std::function<void(std::shared_ptr<Session>, const boost::json::object&)> handler);
 
 	/// <summary>
-	/// ˆ—‚ðU‚è•ª‚¯‚é
+	/// å‡¦ç†ã‚’æŒ¯ã‚Šåˆ†ã‘ã‚‹
 	/// </summary>
 	/// <param name="sesstion"></param>
 	/// <param name="message"></param>

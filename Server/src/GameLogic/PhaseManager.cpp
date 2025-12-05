@@ -16,7 +16,7 @@ void PhaseManager::ChangePhase(GamePhase nextPhase) {
 }
 
 void PhaseManager::SetCallbackChangePhase(std::function<void()> callback, GamePhase notifyPhase) {
-	//notifyPhase‚É‚È‚Á‚½‚çƒR[ƒ‹ƒoƒbƒN‚ğÀs‚·‚é
+	//notifyPhaseã«ãªã£ãŸã‚‰ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯ã‚’å®Ÿè¡Œã™ã‚‹
 	m_disposable = m_currentPhase
 		.Where([this, notifyPhase]() {
 			return m_currentPhase.GetValue() == notifyPhase;

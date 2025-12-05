@@ -10,19 +10,19 @@ class Observable
 {
 public:
 	/// <summary>
-	/// コンストラクタ
+	/// 繧ｳ繝ｳ繧ｹ繝医Λ繧ｯ繧ｿ
 	/// </summary>
 	Observable()
 		:defaultFilter([]() { return true; })
 		, filter(defaultFilter) {}
 
 	/// <summary>
-	/// デストラクタ
+	/// 繝�繧ｹ繝医Λ繧ｯ繧ｿ
 	/// </summary>
 	virtual ~Observable() = default;
 
 	/// <summary>
-	/// フィルタリング
+	/// 繝輔ぅ繝ｫ繧ｿ繝ｪ繝ｳ繧ｰ
 	/// </summary>
 	template <class Self>
 	Self& Where(this Self& self, std::function<bool()> func)
@@ -32,7 +32,7 @@ public:
 	}
 
 	/// <summary>
-	/// 購読する
+	/// 雉ｼ隱ｭ縺吶ｋ
 	/// </summary>
 	std::shared_ptr<Disposable<T>> Subscribe(std::function<void(T value)> function)
 	{
@@ -46,7 +46,7 @@ public:
 	}
 
 	/// <summary>
-	/// イベント発火
+	/// 繧､繝吶Φ繝育匱轣ｫ
 	/// </summary>
 	void OnNext(T value)
 	{
@@ -60,13 +60,13 @@ public:
 	}
 
 protected:
-	//フィルタリングがされなかった時呼ばれる。常にtrueを返す
+	//繝輔ぅ繝ｫ繧ｿ繝ｪ繝ｳ繧ｰ縺後＆繧後↑縺九▲縺滓凾蜻ｼ縺ｰ繧後ｋ縲ょｸｸ縺ｫtrue繧定ｿ斐☆
 	std::function<bool()> defaultFilter;
 
-	//フィルタリング用の関数
+	//繝輔ぅ繝ｫ繧ｿ繝ｪ繝ｳ繧ｰ逕ｨ縺ｮ髢｢謨ｰ
 	std::function<bool()> filter;
 
-	//フィルタリング関数とObserverのペア
+	//繝輔ぅ繝ｫ繧ｿ繝ｪ繝ｳ繧ｰ髢｢謨ｰ縺ｨObserver縺ｮ繝壹い
 	std::list<std::pair<std::function<bool()>, std::shared_ptr<Observer<T>>>> observers;
 };
 

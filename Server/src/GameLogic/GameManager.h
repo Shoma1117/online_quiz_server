@@ -14,22 +14,22 @@ public:
 	~GameManager() = default;
 
 	/// <summary>
-	/// ƒQ[ƒ€‚ğŠJn‚·‚é
+	/// ã‚²ãƒ¼ãƒ ã‚’é–‹å§‹ã™ã‚‹
 	/// </summary>
 	/// <returns></returns>
 	const boost::json::object StartGame();
 
 	/// <summary>
-	/// ƒvƒŒƒCƒ„[‚ğì¬‚·‚é
+	/// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’ä½œæˆã™ã‚‹
 	/// </summary>
 	/// <param name="sessions"></param>
 	void CreatePlayers(std::vector<std::weak_ptr<Session>> sessions);
 
 	/// <summary>
-	/// LLM ‚É¿–â‚·‚é
+	/// LLM ã«è³ªå•ã™ã‚‹
 	/// </summary>
-	/// <param name="question">¿–â“à—e</param>
-	/// <returns>LLM‚Ì‰ñ“š</returns>
+	/// <param name="question">è³ªå•å†…å®¹</param>
+	/// <returns>LLMã®å›ç­”</returns>
 	std::string AskQuestion(const std::string& question);
 
 private:

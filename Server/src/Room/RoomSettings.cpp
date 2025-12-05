@@ -11,11 +11,11 @@ RoomSettings::RoomSettings()
 }
 
 void RoomSettings::ReadRoomSettingJson() {
-	//jsonƒtƒ@ƒCƒ‹‚ğ“Ç‚İ‚ñ‚Å•”‰®‚Ìİ’è‚ğæ“¾‚·‚é
+	//jsonãƒ•ã‚¡ã‚¤ãƒ«ã‚’èª­ã¿è¾¼ã‚“ã§éƒ¨å±‹ã®è¨­å®šã‚’å–å¾—ã™ã‚‹
 	std::ifstream file(m_roomSettingJsonPath);
 
 	if (!file.is_open()) {
-		throw std::runtime_error("RoomSetting.json‚ªŠJ‚¯‚Ü‚¹‚ñ‚Å‚µ‚½");
+		throw std::runtime_error("RoomSetting.jsonãŒé–‹ã‘ã¾ã›ã‚“ã§ã—ãŸ");
 	}
 	
 	std::string message((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());

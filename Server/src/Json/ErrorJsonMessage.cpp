@@ -4,7 +4,7 @@
 #include <cstdlib>
 
 ErrorJsonMessage::ErrorJsonMessage(){
-    const char* envPath = std::getenv("ERROR_MESSAGE_PATH"); //UTF-8‚¶‚á‚È‚¢‚ÆŠJ‚¯‚È‚¢‚Á‚Û‚¢‚Ì‚Å’ˆÓ
+    const char* envPath = std::getenv("ERROR_MESSAGE_PATH"); //UTF-8ã˜ã‚ƒãªã„ã¨é–‹ã‘ãªã„ã£ã½ã„ã®ã§æ³¨æ„
     m_errorJsonPath = envPath ? envPath : "../../src/Json/ErrorMessage.json";
     ReadErrorJson();
 }
@@ -12,7 +12,7 @@ ErrorJsonMessage::ErrorJsonMessage(){
 boost::json::object ErrorJsonMessage::CreateErrorMessage(const std::string_view errorType) {
     namespace F = JsonProtocol::Field;
 
-    //ƒŒƒXƒ|ƒ“ƒXì¬
+    //ãƒ¬ã‚¹ãƒãƒ³ã‚¹ä½œæˆ
     boost::json::object response;
     response[F::TYPE] = errorType;
     response[F::MESSAGE] = m_errorMessages[errorType];
@@ -21,11 +21,11 @@ boost::json::object ErrorJsonMessage::CreateErrorMessage(const std::string_view 
 }
 
 void ErrorJsonMessage::ReadErrorJson() {
-	//jsonƒtƒ@ƒCƒ‹‚ğ“Ç‚İ‚ñ‚ÅƒGƒ‰[ƒƒbƒZ[ƒW‚ğæ“¾‚·‚é
+	//jsonãƒ•ã‚¡ã‚¤ãƒ«ã‚’èª­ã¿è¾¼ã‚“ã§ã‚¨ãƒ©ãƒ¼ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚’å–å¾—ã™ã‚‹
 	std::ifstream file(m_errorJsonPath);
 
     if (!file.is_open()) {
-        throw std::runtime_error("ErrorMessage.json‚ªŠJ‚¯‚Ü‚¹‚ñ‚Å‚µ‚½");
+        throw std::runtime_error("ErrorMessage.jsonãŒé–‹ã‘ã¾ã›ã‚“ã§ã—ãŸ");
     }
 
     std::string message((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());

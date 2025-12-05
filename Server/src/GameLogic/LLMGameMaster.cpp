@@ -8,7 +8,7 @@ LLMGameMaster::LLMGameMaster(std::shared_ptr<ILLMClient> llmClient)
 }
 
 void LLMGameMaster::LoadPrompts() {
-    //ƒvƒƒ“ƒvƒg‚ğ“Ç‚İ‚ñ‚Åm_prompts‚É•Û‘¶‚µ‚Ä‚¨‚­
+    //ãƒ—ãƒ­ãƒ³ãƒ—ãƒˆã‚’èª­ã¿è¾¼ã‚“ã§m_promptsã«ä¿å­˜ã—ã¦ãŠã
     std::ifstream file("../../game_settings/LLMPrompts.json");
     if (!file.is_open()) {
         std::cout << "file not found";
@@ -21,7 +21,7 @@ void LLMGameMaster::LoadPrompts() {
 std::string LLMGameMaster::ReplaceVariables(const std::string& prompt, const std::map<std::string, std::string>& vars) {
     std::string result = prompt;
 
-    //ƒvƒƒ“ƒvƒg“à‚Ìkey‚Ì•¶š—ñ‚ğvalue‚É’u‚«Š·‚¦‚é
+    //ãƒ—ãƒ­ãƒ³ãƒ—ãƒˆå†…ã®keyã®æ–‡å­—åˆ—ã‚’valueã«ç½®ãæ›ãˆã‚‹
     for (const auto& [key, value] : vars) {
         std::string placeholder = "{{" + key + "}}";
         size_t pos = result.find(placeholder);
@@ -35,11 +35,11 @@ std::string LLMGameMaster::ReplaceVariables(const std::string& prompt, const std
 LLMGameMaster::GameInitResult LLMGameMaster::InitializeGame(const std::string& category) {
     GameInitResult result;
 
-    //ƒvƒƒ“ƒvƒg‚ğ\’z‚·‚é
+    //ãƒ—ãƒ­ãƒ³ãƒ—ãƒˆã‚’æ§‹ç¯‰ã™ã‚‹
     std::string promptTemplate = m_prompts["theme_prompt"].as_string().c_str();
     std::string prompt = ReplaceVariables(promptTemplate, { {"category", category} });
 
-    //LLM‚ğŒÄ‚Ño‚µ‚Ä‚¨‘è‚ğŒˆ‚ß‚Ä‚à‚ç‚¤
+    //LLMã‚’å‘¼ã³å‡ºã—ã¦ãŠé¡Œã‚’æ±ºã‚ã¦ã‚‚ã‚‰ã†
     ILLMClient::CompletionRequest req;
     req.messages.push_back({ "system", prompt });
     ILLMClient::CompletionResponse response = m_llmClient->ChatCompletion(req);
@@ -51,16 +51,16 @@ LLMGameMaster::GameInitResult LLMGameMaster::InitializeGame(const std::string& c
 }
 
 std::string LLMGameMaster::AskQuestion(const std::string& topic, const std::string& question) {
-    //ƒvƒƒ“ƒvƒg‚ğ\’z‚·‚é
+    //ãƒ—ãƒ­ãƒ³ãƒ—ãƒˆã‚’æ§‹ç¯‰ã™ã‚‹
     std::string promptTemplate = m_prompts["answer_prompt"].as_string().c_str();
     std::string prompt = ReplaceVariables(promptTemplate, { {"topic", topic} });
 
-    //LLM‚ğŒÄ‚Ño‚µ‚Ä“–‚Ä‚Í‚Ü‚é‚©‰ñ“š‚ğ‚à‚ç‚¤
+    //LLMã‚’å‘¼ã³å‡ºã—ã¦å½“ã¦ã¯ã¾ã‚‹ã‹å›ç­”ã‚’ã‚‚ã‚‰ã†
     ILLMClient::CompletionRequest req;
     req.messages.push_back({ "system", prompt });
     req.messages.push_back({ "user", question });
     ILLMClient::CompletionResponse response = m_llmClient->ChatCompletion(req);
 
-    //¸”s‚µ‚Ä‚½‚ç‚Æ‚è‚ ‚¦‚¸‚í‚©‚ç‚È‚¢‚É‚µ‚Ä‚¨‚­
-    return response.success ? response.content : "‚í‚©‚ç‚È‚¢";
+    //å¤±æ•—ã—ã¦ãŸã‚‰ã¨ã‚Šã‚ãˆãšã‚ã‹ã‚‰ãªã„ã«ã—ã¦ãŠã
+    return response.success ? response.content : "ã‚ã‹ã‚‰ãªã„";
 }

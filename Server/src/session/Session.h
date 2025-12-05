@@ -5,7 +5,7 @@
 #include <boost/json.hpp>
 #include <queue>
 
-//‘O•ûéŒ¾
+//å‰æ–¹å®£è¨€
 class SessionManager;
 class MessageHandler;
 class Room;
@@ -13,75 +13,75 @@ class Room;
 class Session : public std::enable_shared_from_this<Session> {
 public:
 	/// <summary>
-	/// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	/// </summary>
 	Session(boost::asio::ip::tcp::socket, std::string uuid, std::weak_ptr<SessionManager> sessionManager);
 
 	/// <summary>
-	/// ƒfƒXƒgƒ‰ƒNƒ^
+	/// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	/// </summary>
 	~Session() = default;
 
 	/// <summary>
-	/// websocketƒnƒ“ƒhƒVƒFƒCƒN‚ğŠJn‚·‚é
+	/// websocketãƒãƒ³ãƒ‰ã‚·ã‚§ã‚¤ã‚¯ã‚’é–‹å§‹ã™ã‚‹
 	/// </summary>
 	void Handshake();
 
 	/// <summary>
-	/// ƒNƒ‰ƒCƒAƒ“ƒg‚©‚ç‚ÌƒƒbƒZ[ƒW‚ğóM‚·‚é
+	/// ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆã‹ã‚‰ã®ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚’å—ä¿¡ã™ã‚‹
 	/// </summary>
 	void Read();
 
 	/// <summary>
-	/// ƒNƒ‰ƒCƒAƒ“ƒg‚É‘—‚éƒƒbƒZ[ƒW‚ğƒLƒ…[‚É’Ç‰Á‚·‚é
+	/// ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆã«é€ã‚‹ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚’ã‚­ãƒ¥ãƒ¼ã«è¿½åŠ ã™ã‚‹
 	/// </summary>
 	void Send(const boost::json::object& obj);
 
 	/// <summary>
-	/// –¼‘O‚ğİ’è‚·‚é
+	/// åå‰ã‚’è¨­å®šã™ã‚‹
 	/// </summary>
 	/// <param name="obj"></param>
 	/// <returns></returns>
 	const boost::json::object SetName(const boost::json::object& obj);
 
 	/// <summary>
-	/// –¼‘O‚ğæ“¾‚·‚éƒQƒbƒ^[
+	/// åå‰ã‚’å–å¾—ã™ã‚‹ã‚²ãƒƒã‚¿ãƒ¼
 	/// </summary>
 	/// <returns></returns>
 	const std::string& GetNickName() const;
 
 	/// <summary>
-	/// UUID‚ÌƒQƒbƒ^[
+	/// UUIDã®ã‚²ãƒƒã‚¿ãƒ¼
 	/// </summary>
 	/// <returns></returns>
 	const std::string& GetUuid() const;
 
 	/// <summary>
-	/// m_currentJoinRoom‚ÌƒZƒbƒ^[
+	/// m_currentJoinRoomã®ã‚»ãƒƒã‚¿ãƒ¼
 	/// </summary>
 	/// <param name="targetRoom"></param>
 	void SetCurrentRoom(std::weak_ptr<Room> targetRoom);
 
 	/// <summary>
-	/// Q‰Á’†‚Ì•”‰®‚ğæ“¾‚·‚é
+	/// å‚åŠ ä¸­ã®éƒ¨å±‹ã‚’å–å¾—ã™ã‚‹
 	/// </summary>
 	/// <returns></returns>
 	const std::weak_ptr<Room> GetCurrentRoom() const;
 
 	/// <summary>
-	///  m_currentJoinRoom‚ğ‹ó‚É‚·‚é
+	///  m_currentJoinRoomã‚’ç©ºã«ã™ã‚‹
 	/// </summary>
 	/// <returns></returns>
 	const boost::json::object LeaveCurrentRoom();
 
 private:
 	/// <summary>
-	/// ƒLƒ…[‚É—­‚Ü‚Á‚Ä‚¢‚éƒƒbƒZ[ƒW‚ğ‘—M‚·‚é
+	/// ã‚­ãƒ¥ãƒ¼ã«æºœã¾ã£ã¦ã„ã‚‹ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚’é€ä¿¡ã™ã‚‹
 	/// </summary>
 	void DoWrite();
 
 	/// <summary>
-	/// DoWrite‚ÌŒãˆ—‚ğs‚¤B‚Ü‚¾ƒƒbƒZ[ƒW‚ªc‚Á‚Ä‚é‚È‚çÄ‹A“I‚ÉDoWrite‚ğŒÄ‚Ño‚·
+	/// DoWriteã®å¾Œå‡¦ç†ã‚’è¡Œã†ã€‚ã¾ã ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãŒæ®‹ã£ã¦ã‚‹ãªã‚‰å†å¸°çš„ã«DoWriteã‚’å‘¼ã³å‡ºã™
 	/// </summary>
 	/// <param name="ec"></param>
 	void OnWriteComplete(boost::beast::error_code ec);

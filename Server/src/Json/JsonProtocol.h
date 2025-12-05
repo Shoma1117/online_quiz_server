@@ -3,7 +3,7 @@
 
 namespace JsonProtocol {
 	/// <summary>
-	/// ƒNƒ‰ƒCƒAƒ“ƒg©¨ƒT[ƒo[‚Å‹¤’Ê‚Åg—p‚·‚éjson‚Ìkey
+	/// ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆâ†â†’ã‚µãƒ¼ãƒãƒ¼ã§å…±é€šã§ä½¿ç”¨ã™ã‚‹jsonã®key
 	/// </summary>
 	namespace Field {
 		constexpr std::string_view TYPE = "type";
@@ -27,7 +27,7 @@ namespace JsonProtocol {
 	}
 
 	/// <summary>
-	/// ƒNƒ‰ƒCƒAƒ“ƒg¨ƒT[ƒo[‚Åg—p‚·‚éjson‚Ìkey
+	/// ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆâ†’ã‚µãƒ¼ãƒãƒ¼ã§ä½¿ç”¨ã™ã‚‹jsonã®key
 	/// </summary>
 	namespace ClientMessage {
 		constexpr std::string_view SET_NAME = "SET_NAME";
@@ -41,7 +41,7 @@ namespace JsonProtocol {
 	}
 
 	/// <summary>
-	/// ƒT[ƒo[¨ƒNƒ‰ƒCƒAƒ“ƒg‚Åg—p‚·‚éjson‚Ìkey
+	/// ã‚µãƒ¼ãƒãƒ¼â†’ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆã§ä½¿ç”¨ã™ã‚‹jsonã®key
 	/// </summary>
 	namespace ServerMessage {
 		constexpr std::string_view ROOM_CREATED = "ROOM_CREATED";
@@ -58,14 +58,14 @@ namespace JsonProtocol {
 	}
 
 	/// <summary>
-	/// ƒT[ƒo[¨ƒNƒ‰ƒCƒAƒ“ƒg‚É‘—‚éƒGƒ‰[ƒƒbƒZ[ƒWjson‚ÌkeyBvalue‚ÍErrorMessage.json‚É’è‹`‚µ‚Ä‚¢‚é‚½‚ßAkey‚ğ‡‚í‚¹‚é•K—v‚ ‚èB—v‰ü‘P‚©‚à
+	/// ã‚µãƒ¼ãƒãƒ¼â†’ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆã«é€ã‚‹ã‚¨ãƒ©ãƒ¼ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸jsonã®keyã€‚valueã¯ErrorMessage.jsonã«å®šç¾©ã—ã¦ã„ã‚‹ãŸã‚ã€keyã‚’åˆã‚ã›ã‚‹å¿…è¦ã‚ã‚Šã€‚è¦æ”¹å–„ã‹ã‚‚
 	/// </summary>
 	namespace ServerErrorMessageType {
-		constexpr std::string_view ROOM_NOT_FOUND = "ROOM_NOT_FOUND";		//•”‰®‚ªŒ©‚Â‚©‚ç‚È‚¢‚Æ‚«
-		constexpr std::string_view ROOM_MAX_PLAYERS = "ROOM_MAX_PLAYERS";	//•”‰®‚ª–ˆõ‚¾‚Á‚½
-		constexpr std::string_view NOT_HOST = "NOT_HOST";					//ƒzƒXƒg‚µ‚©‚Å‚«‚È‚¢‘€ì‚ğƒzƒXƒgˆÈŠO‚ªs‚¨‚¤‚Æ‚µ‚½‚Æ‚«
-		constexpr std::string_view NOT_IN_ROOM = "NOT_IN_ROOM";				//•”‰®‚ÉQ‰Á‚µ‚Ä‚¢‚È‚¢‚É‚àŠÖ‚í‚ç‚¸•”‰®‚É“ü‚Á‚Ä‚¢‚È‚¢‚Æ‚Å‚«‚È‚¢‘€ì‚ğ‚µ‚½‚Æ‚«
-		constexpr std::string_view YOU_IN_ROOM = "YOU_IN_ROOM";				//‚·‚Å‚É•”‰®‚ÉQ‰Á‚µ‚Ä‚¢‚é‚Æ‚«
-		constexpr std::string_view NOT_SET_NAME = "NOT_SET_NAME";			//–¼‘O‚ªİ’è‚³‚ê‚Ä‚¢‚È‚¢‚Æ‚«
+		constexpr std::string_view ROOM_NOT_FOUND = "ROOM_NOT_FOUND";		//éƒ¨å±‹ãŒè¦‹ã¤ã‹ã‚‰ãªã„ã¨ã
+		constexpr std::string_view ROOM_MAX_PLAYERS = "ROOM_MAX_PLAYERS";	//éƒ¨å±‹ãŒæº€å“¡ã ã£ãŸæ™‚
+		constexpr std::string_view NOT_HOST = "NOT_HOST";					//ãƒ›ã‚¹ãƒˆã—ã‹ã§ããªã„æ“ä½œã‚’ãƒ›ã‚¹ãƒˆä»¥å¤–ãŒè¡ŒãŠã†ã¨ã—ãŸã¨ã
+		constexpr std::string_view NOT_IN_ROOM = "NOT_IN_ROOM";				//éƒ¨å±‹ã«å‚åŠ ã—ã¦ã„ãªã„ã«ã‚‚é–¢ã‚ã‚‰ãšéƒ¨å±‹ã«å…¥ã£ã¦ã„ãªã„ã¨ã§ããªã„æ“ä½œã‚’ã—ãŸã¨ã
+		constexpr std::string_view YOU_IN_ROOM = "YOU_IN_ROOM";				//ã™ã§ã«éƒ¨å±‹ã«å‚åŠ ã—ã¦ã„ã‚‹ã¨ã
+		constexpr std::string_view NOT_SET_NAME = "NOT_SET_NAME";			//åå‰ãŒè¨­å®šã•ã‚Œã¦ã„ãªã„ã¨ã
 	}
 }

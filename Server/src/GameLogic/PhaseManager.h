@@ -4,11 +4,11 @@
 #include <memory>
 
 enum class GamePhase {
-	WAITING,			//‘Ò‹@’†
-	ROLE_ASSIGNING,		//ƒ[ƒ‹”z•z’†
-	QUESTIONING,		//Ž¿–â’†
-	VOTING,				//“Š•[’†
-	RESULTS				//Œ‹‰Ê•\Ž¦’†
+	WAITING,			//å¾…æ©Ÿä¸­
+	ROLE_ASSIGNING,		//ãƒ­ãƒ¼ãƒ«é…å¸ƒä¸­
+	QUESTIONING,		//è³ªå•ä¸­
+	VOTING,				//æŠ•ç¥¨ä¸­
+	RESULTS				//çµæžœè¡¨ç¤ºä¸­
 };
 
 class PhaseManager {
@@ -17,16 +17,16 @@ public:
 	~PhaseManager();
 
 	/// <summary>
-	/// Œ»Ý‚Ìó‘Ô‚ð•Ï‰»‚³‚¹‚é
+	/// ç¾åœ¨ã®çŠ¶æ…‹ã‚’å¤‰åŒ–ã•ã›ã‚‹
 	/// </summary>
 	/// <param name="nextPhase"></param>
 	void ChangePhase(GamePhase nextPhase);
 
 	/// <summary>
-	/// Œ»Ý‚Ìó‘Ô‚ª•Ï‰»‚µ‚½‚Æ‚«‚ÉAƒR[ƒ‹ƒoƒbƒN‚ðŽÀs‚·‚é
+	/// ç¾åœ¨ã®çŠ¶æ…‹ãŒå¤‰åŒ–ã—ãŸã¨ãã«ã€ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯ã‚’å®Ÿè¡Œã™ã‚‹
 	/// </summary>
 	/// <param name="callback"></param>
-	/// <param name="notifyPhase">ƒR[ƒ‹ƒoƒbƒN‚ðŽÀs‚µ‚½‚¢ƒtƒF[ƒY</param>
+	/// <param name="notifyPhase">ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯ã‚’å®Ÿè¡Œã—ãŸã„ãƒ•ã‚§ãƒ¼ã‚º</param>
 	void SetCallbackChangePhase(std::function<void()> callback, GamePhase notifyPhase);
 
 private:

@@ -13,10 +13,10 @@ void UtilHandlers::RegisterSetSessionName() {
 
 	m_messageHandler->RegisterHandler(JsonProtocol::ClientMessage::SET_NAME, [weakSelf](std::shared_ptr<Session> session, const boost::json::object& obj) {
 		if (auto self = weakSelf.lock()) {
-			//–¼‘O‚ðÝ’è‚·‚é
+			//åå‰ã‚’è¨­å®šã™ã‚‹
 			boost::json::object response = session->SetName(obj);
 
-			//ƒNƒ‰ƒCƒAƒ“ƒg‚É¬”Û’Ê’m‚ð‘—‚é
+			//ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆã«æˆå¦é€šçŸ¥ã‚’é€ã‚‹
 			session->Send(response);
 		}
 		});

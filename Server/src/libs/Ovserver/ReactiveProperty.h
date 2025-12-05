@@ -6,12 +6,12 @@ class ReactiveProperty : public Observable<T>
 {
 public:
 	/// <summary>
-	/// ˆø”‚È‚µƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	/// å¼•æ•°ãªã—ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	/// </summary>
 	ReactiveProperty() = default;
 
 	/// <summary>
-	/// ˆø”‚ ‚èƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	/// å¼•æ•°ã‚ã‚Šã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	/// </summary>
 	/// <param name="value"></param>
 	ReactiveProperty(T value)
@@ -19,12 +19,12 @@ public:
 	{}
 
 	/// <summary>
-	/// ƒfƒXƒgƒ‰ƒNƒ^
+	/// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	/// </summary>
 	~ReactiveProperty() = default;
 
 	/// <summary>
-	/// ƒQƒbƒ^[
+	/// ã‚²ãƒƒã‚¿ãƒ¼
 	/// </summary>
 	/// <returns></returns>
 	T GetValue() const
@@ -33,7 +33,7 @@ public:
 	}
 
 	/// <summary>
-	/// ƒZƒbƒ^[
+	/// ã‚»ãƒƒã‚¿ãƒ¼
 	/// </summary>
 	/// <param name="value"></param>
 	/// <returns></returns>
@@ -42,7 +42,7 @@ public:
 		this->value = value;
 	}
 
-	//ƒIƒyƒŒ[ƒ^[ƒI[ƒo[ƒ[ƒh
+	//ã‚ªãƒšãƒ¬ãƒ¼ã‚¿ãƒ¼ã‚ªãƒ¼ãƒãƒ¼ãƒ­ãƒ¼ãƒ‰
 	T& operator +(const T& value)
 	{
 		if (this->value != (this->value + value))
