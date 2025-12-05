@@ -15,7 +15,7 @@ add_executable(QuizGs ${SOURCES})
 
 target_include_directories(QuizGs PRIVATE /app/src)
 
-target_link_libraries(QuizGs -lboost_json -lboost_system -lboost_thread pthread)
+target_link_libraries(QuizGs -lboost_json -lboost_system -lboost_thread pthread -lssl -lcrypto)
 
 if (CMAKE_VERSION VERSION_GREATER 3.12)
   set_property(TARGET QuizGs PROPERTY CXX_STANDARD 23)
