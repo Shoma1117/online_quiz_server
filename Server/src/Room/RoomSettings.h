@@ -19,10 +19,16 @@ public:
 	const int32_t GetMaxRoomPlayerNum() const;
 
 	/// <summary>
-	/// 時間制限を取得
+	/// 質問フェーズの制限時間を取得（秒）
 	/// </summary>
 	/// <returns></returns>
-	const int32_t GetTimeLimit() const;
+	const int32_t GetQuestioningTimeLimit() const;
+
+	/// <summary>
+	/// 投票フェーズの制限時間を取得（秒）
+	/// </summary>
+	/// <returns></returns>
+	const int32_t GetVotingTimeLimit() const;
 
 private:
 	/// <summary>
@@ -33,6 +39,7 @@ private:
 private:
 	int32_t m_minRoomPlayerNum;
 	int32_t m_maxRoomPlayerNum;
-	int32_t m_timeLimit;
+	int32_t m_questioningTimeLimit;
+	int32_t m_votingTimeLimit;
 	std::string m_roomSettingJsonPath;
 };

@@ -136,7 +136,8 @@ void GameHandlers::RegisterSubmitAnswer() {
                     currentGame->SetAnsweredPlayer(playerId, playerName);
                     currentRoom->Broadcast(broadcast);
 
-                    //投票フェーズへ遷移させる
+                    //質問フェーズタイマーをキャンセルして投票フェーズへ遷移
+                    currentGame->CancelPhaseTimer();
                     currentGame->TransitionToVoting();
                 } else {
                     //不正解の場合
@@ -208,6 +209,8 @@ void GameHandlers::RegisterVoteInsider() {
 
         //全員が投票完了したか確認
         if (currentGame->AreAllVotesCast()) {
+            //投票フェーズタイマーをキャンセル
+            currentGame->CancelPhaseTimer();
             //ゲーム終了メッセージを生成してブロードキャスト
             boost::json::object gameEndedMsg = currentGame->GenerateGameEndedMessage();
             currentRoom->Broadcast(gameEndedMsg);

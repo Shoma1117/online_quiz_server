@@ -10,6 +10,8 @@
 #include <mutex>
 #include <boost/json.hpp>
 #include <boost/asio/awaitable.hpp>
+#include <boost/asio/steady_timer.hpp>
+#include <functional>
 
 class GameManager {
 public:
@@ -129,8 +131,23 @@ public:
 	/// </summary>
 	void ResetGame();
 
+	/// <summary>
+	/// 制限時間のカウントを開始する
+	/// </summary>
+	/// <param name="seconds">時間切れ秒数</param>
+	/// <param name="onTimeout">時間切れ時のコールバック</param>
+	void StartPhaseTimer(int seconds, std::function<void()> onTimeout);
+
+	/// <summary>
+	/// 時間を止める
+	/// </summary>
+	void CancelPhaseTimer();
+
 private:
 	void RegisterPhaseEvent();
+	void HandleQuestioningTimeout();
+	void HandleVotingTimeout();
+	void BroadcastToPlayers(const boost::json::object& message);
 
 private:
 	std::shared_ptr<PhaseManager> m_phaseManager;
@@ -148,7 +165,10 @@ private:
 
 	std::shared_ptr<VotingSystem> m_votingSystem;
 
-	// インサイダー情報（ルームごとに独立）
+	//インサイダー情報
 	std::string m_insiderId;
 	std::string m_insiderNickName;
+
+	//制限時間
+	std::shared_ptr<boost::asio::steady_timer> m_phaseTimer;
 };

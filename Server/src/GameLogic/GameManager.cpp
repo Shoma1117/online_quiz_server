@@ -117,6 +117,11 @@ void GameManager::RegisterPhaseEvent() {
 				}
 
 				m_phaseManager->ChangePhase(GamePhase::QUESTIONING);
+
+				//質問フェーズタイマー開始
+				StartPhaseTimer(m_roomSettings->GetQuestioningTimeLimit(), [this]() {
+					HandleQuestioningTimeout();
+				});
 			},
 			boost::asio::detached
 		);
@@ -136,7 +141,7 @@ void GameManager::RegisterPhaseEvent() {
 		//VOTING_STARTEDメッセージを構築
 		boost::json::object votingMsg;
 		votingMsg[Field::TYPE] = ServerMessage::VOTING_STARTED;
-		votingMsg[Field::TIME_LIMIT] = 120;  //2分
+		votingMsg[Field::TIME_LIMIT] = m_roomSettings->GetVotingTimeLimit();
 
 		//投票可能プレイヤーリスト
 		boost::json::array votablePlayers;
@@ -156,6 +161,11 @@ void GameManager::RegisterPhaseEvent() {
 				session->Send(votingMsg);
 			}
 		}
+
+		//投票フェーズタイマー開始
+		StartPhaseTimer(m_roomSettings->GetVotingTimeLimit(), [this]() {
+			HandleVotingTimeout();
+		});
 	}, GamePhase::VOTING);
 }
 
@@ -180,7 +190,7 @@ boost::json::object GameManager::GenerateGameEndedMessage() const {
 	message[Field::TYPE] = ServerMessage::GAME_ENDED;
 	message[Field::REASON] = "VOTING_COMPLETED";
 
-	// 投票結果を取得
+	//投票結果を取得
 	auto voteResults = m_votingSystem->GetVoteResults();
 	boost::json::object votesObj;
 	for (const auto& [targetId, voterIds] : voteResults) {
@@ -192,11 +202,11 @@ boost::json::object GameManager::GenerateGameEndedMessage() const {
 	}
 	message[Field::VOTES] = votesObj;
 
-	// インサイダー情報
+	//インサイダー情報
 	message[Field::INSIDER_ID] = m_insiderId;
 	message[Field::INSIDER_NICKNAME] = m_insiderNickName;
 
-	// 勝敗判定
+	//勝敗判定
 	std::string mostVotedId = m_votingSystem->GetMostVotedPlayerId();
 	bool insiderCaught = (!mostVotedId.empty() && mostVotedId == m_insiderId);
 	std::string winnerTeam = insiderCaught ? "CITIZEN" : "INSIDER";
@@ -217,6 +227,9 @@ const std::string& GameManager::GetInsiderNickName() const {
 }
 
 void GameManager::ResetGame() {
+	//タイマーキャンセル
+	CancelPhaseTimer();
+
 	//フェーズをWAITINGに戻す
 	m_phaseManager->Reset();
 
@@ -238,4 +251,63 @@ void GameManager::ResetGame() {
 
 	//投票システムリセット
 	m_votingSystem->Reset();
+}
+
+void GameManager::StartPhaseTimer(int seconds, std::function<void()> onTimeout) {
+	//既存タイマーをキャンセル
+	CancelPhaseTimer();
+
+	//プレイヤーからexecutorを取得
+	if (m_players.empty()) return;
+	auto firstSession = m_players[0]->GetSession().lock();
+	if (!firstSession) return;
+
+	m_phaseTimer = std::make_shared<boost::asio::steady_timer>(
+		firstSession->GetExecutor(),
+		boost::asio::chrono::seconds(seconds)
+	);
+
+	m_phaseTimer->async_wait([onTimeout](const boost::system::error_code& ec) {
+		if (!ec) {
+			onTimeout();
+		}
+		//ec == operation_aborted の場合はキャンセルされた
+	});
+}
+
+void GameManager::CancelPhaseTimer() {
+	if (m_phaseTimer) {
+		m_phaseTimer->cancel();
+		m_phaseTimer.reset();
+	}
+}
+
+void GameManager::HandleQuestioningTimeout() {
+	//質問フェーズ時間切れ時。インサイダーが答えに導けなかったということで市民勝利
+	boost::json::object message;
+	message[Field::TYPE] = ServerMessage::GAME_ENDED;
+	message[Field::REASON] = "TIME_LIMIT";
+	message[Field::WINNER_TEAM] = "CITIZEN";
+	message[Field::CORRECT_ANSWER] = m_currentTopic;
+	message[Field::INSIDER_ID] = m_insiderId;
+	message[Field::INSIDER_NICKNAME] = m_insiderNickName;
+	message[Field::INSIDER_CAUGHT] = false;
+
+	BroadcastToPlayers(message);
+}
+
+void GameManager::HandleVotingTimeout() {
+	//投票時間切れ。投票した人でのみ集計
+	boost::json::object message = GenerateGameEndedMessage();
+	message[Field::REASON] = "VOTING_TIMEOUT";
+
+	BroadcastToPlayers(message);
+}
+
+void GameManager::BroadcastToPlayers(const boost::json::object& message) {
+	for (const auto& player : m_players) {
+		if (auto session = player->GetSession().lock()) {
+			session->Send(message);
+		}
+	}
 }

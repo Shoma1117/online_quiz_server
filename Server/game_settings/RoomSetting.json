@@ -1,5 +1,6 @@
 {
     "MIN_PLAYER_NUM" : "3",
     "MAX_PLAYER_NUM": "4",
-    "TIME_LIMIT" : "180"
+    "QUESTIONING_TIME_LIMIT" : "180",
+    "VOTING_TIME_LIMIT" : "60"
 }
