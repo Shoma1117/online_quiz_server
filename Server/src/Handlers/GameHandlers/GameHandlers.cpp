@@ -2,6 +2,8 @@
 #include "../../ProjectInstaller.h"
 #include "../../Json/JsonProtocol.h"
 #include <boost/json.hpp>
+#include <boost/asio/co_spawn.hpp>
+#include <boost/asio/detached.hpp>
 
 using namespace JsonProtocol;
 
@@ -39,17 +41,24 @@ void GameHandlers::RegisterAskQuestion() {
                 std::string question = obj.at(Field::QUESTION).as_string().c_str();
                 std::string playerName = session->GetNickName();
 
-                //LLMに質問して回答を取得
-                std::string answer = currentGame->AskQuestion(question);
+                //非同期でLLMに質問して回答を取得
+                boost::asio::co_spawn(
+                    session->GetExecutor(),
+                    [currentGame, currentRoom, question, playerName]() -> boost::asio::awaitable<void> {
+                        //LLMに非同期で質問
+                        std::string answer = co_await currentGame->AskQuestionAsync(question);
 
-                //全員に質問と回答をブロードキャスト
-                boost::json::object broadcast;
-                broadcast[Field::TYPE] = ServerMessage::LLM_ANSWER;
-                broadcast[Field::QUESTION] = question;
-                broadcast[Field::PLAYER_NICKNAME] = playerName;
-                broadcast[Field::ANSWER] = answer;
+                        //全員に質問と回答をブロードキャスト
+                        boost::json::object broadcast;
+                        broadcast[Field::TYPE] = ServerMessage::LLM_ANSWER;
+                        broadcast[Field::QUESTION] = question;
+                        broadcast[Field::PLAYER_NICKNAME] = playerName;
+                        broadcast[Field::ANSWER] = answer;
 
-                currentRoom->Broadcast(broadcast);
+                        currentRoom->Broadcast(broadcast);
+                    },
+                    boost::asio::detached
+                );
             }
         }
         });

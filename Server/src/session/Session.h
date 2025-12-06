@@ -74,6 +74,12 @@ public:
 	/// <returns></returns>
 	const boost::json::object LeaveCurrentRoom();
 
+	/// <summary>
+	/// executorを取得する（非同期処理用）
+	/// </summary>
+	/// <returns></returns>
+	auto GetExecutor() { return m_ws.get_executor(); }
+
 private:
 	/// <summary>
 	/// キューに溜まっているメッセージを送信する

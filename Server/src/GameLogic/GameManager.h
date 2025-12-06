@@ -7,6 +7,7 @@
 #include <memory>
 #include <vector>
 #include <boost/json.hpp>
+#include <boost/asio/awaitable.hpp>
 
 class GameManager {
 public:
@@ -26,11 +27,11 @@ public:
 	void CreatePlayers(std::vector<std::weak_ptr<Session>> sessions);
 
 	/// <summary>
-	/// LLM に質問する
+	/// LLM に質問する（非同期版）
 	/// </summary>
 	/// <param name="question">質問内容</param>
 	/// <returns>LLMの回答</returns>
-	std::string AskQuestion(const std::string& question);
+	boost::asio::awaitable<std::string> AskQuestionAsync(const std::string& question);
 
 private:
 	void RegisterPhaseEvent();

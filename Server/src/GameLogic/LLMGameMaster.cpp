@@ -32,35 +32,35 @@ std::string LLMGameMaster::ReplaceVariables(const std::string& prompt, const std
     return result;
 }
 
-LLMGameMaster::GameInitResult LLMGameMaster::InitializeGame(const std::string& category) {
+boost::asio::awaitable<LLMGameMaster::GameInitResult> LLMGameMaster::InitializeGameAsync(const std::string& category) {
     GameInitResult result;
 
     //プロンプトを構築する
     std::string promptTemplate = m_prompts["theme_prompt"].as_string().c_str();
     std::string prompt = ReplaceVariables(promptTemplate, { {"category", category} });
 
-    //LLMを呼び出してお題を決めてもらう
+    //LLMを非同期で呼び出してお題を決めてもらう
     ILLMClient::CompletionRequest req;
     req.messages.push_back({ "system", prompt });
-    ILLMClient::CompletionResponse response = m_llmClient->ChatCompletion(req);
+    ILLMClient::CompletionResponse response = co_await m_llmClient->ChatCompletionAsync(req);
 
     result.topic = response.content;
     result.success = response.success;
 
-    return result;
+    co_return result;
 }
 
-std::string LLMGameMaster::AskQuestion(const std::string& topic, const std::string& question) {
+boost::asio::awaitable<std::string> LLMGameMaster::AskQuestionAsync(const std::string& topic, const std::string& question) {
     //プロンプトを構築する
     std::string promptTemplate = m_prompts["answer_prompt"].as_string().c_str();
     std::string prompt = ReplaceVariables(promptTemplate, { {"topic", topic} });
 
-    //LLMを呼び出して当てはまるか回答をもらう
+    //LLMを非同期で呼び出して当てはまるか回答をもらう
     ILLMClient::CompletionRequest req;
     req.messages.push_back({ "system", prompt });
     req.messages.push_back({ "user", question });
-    ILLMClient::CompletionResponse response = m_llmClient->ChatCompletion(req);
+    ILLMClient::CompletionResponse response = co_await m_llmClient->ChatCompletionAsync(req);
 
     //失敗してたらとりあえずわからないにしておく
-    return response.success ? response.content : "わからない";
+    co_return response.success ? response.content : "わからない";
 }

@@ -3,6 +3,7 @@
 #include <string>
 #include <map>
 #include <boost/json.hpp>
+#include <boost/asio/awaitable.hpp>
 #include "../LLM/ILLMClient.h"
 
 class LLMGameMaster {
@@ -15,18 +16,19 @@ public:
     };
 
     /// <summary>
-    /// お題を決定する
+    /// お題を決定する（非同期版）
     /// </summary>
     /// <param name="category"></param>
     /// <returns></returns>
-    GameInitResult InitializeGame(const std::string& category);
+    boost::asio::awaitable<GameInitResult> InitializeGameAsync(const std::string& category);
 
     /// <summary>
-    /// LLMに質問する
+    /// LLMに質問する（非同期版）
     /// </summary>
-    /// <param name="question"></param>
-    /// <returns></returns>
-    std::string AskQuestion(const std::string& topic, const std::string& question);
+    /// <param name="topic">お題</param>
+    /// <param name="question">質問</param>
+    /// <returns>回答</returns>
+    boost::asio::awaitable<std::string> AskQuestionAsync(const std::string& topic, const std::string& question);
 
 private:
     /// <summary>

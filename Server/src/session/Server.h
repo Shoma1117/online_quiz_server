@@ -13,7 +13,7 @@ public:
 	/// <summary>
 	/// コンストラクタ
 	/// </summary>
-	Server(int32_t port);
+	Server(boost::asio::io_context& ioc, int32_t port);
 
 	/// <summary>
 	/// 接続受付のループ
@@ -31,7 +31,7 @@ public:
 	void Run();
 
 private:
-	boost::asio::io_context m_ioc;
+	boost::asio::io_context& m_ioc;
 	int32_t m_port;
 	boost::asio::ip::tcp::acceptor m_acceptor;
 	std::shared_ptr<SessionManager> m_sessionManager;

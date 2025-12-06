@@ -3,8 +3,8 @@
 #include "SessionManager.h"
 #include "../libs/ServiceLocator/ProjectContext.h"
 
-Server::Server(int32_t port)
-    : m_ioc()
+Server::Server(boost::asio::io_context& ioc, int32_t port)
+    : m_ioc(ioc)
     , m_port(port)
     , m_acceptor(m_ioc, boost::asio::ip::tcp::endpoint(boost::asio::ip::tcp::v4(), port))
     , m_sessionManager(ProjectContext::instance().GetClass<SessionManager>()){

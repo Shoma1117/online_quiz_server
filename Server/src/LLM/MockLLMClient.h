@@ -6,5 +6,5 @@ public:
 	MockLLMClient() = default;
 	~MockLLMClient() = default;
 
-	CompletionResponse ChatCompletion(const CompletionRequest& request) override;
+	boost::asio::awaitable<CompletionResponse> ChatCompletionAsync(const CompletionRequest& request) override;
 };

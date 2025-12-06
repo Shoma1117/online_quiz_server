@@ -62,6 +62,18 @@ public:
     }
 
     /// <summary>
+    /// 既に作成済みのインスタンスを直接登録する
+    /// コピー不可の引数（io_context等）を持つクラス用
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="instance">登録するインスタンス</param>
+    template<typename T>
+    void BindInstance(std::shared_ptr<T> instance)
+    {
+        cacheContext[typeid(T)] = instance;
+    }
+
+    /// <summary>
     /// クラスの取得
     /// </summary>
     /// <typeparam name="T"></typeparam>

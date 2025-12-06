@@ -1,6 +1,7 @@
 #pragma once
 #include <string>
 #include <vector>
+#include <boost/asio/awaitable.hpp>
 
 class ILLMClient {
 public:
@@ -46,5 +47,10 @@ public:
         std::string error;
     };
 
-    virtual CompletionResponse ChatCompletion(const CompletionRequest& request) = 0;
+    /// <summary>
+    /// LLMに非同期で問い合わせる
+    /// </summary>
+    /// <param name="request">リクエスト</param>
+    /// <returns>レスポンス</returns>
+    virtual boost::asio::awaitable<CompletionResponse> ChatCompletionAsync(const CompletionRequest& request) = 0;
 };

@@ -1,6 +1,7 @@
 #include "MockLLMClient.h"
+#include <boost/asio/use_awaitable.hpp>
 
-ILLMClient::CompletionResponse MockLLMClient::ChatCompletion(const CompletionRequest& request) {
+boost::asio::awaitable<ILLMClient::CompletionResponse> MockLLMClient::ChatCompletionAsync(const CompletionRequest& request) {
 	CompletionResponse response;
 	response.success = true;
 	response.error = "";
@@ -17,5 +18,5 @@ ILLMClient::CompletionResponse MockLLMClient::ChatCompletion(const CompletionReq
         }
     }
 
-	return response;
+	co_return response;
 }
