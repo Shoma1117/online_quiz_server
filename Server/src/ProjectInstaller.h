@@ -35,7 +35,7 @@ public:
 		if (apiKey != nullptr) {
 			std::string apiKeyStr(apiKey);
 			if (!apiKeyStr.empty()) {
-				std::cout << "Geminiを使用" << std::endl;
+				std::cout << "Geminiを使用します" << std::endl;
 				auto geminiClient = std::make_shared<GeminiClient>(m_ioc, apiKeyStr);
 				ProjectContext::instance().BindInstance<GeminiClient>(geminiClient);
 				ProjectContext::instance().Bind<LLMGameMaster>(ProjectContext::instance().GetClass<GeminiClient>());

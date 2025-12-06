@@ -12,6 +12,7 @@ GameManager::GameManager(const std::string category)
 	, m_phaseManager(std::make_shared<PhaseManager>())
 	, m_roomSettings(ProjectContext::instance().GetClass<RoomSettings>())
 	, m_llmGameMaster(ProjectContext::instance().GetClass<LLMGameMaster>())
+	, m_votingSystem(std::make_shared<VotingSystem>())
 	, m_category(category){
 	RegisterPhaseEvent();
 }
@@ -72,7 +73,9 @@ const std::vector<std::shared_ptr<Player>>& GameManager::GetPlayers() const {
 void GameManager::RegisterPhaseEvent() {
 	m_phaseManager->SetCallbackChangePhase([this]() {
 		//役職を配布し、クライアントに役割を通知する
-		m_roleManager->DistributeRole(m_players);
+		auto roleResult = m_roleManager->DistributeRole(m_players);
+		m_insiderId = roleResult.insiderId;
+		m_insiderNickName = roleResult.insiderNickName;
 
 		//executorを取得（最初のプレイヤーのセッションから）
 		if (m_players.empty()) {
@@ -121,6 +124,15 @@ void GameManager::RegisterPhaseEvent() {
 
 	//投票フェーズ開始時のコールバック
 	m_phaseManager->SetCallbackChangePhase([this]() {
+		//VotingSystemを初期化
+		std::vector<std::string> playerIds;
+		for (const auto& player : m_players) {
+			if (auto sess = player->GetSession().lock()) {
+				playerIds.push_back(sess->GetUuid());
+			}
+		}
+		m_votingSystem->Initialize(playerIds);
+
 		//VOTING_STARTEDメッセージを構築
 		boost::json::object votingMsg;
 		votingMsg[Field::TYPE] = ServerMessage::VOTING_STARTED;
@@ -145,4 +157,61 @@ void GameManager::RegisterPhaseEvent() {
 			}
 		}
 	}, GamePhase::VOTING);
+}
+
+bool GameManager::RecordVote(const std::string& voterId, const std::string& targetId) {
+	return m_votingSystem->Vote(voterId, targetId);
+}
+
+bool GameManager::HasPlayerVoted(const std::string& playerId) const {
+	return m_votingSystem->HasVoted(playerId);
+}
+
+bool GameManager::IsValidVoteTarget(const std::string& targetId) const {
+	return m_votingSystem->IsValidTarget(targetId);
+}
+
+bool GameManager::AreAllVotesCast() const {
+	return m_votingSystem->AreAllVotesCast();
+}
+
+boost::json::object GameManager::GenerateGameEndedMessage() const {
+	boost::json::object message;
+	message[Field::TYPE] = ServerMessage::GAME_ENDED;
+	message[Field::REASON] = "VOTING_COMPLETED";
+
+	// 投票結果を取得
+	auto voteResults = m_votingSystem->GetVoteResults();
+	boost::json::object votesObj;
+	for (const auto& [targetId, voterIds] : voteResults) {
+		boost::json::array voterArray;
+		for (const auto& voterId : voterIds) {
+			voterArray.push_back(boost::json::value(voterId));
+		}
+		votesObj[targetId] = voterArray;
+	}
+	message[Field::VOTES] = votesObj;
+
+	// インサイダー情報
+	message[Field::INSIDER_ID] = m_insiderId;
+	message[Field::INSIDER_NICKNAME] = m_insiderNickName;
+
+	// 勝敗判定
+	std::string mostVotedId = m_votingSystem->GetMostVotedPlayerId();
+	bool insiderCaught = (!mostVotedId.empty() && mostVotedId == m_insiderId);
+	std::string winnerTeam = insiderCaught ? "CITIZEN" : "INSIDER";
+
+	message[Field::INSIDER_CAUGHT] = insiderCaught;
+	message[Field::WINNER_TEAM] = winnerTeam;
+	message[Field::CORRECT_ANSWER] = m_currentTopic;
+
+	return message;
+}
+
+const std::string& GameManager::GetInsiderId() const {
+	return m_insiderId;
+}
+
+const std::string& GameManager::GetInsiderNickName() const {
+	return m_insiderNickName;
 }

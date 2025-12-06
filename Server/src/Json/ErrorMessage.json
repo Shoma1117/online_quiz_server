@@ -7,5 +7,8 @@
     "NOT_SET_NAME": "名前が設定されていません",
     "NOT_QUESTIONING_PHASE": "質問フェーズではありません",
     "ALREADY_ANSWERED": "既に正解が出ています",
-    "EMPTY_ANSWER": "回答が空です"
+    "EMPTY_ANSWER": "回答が空です",
+    "NOT_VOTING_PHASE": "投票フェーズではありません",
+    "INVALID_VOTE_TARGET": "無効な投票対象です",
+    "ALREADY_VOTED": "既に投票済みです"
 }  

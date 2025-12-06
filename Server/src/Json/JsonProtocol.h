@@ -29,6 +29,13 @@ namespace JsonProtocol {
 		constexpr std::string_view CORRECT_ANSWER = "correctAnswer";
 		constexpr std::string_view TIME_LIMIT = "timeLimit";
 		constexpr std::string_view VOTABLE_PLAYERS = "votablePlayers";
+		constexpr std::string_view TARGET_PLAYER_ID = "targetPlayerId";
+		constexpr std::string_view VOTES = "votes";
+		constexpr std::string_view INSIDER_ID = "insiderId";
+		constexpr std::string_view INSIDER_NICKNAME = "insiderNickName";
+		constexpr std::string_view INSIDER_CAUGHT = "insiderCaught";
+		constexpr std::string_view WINNER_TEAM = "winnerTeam";
+		constexpr std::string_view REASON = "reason";
 	}
 
 	/// <summary>
@@ -44,6 +51,7 @@ namespace JsonProtocol {
 		constexpr std::string_view START_GAME = "START_GAME";
 		constexpr std::string_view ASK_QUESTION = "ASK_QUESTION";
 		constexpr std::string_view SUBMIT_ANSWER = "SUBMIT_ANSWER";
+		constexpr std::string_view VOTE_INSIDER = "VOTE_INSIDER";
 	}
 
 	/// <summary>
@@ -63,6 +71,8 @@ namespace JsonProtocol {
 		constexpr std::string_view LLM_ANSWER = "LLM_ANSWER";
 		constexpr std::string_view ANSWER_RESULT = "ANSWER_RESULT";
 		constexpr std::string_view VOTING_STARTED = "VOTING_STARTED";
+		constexpr std::string_view VOTE_ACCEPTED = "VOTE_ACCEPTED";
+		constexpr std::string_view GAME_ENDED = "GAME_ENDED";
 	}
 
 	/// <summary>
@@ -78,5 +88,8 @@ namespace JsonProtocol {
 		constexpr std::string_view NOT_QUESTIONING_PHASE = "NOT_QUESTIONING_PHASE";	//質問フェーズではないとき
 		constexpr std::string_view ALREADY_ANSWERED = "ALREADY_ANSWERED";	//既に正解が出ているとき
 		constexpr std::string_view EMPTY_ANSWER = "EMPTY_ANSWER";			//回答が空のとき
+		constexpr std::string_view NOT_VOTING_PHASE = "NOT_VOTING_PHASE";	//投票フェーズではないとき
+		constexpr std::string_view INVALID_VOTE_TARGET = "INVALID_VOTE_TARGET";	//無効な投票対象
+		constexpr std::string_view ALREADY_VOTED = "ALREADY_VOTED";			//既に投票済み
 	}
 }

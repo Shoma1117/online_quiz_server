@@ -2,6 +2,7 @@
 #include "./PhaseManager.h"
 #include "./RoleManager.h"
 #include "./Player.h"
+#include "./VotingSystem.h"
 #include "../Room/RoomSettings.h"
 #include "LLMGameMaster.h"
 #include <memory>
@@ -77,6 +78,52 @@ public:
 	/// <returns>プレイヤーリスト</returns>
 	const std::vector<std::shared_ptr<Player>>& GetPlayers() const;
 
+	/// <summary>
+	/// 投票を記録する
+	/// </summary>
+	/// <param name="voterId">投票者のID</param>
+	/// <param name="targetId">投票対象のID</param>
+	/// <returns>成功した場合true</returns>
+	bool RecordVote(const std::string& voterId, const std::string& targetId);
+
+	/// <summary>
+	/// 指定プレイヤーが既に投票済みか確認
+	/// </summary>
+	/// <param name="playerId">確認するプレイヤーID</param>
+	/// <returns>投票済みの場合true</returns>
+	bool HasPlayerVoted(const std::string& playerId) const;
+
+	/// <summary>
+	/// 投票対象として有効か確認
+	/// </summary>
+	/// <param name="targetId">確認する対象ID</param>
+	/// <returns>有効な対象の場合true</returns>
+	bool IsValidVoteTarget(const std::string& targetId) const;
+
+	/// <summary>
+	/// 全員が投票完了したか確認
+	/// </summary>
+	/// <returns>全員投票済みの場合true</returns>
+	bool AreAllVotesCast() const;
+
+	/// <summary>
+	/// ゲーム終了メッセージを生成する
+	/// </summary>
+	/// <returns>GAME_ENDEDメッセージ</returns>
+	boost::json::object GenerateGameEndedMessage() const;
+
+	/// <summary>
+	/// インサイダーのIDを取得する
+	/// </summary>
+	/// <returns>インサイダーのUUID</returns>
+	const std::string& GetInsiderId() const;
+
+	/// <summary>
+	/// インサイダーのニックネームを取得する
+	/// </summary>
+	/// <returns>インサイダーのニックネーム</returns>
+	const std::string& GetInsiderNickName() const;
+
 private:
 	void RegisterPhaseEvent();
 
@@ -93,4 +140,10 @@ private:
 	std::string m_answeredPlayerId;
 	std::string m_answeredPlayerName;
 	mutable std::mutex m_answerMutex;
+
+	std::shared_ptr<VotingSystem> m_votingSystem;
+
+	// インサイダー情報（ルームごとに独立）
+	std::string m_insiderId;
+	std::string m_insiderNickName;
 };

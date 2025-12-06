@@ -147,3 +147,70 @@ void GameHandlers::RegisterSubmitAnswer() {
         );
     });
 }
+
+void GameHandlers::RegisterVoteInsider() {
+    std::weak_ptr<GameHandlers> weakSelf = shared_from_this();
+    auto errorMessage = ProjectContext::instance().GetClass<ErrorJsonMessage>();
+
+    m_messageHandler->RegisterHandler(ClientMessage::VOTE_INSIDER,
+        [weakSelf, errorMessage](std::shared_ptr<Session> session, const boost::json::object& obj) {
+
+        //ルーム・ゲーム取得
+        std::shared_ptr<Room> currentRoom = session->GetCurrentRoom().lock();
+        if (!currentRoom) {
+            session->Send(errorMessage->CreateErrorMessage(ServerErrorMessageType::NOT_IN_ROOM));
+            return;
+        }
+        std::shared_ptr<GameManager> currentGame = currentRoom->GetGameManager().lock();
+        if (!currentGame) {
+            return;
+        }
+
+        //投票フェーズのみ受付する
+        if (currentGame->GetCurrentPhase() != GamePhase::VOTING) {
+            session->Send(errorMessage->CreateErrorMessage(ServerErrorMessageType::NOT_VOTING_PHASE));
+            return;
+        }
+
+        //投票対象のプレイヤーIDを取得
+        std::string targetPlayerId;
+        try {
+            targetPlayerId = obj.at(Field::TARGET_PLAYER_ID).as_string().c_str();
+        } catch (...) {
+            session->Send(errorMessage->CreateErrorMessage(ServerErrorMessageType::INVALID_VOTE_TARGET));
+            return;
+        }
+
+        //投票対象が有効か確認
+        if (!currentGame->IsValidVoteTarget(targetPlayerId)) {
+            session->Send(errorMessage->CreateErrorMessage(ServerErrorMessageType::INVALID_VOTE_TARGET));
+            return;
+        }
+
+        //既に投票済みか確認
+        std::string voterId = session->GetUuid();
+        if (currentGame->HasPlayerVoted(voterId)) {
+            session->Send(errorMessage->CreateErrorMessage(ServerErrorMessageType::ALREADY_VOTED));
+            return;
+        }
+
+        //投票を記録
+        if (!currentGame->RecordVote(voterId, targetPlayerId)) {
+            session->Send(errorMessage->CreateErrorMessage(ServerErrorMessageType::ALREADY_VOTED));
+            return;
+        }
+
+        //VOTE_ACCEPTEDを投票者に送信
+        boost::json::object response;
+        response[Field::TYPE] = ServerMessage::VOTE_ACCEPTED;
+        response[Field::TARGET_PLAYER_ID] = targetPlayerId;
+        session->Send(response);
+
+        //全員が投票完了したか確認
+        if (currentGame->AreAllVotesCast()) {
+            //ゲーム終了メッセージを生成してブロードキャスト
+            boost::json::object gameEndedMsg = currentGame->GenerateGameEndedMessage();
+            currentRoom->Broadcast(gameEndedMsg);
+        }
+    });
+}

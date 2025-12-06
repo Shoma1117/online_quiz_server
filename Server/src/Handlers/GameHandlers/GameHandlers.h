@@ -26,6 +26,11 @@ public:
 	/// </summary>
 	void RegisterSubmitAnswer();
 
+	/// <summary>
+	/// 投票を受け付ける
+	/// </summary>
+	void RegisterVoteInsider();
+
 private:
 	std::shared_ptr<MessageHandler> m_messageHandler;
 	std::shared_ptr<RoomManager> m_roomManager;
