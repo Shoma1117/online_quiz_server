@@ -20,4 +20,5 @@ void HandlerInitializer::RegisterHandlers() {
 
 	m_gameHandlers->RegisterStartGame();
 	m_gameHandlers->RegisterAskQuestion();
+	m_gameHandlers->RegisterSubmitAnswer();
 }

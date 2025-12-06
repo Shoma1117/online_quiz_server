@@ -16,19 +16,27 @@ public:
     };
 
     /// <summary>
-    /// お題を決定する（非同期版）
+    /// お題を決定する
     /// </summary>
     /// <param name="category"></param>
     /// <returns></returns>
     boost::asio::awaitable<GameInitResult> InitializeGameAsync(const std::string& category);
 
     /// <summary>
-    /// LLMに質問する（非同期版）
+    /// LLMに質問する
     /// </summary>
     /// <param name="topic">お題</param>
     /// <param name="question">質問</param>
     /// <returns>回答</returns>
     boost::asio::awaitable<std::string> AskQuestionAsync(const std::string& topic, const std::string& question);
+
+    /// <summary>
+    /// ユーザーの回答が正解かどうかをLLMに判定してもらう
+    /// </summary>
+    /// <param name="topic">お題</param>
+    /// <param name="answer">ユーザーの回答</param>
+    /// <returns>正解の場合true</returns>
+    boost::asio::awaitable<bool> CheckAnswerAsync(const std::string& topic, const std::string& answer);
 
 private:
     /// <summary>

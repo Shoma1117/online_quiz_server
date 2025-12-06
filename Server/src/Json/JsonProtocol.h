@@ -24,6 +24,11 @@ namespace JsonProtocol {
 		constexpr std::string_view QUESTION = "question";
 		constexpr std::string_view ANSWER = "answer";
 		constexpr std::string_view PLAYER_NICKNAME = "playerNickName";
+		constexpr std::string_view CORRECT = "correct";
+		constexpr std::string_view PLAYER_ID = "playerId";
+		constexpr std::string_view CORRECT_ANSWER = "correctAnswer";
+		constexpr std::string_view TIME_LIMIT = "timeLimit";
+		constexpr std::string_view VOTABLE_PLAYERS = "votablePlayers";
 	}
 
 	/// <summary>
@@ -38,6 +43,7 @@ namespace JsonProtocol {
 		constexpr std::string_view DELETE_ROOM = "DELETE_ROOM";
 		constexpr std::string_view START_GAME = "START_GAME";
 		constexpr std::string_view ASK_QUESTION = "ASK_QUESTION";
+		constexpr std::string_view SUBMIT_ANSWER = "SUBMIT_ANSWER";
 	}
 
 	/// <summary>
@@ -55,6 +61,8 @@ namespace JsonProtocol {
 		constexpr std::string_view GAME_START = "GAME_STARTED";
 		constexpr std::string_view ROLE_ASSIGNED = "ROLE_ASSIGNED";
 		constexpr std::string_view LLM_ANSWER = "LLM_ANSWER";
+		constexpr std::string_view ANSWER_RESULT = "ANSWER_RESULT";
+		constexpr std::string_view VOTING_STARTED = "VOTING_STARTED";
 	}
 
 	/// <summary>
@@ -67,5 +75,8 @@ namespace JsonProtocol {
 		constexpr std::string_view NOT_IN_ROOM = "NOT_IN_ROOM";				//部屋に参加していないにも関わらず部屋に入っていないとできない操作をしたとき
 		constexpr std::string_view YOU_IN_ROOM = "YOU_IN_ROOM";				//すでに部屋に参加しているとき
 		constexpr std::string_view NOT_SET_NAME = "NOT_SET_NAME";			//名前が設定されていないとき
+		constexpr std::string_view NOT_QUESTIONING_PHASE = "NOT_QUESTIONING_PHASE";	//質問フェーズではないとき
+		constexpr std::string_view ALREADY_ANSWERED = "ALREADY_ANSWERED";	//既に正解が出ているとき
+		constexpr std::string_view EMPTY_ANSWER = "EMPTY_ANSWER";			//回答が空のとき
 	}
 }

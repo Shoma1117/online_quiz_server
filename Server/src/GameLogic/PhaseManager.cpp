@@ -25,3 +25,7 @@ void PhaseManager::SetCallbackChangePhase(std::function<void()> callback, GamePh
 			callback();
 		});
 }
+
+GamePhase PhaseManager::GetCurrentPhase() const {
+	return m_currentPhase.GetValue();
+}

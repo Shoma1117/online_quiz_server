@@ -39,7 +39,7 @@ boost::asio::awaitable<LLMGameMaster::GameInitResult> LLMGameMaster::InitializeG
     std::string promptTemplate = m_prompts["theme_prompt"].as_string().c_str();
     std::string prompt = ReplaceVariables(promptTemplate, { {"category", category} });
 
-    //LLMを非同期で呼び出してお題を決めてもらう
+    //LLMを呼び出してお題を決めてもらう
     ILLMClient::CompletionRequest req;
     req.messages.push_back({ "system", prompt });
     ILLMClient::CompletionResponse response = co_await m_llmClient->ChatCompletionAsync(req);
@@ -55,7 +55,7 @@ boost::asio::awaitable<std::string> LLMGameMaster::AskQuestionAsync(const std::s
     std::string promptTemplate = m_prompts["answer_prompt"].as_string().c_str();
     std::string prompt = ReplaceVariables(promptTemplate, { {"topic", topic} });
 
-    //LLMを非同期で呼び出して当てはまるか回答をもらう
+    //LLMを呼び出して当てはまるか回答をもらう
     ILLMClient::CompletionRequest req;
     req.messages.push_back({ "system", prompt });
     req.messages.push_back({ "user", question });
@@ -63,4 +63,26 @@ boost::asio::awaitable<std::string> LLMGameMaster::AskQuestionAsync(const std::s
 
     //失敗してたらとりあえずわからないにしておく
     co_return response.success ? response.content : "わからない";
+}
+
+boost::asio::awaitable<bool> LLMGameMaster::CheckAnswerAsync(const std::string& topic, const std::string& answer) {
+    //プロンプトを構築する
+    std::string promptTemplate = m_prompts["check_answer_prompt"].as_string().c_str();
+    std::string prompt = ReplaceVariables(promptTemplate, {
+        {"topic", topic},
+        {"answer", answer}
+    });
+
+    //LLMを呼び出して正誤判定をしてもらう
+    ILLMClient::CompletionRequest req;
+    req.messages.push_back({ "system", prompt });
+    ILLMClient::CompletionResponse response = co_await m_llmClient->ChatCompletionAsync(req);
+
+    //失敗してたらfalseを返す
+    if (!response.success) {
+        co_return false;
+    }
+
+    //"true"を含むかどうかで判定
+    co_return response.content.find("true") != std::string::npos;
 }

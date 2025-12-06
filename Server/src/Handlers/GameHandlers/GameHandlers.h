@@ -21,6 +21,11 @@ public:
 	/// </summary>
 	void RegisterAskQuestion();
 
+	/// <summary>
+	/// ユーザーの回答を受け取って正誤判定する
+	/// </summary>
+	void RegisterSubmitAnswer();
+
 private:
 	std::shared_ptr<MessageHandler> m_messageHandler;
 	std::shared_ptr<RoomManager> m_roomManager;

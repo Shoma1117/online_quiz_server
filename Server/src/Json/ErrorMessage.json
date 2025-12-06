@@ -4,5 +4,8 @@
     "NOT_HOST": "あなたはホストではありません",
     "NOT_IN_ROOM": "まだ部屋に参加していません",
     "YOU_IN_ROOM" :  "すでに部屋に参加しています",
-    "NOT_SET_NAME": "名前が設定されていません"
+    "NOT_SET_NAME": "名前が設定されていません",
+    "NOT_QUESTIONING_PHASE": "質問フェーズではありません",
+    "ALREADY_ANSWERED": "既に正解が出ています",
+    "EMPTY_ANSWER": "回答が空です"
 }  

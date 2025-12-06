@@ -1,6 +1,7 @@
 #include "./GameHandlers.h"
 #include "../../ProjectInstaller.h"
 #include "../../Json/JsonProtocol.h"
+#include "../../Json/ErrorJsonMessage.h"
 #include <boost/json.hpp>
 #include <boost/asio/co_spawn.hpp>
 #include <boost/asio/detached.hpp>
@@ -62,4 +63,87 @@ void GameHandlers::RegisterAskQuestion() {
             }
         }
         });
+}
+
+void GameHandlers::RegisterSubmitAnswer() {
+    std::weak_ptr<GameHandlers> weakSelf = shared_from_this();
+    auto errorMessage = ProjectContext::instance().GetClass<ErrorJsonMessage>();
+
+    m_messageHandler->RegisterHandler(ClientMessage::SUBMIT_ANSWER,
+        [weakSelf, errorMessage](std::shared_ptr<Session> session, const boost::json::object& obj) {
+
+        //ルーム・ゲーム取得
+        std::shared_ptr<Room> currentRoom = session->GetCurrentRoom().lock();
+        if (!currentRoom) {
+            session->Send(errorMessage->CreateErrorMessage(ServerErrorMessageType::NOT_IN_ROOM));
+            return;
+        }
+        std::shared_ptr<GameManager> currentGame = currentRoom->GetGameManager().lock();
+        if (!currentGame) {
+            return;
+        }
+
+        //フェーズチェック
+        if (currentGame->GetCurrentPhase() != GamePhase::QUESTIONING) {
+            session->Send(errorMessage->CreateErrorMessage(ServerErrorMessageType::NOT_QUESTIONING_PHASE));
+            return;
+        }
+
+        //既回答チェック
+        if (currentGame->IsAnswered()) {
+            session->Send(errorMessage->CreateErrorMessage(ServerErrorMessageType::ALREADY_ANSWERED));
+            return;
+        }
+
+        //回答取得・バリデーション
+        std::string answer;
+        try {
+            answer = obj.at(Field::ANSWER).as_string().c_str();
+        } catch (...) {
+            session->Send(errorMessage->CreateErrorMessage(ServerErrorMessageType::EMPTY_ANSWER));
+            return;
+        }
+        if (answer.empty()) {
+            session->Send(errorMessage->CreateErrorMessage(ServerErrorMessageType::EMPTY_ANSWER));
+            return;
+        }
+
+        std::string playerId = session->GetUuid();
+        std::string playerName = session->GetNickName();
+
+        //LLMに判定させる
+        boost::asio::co_spawn(
+            session->GetExecutor(),
+            [currentGame, currentRoom, answer, playerId, playerName]() -> boost::asio::awaitable<void> {
+                //レースコンディション対策
+                if (currentGame->IsAnswered()) {
+                    co_return;
+                }
+
+                //LLMに正誤判定を依頼
+                bool isCorrect = co_await currentGame->CheckAnswerAsync(answer);
+
+                //レスポンス作成
+                boost::json::object broadcast;
+                broadcast[Field::TYPE] = ServerMessage::ANSWER_RESULT;
+                broadcast[Field::CORRECT] = isCorrect;
+                broadcast[Field::PLAYER_ID] = playerId;
+                broadcast[Field::PLAYER_NICKNAME] = playerName;
+
+                if (isCorrect) {
+                    //正解の場合
+                    broadcast[Field::CORRECT_ANSWER] = currentGame->GetCurrentTopic();
+                    currentGame->SetAnsweredPlayer(playerId, playerName);
+                    currentRoom->Broadcast(broadcast);
+
+                    //投票フェーズへ遷移させる
+                    currentGame->TransitionToVoting();
+                } else {
+                    //不正解の場合
+                    currentRoom->Broadcast(broadcast);
+                }
+            },
+            boost::asio::detached
+        );
+    });
 }

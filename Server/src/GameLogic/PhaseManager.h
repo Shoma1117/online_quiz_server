@@ -29,6 +29,12 @@ public:
 	/// <param name="notifyPhase">コールバックを実行したいフェーズ</param>
 	void SetCallbackChangePhase(std::function<void()> callback, GamePhase notifyPhase);
 
+	/// <summary>
+	/// 現在のフェーズを取得する
+	/// </summary>
+	/// <returns>現在のゲームフェーズ</returns>
+	GamePhase GetCurrentPhase() const;
+
 private:
 	ReactiveProperty<GamePhase> m_currentPhase;
 	std::shared_ptr<Disposable<GamePhase>> m_disposable;

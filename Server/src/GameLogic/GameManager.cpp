@@ -37,6 +37,38 @@ boost::asio::awaitable<std::string> GameManager::AskQuestionAsync(const std::str
 	co_return co_await m_llmGameMaster->AskQuestionAsync(m_currentTopic, question);
 }
 
+boost::asio::awaitable<bool> GameManager::CheckAnswerAsync(const std::string& answer) {
+	co_return co_await m_llmGameMaster->CheckAnswerAsync(m_currentTopic, answer);
+}
+
+bool GameManager::IsAnswered() const {
+	std::lock_guard<std::mutex> lock(m_answerMutex);
+	return m_isAnswered;
+}
+
+void GameManager::SetAnsweredPlayer(const std::string& playerId, const std::string& playerName) {
+	std::lock_guard<std::mutex> lock(m_answerMutex);
+	m_isAnswered = true;
+	m_answeredPlayerId = playerId;
+	m_answeredPlayerName = playerName;
+}
+
+GamePhase GameManager::GetCurrentPhase() const {
+	return m_phaseManager->GetCurrentPhase();
+}
+
+void GameManager::TransitionToVoting() {
+	m_phaseManager->ChangePhase(GamePhase::VOTING);
+}
+
+const std::string& GameManager::GetCurrentTopic() const {
+	return m_currentTopic;
+}
+
+const std::vector<std::shared_ptr<Player>>& GameManager::GetPlayers() const {
+	return m_players;
+}
+
 void GameManager::RegisterPhaseEvent() {
 	m_phaseManager->SetCallbackChangePhase([this]() {
 		//役職を配布し、クライアントに役割を通知する
@@ -86,4 +118,31 @@ void GameManager::RegisterPhaseEvent() {
 			boost::asio::detached
 		);
 		}, GamePhase::ROLE_ASSIGNING);
+
+	//投票フェーズ開始時のコールバック
+	m_phaseManager->SetCallbackChangePhase([this]() {
+		//VOTING_STARTEDメッセージを構築
+		boost::json::object votingMsg;
+		votingMsg[Field::TYPE] = ServerMessage::VOTING_STARTED;
+		votingMsg[Field::TIME_LIMIT] = 120;  //2分
+
+		//投票可能プレイヤーリスト
+		boost::json::array votablePlayers;
+		for (const auto& player : m_players) {
+			if (auto sess = player->GetSession().lock()) {
+				boost::json::object playerObj;
+				playerObj[Field::PLAYER_ID] = sess->GetUuid();
+				playerObj[Field::NICK_NAME] = sess->GetNickName();
+				votablePlayers.push_back(playerObj);
+			}
+		}
+		votingMsg[Field::VOTABLE_PLAYERS] = votablePlayers;
+
+		//全プレイヤーに送信
+		for (const auto& player : m_players) {
+			if (auto session = player->GetSession().lock()) {
+				session->Send(votingMsg);
+			}
+		}
+	}, GamePhase::VOTING);
 }
