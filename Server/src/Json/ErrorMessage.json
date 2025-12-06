@@ -10,5 +10,6 @@
     "EMPTY_ANSWER": "回答が空です",
     "NOT_VOTING_PHASE": "投票フェーズではありません",
     "INVALID_VOTE_TARGET": "無効な投票対象です",
-    "ALREADY_VOTED": "既に投票済みです"
+    "ALREADY_VOTED": "既に投票済みです",
+    "INSUFFICIENT_PLAYERS": "プレイヤーが足りません"
 }  

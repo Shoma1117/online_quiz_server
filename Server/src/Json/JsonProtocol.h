@@ -93,5 +93,6 @@ namespace JsonProtocol {
 		constexpr std::string_view NOT_VOTING_PHASE = "NOT_VOTING_PHASE";	//投票フェーズではないとき
 		constexpr std::string_view INVALID_VOTE_TARGET = "INVALID_VOTE_TARGET";	//無効な投票対象
 		constexpr std::string_view ALREADY_VOTED = "ALREADY_VOTED";			//既に投票済み
+		constexpr std::string_view INSUFFICIENT_PLAYERS = "INSUFFICIENT_PLAYERS";	//プレイヤーが足りない
 	}
 }

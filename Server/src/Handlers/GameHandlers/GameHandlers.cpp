@@ -8,27 +8,45 @@
 
 using namespace JsonProtocol;
 
-GameHandlers::GameHandlers() 
+GameHandlers::GameHandlers()
 	: m_messageHandler(ProjectContext::instance().GetClass<MessageHandler>())
-	, m_roomManager(ProjectContext::instance().GetClass<RoomManager>()) {
+	, m_roomManager(ProjectContext::instance().GetClass<RoomManager>())
+	, m_roomSettings(ProjectContext::instance().GetClass<RoomSettings>()) {
 
 }
 
 void GameHandlers::RegisterStartGame() {
 	std::weak_ptr<GameHandlers> weakSelf = shared_from_this();
+	auto errorMessage = ProjectContext::instance().GetClass<ErrorJsonMessage>();
+	auto roomSettings = m_roomSettings;
 
-	m_messageHandler->RegisterHandler(ClientMessage::START_GAME, [weakSelf](std::shared_ptr<Session> session, const boost::json::object& obj) {
-		if (std::shared_ptr<Room> currentRoom = session->GetCurrentRoom().lock()) {
-			if (std::shared_ptr<GameManager> currentGame = currentRoom->GetGameManager().lock()) {
+	m_messageHandler->RegisterHandler(ClientMessage::START_GAME,
+		[weakSelf, errorMessage, roomSettings](std::shared_ptr<Session> session, const boost::json::object& obj) {
 
-				//プレイヤークラスを作成し、フェーズを役職決めフェーズへ遷移させる
-				currentGame->CreatePlayers(currentRoom->GetSessions());
-				boost::json::object response = currentGame->StartGame();
-
-				currentRoom->Broadcast(response);
-			}
+		std::shared_ptr<Room> currentRoom = session->GetCurrentRoom().lock();
+		if (!currentRoom) {
+			session->Send(errorMessage->CreateErrorMessage(ServerErrorMessageType::NOT_IN_ROOM));
+			return;
 		}
-		});
+
+		std::shared_ptr<GameManager> currentGame = currentRoom->GetGameManager().lock();
+		if (!currentGame) {
+			return;
+		}
+
+		//最小人数チェック
+		auto sessions = currentRoom->GetSessions();
+		if (static_cast<int32_t>(sessions.size()) < roomSettings->GetMinRoomPlayerNum()) {
+			session->Send(errorMessage->CreateErrorMessage(ServerErrorMessageType::INSUFFICIENT_PLAYERS));
+			return;
+		}
+
+		//プレイヤークラスを作成し、フェーズを役職決めフェーズへ遷移させる
+		currentGame->CreatePlayers(sessions);
+		boost::json::object response = currentGame->StartGame();
+
+		currentRoom->Broadcast(response);
+	});
 }
 
 void GameHandlers::RegisterAskQuestion() {

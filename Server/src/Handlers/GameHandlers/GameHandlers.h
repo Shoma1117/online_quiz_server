@@ -2,6 +2,7 @@
 #include <memory>
 #include "../MessageHandler.h"
 #include "../../Room/RoomManager.h"
+#include "../../Room/RoomSettings.h"
 
 /// <summary>
 /// ルーム関連のイベントをハンドラーに登録するクラス
@@ -39,4 +40,5 @@ public:
 private:
 	std::shared_ptr<MessageHandler> m_messageHandler;
 	std::shared_ptr<RoomManager> m_roomManager;
+	std::shared_ptr<RoomSettings> m_roomSettings;
 };
