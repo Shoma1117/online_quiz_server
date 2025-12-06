@@ -215,3 +215,27 @@ const std::string& GameManager::GetInsiderId() const {
 const std::string& GameManager::GetInsiderNickName() const {
 	return m_insiderNickName;
 }
+
+void GameManager::ResetGame() {
+	//フェーズをWAITINGに戻す
+	m_phaseManager->Reset();
+
+	//プレイヤーリストクリア
+	m_players.clear();
+
+	//回答状態リセット
+	{
+		std::lock_guard<std::mutex> lock(m_answerMutex);
+		m_isAnswered = false;
+		m_answeredPlayerId.clear();
+		m_answeredPlayerName.clear();
+	}
+
+	//トピック・インサイダー情報クリア
+	m_currentTopic.clear();
+	m_insiderId.clear();
+	m_insiderNickName.clear();
+
+	//投票システムリセット
+	m_votingSystem->Reset();
+}

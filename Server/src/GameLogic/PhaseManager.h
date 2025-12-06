@@ -35,6 +35,11 @@ public:
 	/// <returns>現在のゲームフェーズ</returns>
 	GamePhase GetCurrentPhase() const;
 
+	/// <summary>
+	/// フェーズをWAITINGにリセットする
+	/// </summary>
+	void Reset();
+
 private:
 	ReactiveProperty<GamePhase> m_currentPhase;
 	std::shared_ptr<Disposable<GamePhase>> m_disposable;

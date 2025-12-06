@@ -31,6 +31,11 @@ public:
 	/// </summary>
 	void RegisterVoteInsider();
 
+	/// <summary>
+	/// ゲームをリスタートする
+	/// </summary>
+	void RegisterRestartGame();
+
 private:
 	std::shared_ptr<MessageHandler> m_messageHandler;
 	std::shared_ptr<RoomManager> m_roomManager;

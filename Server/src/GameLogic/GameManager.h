@@ -124,6 +124,11 @@ public:
 	/// <returns>インサイダーのニックネーム</returns>
 	const std::string& GetInsiderNickName() const;
 
+	/// <summary>
+	/// ゲーム状態をリセットしてWAITING状態に戻す
+	/// </summary>
+	void ResetGame();
+
 private:
 	void RegisterPhaseEvent();
 

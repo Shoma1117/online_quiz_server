@@ -214,3 +214,38 @@ void GameHandlers::RegisterVoteInsider() {
         }
     });
 }
+
+void GameHandlers::RegisterRestartGame() {
+    std::weak_ptr<GameHandlers> weakSelf = shared_from_this();
+    auto errorMessage = ProjectContext::instance().GetClass<ErrorJsonMessage>();
+
+    m_messageHandler->RegisterHandler(ClientMessage::RESTART_GAME,
+        [weakSelf, errorMessage](std::shared_ptr<Session> session, const boost::json::object& obj) {
+
+        //ルーム取得
+        std::shared_ptr<Room> currentRoom = session->GetCurrentRoom().lock();
+        if (!currentRoom) {
+            session->Send(errorMessage->CreateErrorMessage(ServerErrorMessageType::NOT_IN_ROOM));
+            return;
+        }
+
+        //ホストのみリセットできるように
+        if (session->GetUuid() != currentRoom->GetHostUuid()) {
+            session->Send(errorMessage->CreateErrorMessage(ServerErrorMessageType::NOT_HOST));
+            return;
+        }
+
+        //ゲームをリセットする
+        std::shared_ptr<GameManager> currentGame = currentRoom->GetGameManager().lock();
+        if (!currentGame) {
+            return;
+        }
+        currentGame->ResetGame();
+
+        //全員にリスタート通知
+        boost::json::object broadcast;
+        broadcast[Field::TYPE] = ServerMessage::GAME_RESTARTED;
+        broadcast[Field::ROOM_ID] = currentRoom->GetUuid();
+        currentRoom->Broadcast(broadcast);
+    });
+}

@@ -52,6 +52,7 @@ namespace JsonProtocol {
 		constexpr std::string_view ASK_QUESTION = "ASK_QUESTION";
 		constexpr std::string_view SUBMIT_ANSWER = "SUBMIT_ANSWER";
 		constexpr std::string_view VOTE_INSIDER = "VOTE_INSIDER";
+		constexpr std::string_view RESTART_GAME = "RESTART_GAME";
 	}
 
 	/// <summary>
@@ -73,6 +74,7 @@ namespace JsonProtocol {
 		constexpr std::string_view VOTING_STARTED = "VOTING_STARTED";
 		constexpr std::string_view VOTE_ACCEPTED = "VOTE_ACCEPTED";
 		constexpr std::string_view GAME_ENDED = "GAME_ENDED";
+		constexpr std::string_view GAME_RESTARTED = "GAME_RESTARTED";
 	}
 
 	/// <summary>
