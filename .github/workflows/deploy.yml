@@ -49,4 +49,5 @@ jobs:
             --name online-quiz-server \
             --restart unless-stopped \
             -p 8080:8080 \
+            -e GEMINI_API_KEY=${{ secrets.GEMINI_API_KEY }} \
             ${{ secrets.DOCKER_USERNAME }}/online-quiz-server:latest
