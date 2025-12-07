@@ -27,6 +27,7 @@ RUN cmake -B . -S . -G Ninja -DCMAKE_BUILD_TYPE=Release && \
 #設定ファイルの環境変数を設定する
 ENV ROOM_SETTING_PATH=/app/game_settings/RoomSetting.json
 ENV ERROR_MESSAGE_PATH=/app/src/Json/ErrorMessage.json
+ENV LLM_PROMPTS_PATH=/app/game_settings/LLMPrompts.json
 
 EXPOSE 8080
 

@@ -1,6 +1,7 @@
 #include "LLMGameMaster.h"
 #include <fstream>
 #include <iostream>
+#include <cstdlib>
 
 LLMGameMaster::LLMGameMaster(std::shared_ptr<ILLMClient> llmClient)
     : m_llmClient(llmClient) {
@@ -8,10 +9,15 @@ LLMGameMaster::LLMGameMaster(std::shared_ptr<ILLMClient> llmClient)
 }
 
 void LLMGameMaster::LoadPrompts() {
+    //環境変数からパスを取得、なければデフォルト
+    const char* envPath = std::getenv("LLM_PROMPTS_PATH");
+    std::string filePath = envPath ? envPath : "../../game_settings/LLMPrompts.json";
+
     //プロンプトを読み込んでm_promptsに保存しておく
-    std::ifstream file("../../game_settings/LLMPrompts.json");
+    std::ifstream file(filePath);
     if (!file.is_open()) {
-        std::cout << "file not found";
+        std::cerr << "LLMPrompts.json file not found: " << filePath << std::endl;
+        return;
     }
     std::string content((std::istreambuf_iterator<char>(file)),
         std::istreambuf_iterator<char>());
