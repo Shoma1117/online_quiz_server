@@ -29,6 +29,12 @@ void GameHandlers::RegisterStartGame() {
 			return;
 		}
 
+		//ホストのみゲーム開始可能にする
+		if (session->GetUuid() != currentRoom->GetHostUuid()) {
+			session->Send(errorMessage->CreateErrorMessage(ServerErrorMessageType::NOT_HOST));
+			return;
+		}
+
 		std::shared_ptr<GameManager> currentGame = currentRoom->GetGameManager().lock();
 		if (!currentGame) {
 			return;
