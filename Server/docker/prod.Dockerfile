@@ -29,7 +29,7 @@ ENV ROOM_SETTING_PATH=/app/game_settings/RoomSetting.json
 ENV ERROR_MESSAGE_PATH=/app/src/Json/ErrorMessage.json
 ENV LLM_PROMPTS_PATH=/app/game_settings/LLMPrompts.json
 
-EXPOSE 8080
+EXPOSE 8443
 
 WORKDIR /app
 
