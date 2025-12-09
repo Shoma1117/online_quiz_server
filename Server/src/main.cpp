@@ -17,7 +17,7 @@ int32_t main() {
 	std::shared_ptr<HandlerInitializer> handlerInitializer = std::make_shared<HandlerInitializer>();
 	handlerInitializer->RegisterHandlers();
 
-	auto server = std::make_shared<Server>(ioc, 8080);
+	auto server = std::make_shared<Server>(ioc, 8443);
 	server->Run();
 
 	return 0;
